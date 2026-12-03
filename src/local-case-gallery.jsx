@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import './local-case-gallery.css';
-import { scrollPage } from './site-motion.js';
 
 const base = '/local-case-gallery/';
 const additionalProcedures = new Set([
@@ -25,8 +24,7 @@ export default function LocalCaseGallery() {
   }, []);
   useEffect(() => {
     if (cases.length && window.location.hash === '#case-comparisons') {
-      const gallery = document.getElementById('case-comparisons');
-      if (gallery) scrollPage(gallery);
+      document.getElementById('case-comparisons')?.scrollIntoView();
     }
   }, [cases]);
 
