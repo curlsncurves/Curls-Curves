@@ -1,0 +1,1213 @@
+/* Curls & Curves editorial clinic theme. */
+
+html:root {
+  --pink: #225BB5;
+  --doctor-red: #251A35;
+  --bg-pink: #EFF4FC;
+  --text-dark: #251C30;
+  --text-gray: #52475C;
+
+  --atelier-ground: #FCFAFD;
+  --atelier-surface: #FFFFFF;
+  --atelier-sand: #EFF4FC;
+  --atelier-sand-deep: #E1EAF7;
+  --atelier-sage: #E9F1FC;
+  --atelier-pine: #251A35;
+  --atelier-pine-deep: #1D142A;
+  --atelier-emerald: #225BB5;
+  --atelier-emerald-hover: #19478F;
+  --clinic-whatsapp: #25D366;
+  --clinic-whatsapp-hover: #20BD5B;
+  --clinic-whatsapp-ink: #092918;
+  --atelier-gold: #944A79;
+  --atelier-gold-light: #BED6F5;
+  --atelier-gold-soft: #F7ECF5;
+  --atelier-border: #DDE6F2;
+  --atelier-border-strong: #C1D3E9;
+  --atelier-shadow-sm: 0 4px 14px rgba(19, 40, 35, 0.05);
+  --atelier-shadow-md: 0 12px 32px rgba(19, 40, 35, 0.08);
+  --atelier-shadow-lg: 0 22px 48px rgba(19, 40, 35, 0.12);
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans) !important;
+  background-color: var(--atelier-ground) !important;
+  color: var(--text-dark) !important;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   0. UNWRAP SECTIONS TRAPPED INSIDE UNCLOSED .container IN CAPTURED HTML
+   Ensures .faq-section, .clinic-section, .final-cta, .clinic-local-links,
+   and .site-footer span 100% full-bleed across the viewport on all pages.
+   ========================================================================== */
+#root .reference-surface .container:has(> section, > footer) {
+  max-width: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+#root .reference-surface .container:has(> section, > footer) > :not(section, footer, .fixed-bottom-bar, .modal-overlay) {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+#root .reference-surface .testimonials-section:has(> .container > footer) {
+  padding-bottom: 0 !important;
+}
+
+/* ==========================================================================
+   1. GLOBAL TYPOGRAPHY OVERRIDES (Abolish Comic Sans & Playfair/Inter look)
+   ========================================================================== */
+#root .reference-surface :is(
+  h1, h2, h3, .section-title, .surgeon-heading, .ba-block-title,
+  .ba-quote-box h3, .quote-text p, .f-card-content h2,
+  .sidebar-box h3, .candidate-box h4, .benefits-box h3,
+  .faq-cta-text h4, .cta-content h4
+) {
+  font-family: var(--font-display) !important;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  color: var(--text-dark);
+}
+
+#root .reference-surface :is(
+  p, li, a, button, input, select, span, strong,
+  .faq-question, .mobile-dropbtn, .mobile-sub-dropbtn
+) {
+  font-family: var(--font-sans);
+}
+
+#root .reference-surface .eyebrow,
+#root .reference-surface .pink-text,
+#root .reference-surface .cat-label {
+  color: var(--atelier-gold) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+}
+
+#root .reference-surface :is(h1, h2, .section-title, .surgeon-heading, .ba-block-title) {
+  text-wrap: balance;
+}
+
+#root .reference-surface :is(.ba-quote-box h3, .quote-text p, .review-quote) {
+  font-family: var(--font-display) !important;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.38;
+}
+
+#root .reference-surface .review-quote {
+  font-size: clamp(20px, 2vw, 25px) !important;
+  color: var(--atelier-pine) !important;
+}
+
+#root .reference-surface .hero h1,
+#root .reference-surface .service-hero h1,
+#root .reference-surface .ba-hero h1,
+#root .reference-surface .blog-hero h1 {
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+@media (min-width: 768px) {
+  #root .reference-surface .hero h1,
+  #root .reference-surface .ba-hero-text h1,
+  #root .reference-surface .blog-hero-text h1 {
+    font-size: clamp(44px, 4.4vw, 60px);
+  }
+  #root .reference-surface .section-title,
+  #root .reference-surface .welcome-section h2,
+  #root .reference-surface .procedures-header h2,
+  #root .reference-surface .surgeon-heading {
+    font-size: clamp(32px, 3vw, 42px);
+  }
+}
+
+/* ==========================================================================
+   2. HEADER, BRAND WORDMARK & NAVIGATION
+   ========================================================================== */
+#root .reference-surface .site-header {
+  background: rgb(255 255 255 / 94%) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--atelier-border) !important;
+}
+
+#root .reference-surface .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+#root .reference-surface .logo img {
+  height: 42px;
+  width: auto;
+}
+
+#root .reference-surface .logo-text,
+#root .brand .logo-text {
+  font-family: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#root .reference-surface .logo-title,
+#root .brand .logo-title {
+  font-family: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive !important;
+  font-size: 25px !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  color: #da251d !important;
+  line-height: 1 !important;
+}
+
+#root .reference-surface .logo-title span,
+#root .brand .logo-title span {
+  font-family: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  color: #da251d !important;
+  font-size: 22px !important;
+}
+
+#root .reference-surface .logo-subtitle,
+#root .brand .logo-subtitle {
+  font-family: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.6px !important;
+  text-transform: capitalize !important;
+  color: #da251d !important;
+  margin-top: 2px !important;
+  margin-left: -3.5px !important;
+  line-height: 1 !important;
+}
+
+#root .reference-surface .desktop-nav a {
+  color: var(--text-dark);
+  font-weight: 500;
+  font-size: 15px;
+}
+
+#root .reference-surface .desktop-nav a:hover {
+  color: var(--atelier-emerald);
+}
+
+#root .reference-surface .desktop-nav a::after {
+  background: var(--atelier-gold) !important;
+}
+
+#root .reference-surface .menu-toggle svg {
+  color: var(--atelier-pine);
+  stroke: var(--atelier-pine);
+}
+
+/* Hierarchical Dropdowns & Mega Menu */
+#root .reference-surface :is(.dropdown-menu-level1, .dropdown-menu-level2, .mega-menu) {
+  background-color: var(--atelier-surface) !important;
+  border: 1px solid var(--atelier-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--atelier-shadow-lg) !important;
+}
+
+#root .reference-surface .mega-column h4 {
+  color: var(--atelier-emerald) !important;
+  border-bottom: 1.5px solid var(--atelier-gold-light) !important;
+  font-family: var(--font-display) !important;
+  font-size: 18px;
+}
+
+#root .reference-surface :is(.dropdown-submenu > a, .dropdown-menu-level2 a, .mega-column a) {
+  color: var(--text-dark);
+}
+
+#root .reference-surface :is(.dropdown-submenu > a:hover, .dropdown-menu-level2 a:hover, .mega-column a:hover) {
+  background-color: var(--atelier-sand) !important;
+  color: var(--atelier-emerald) !important;
+}
+
+/* Mobile Slide-Out Menu */
+#root .reference-surface .mobile-nav {
+  background: var(--atelier-ground) !important;
+  border-left: 1px solid var(--atelier-border);
+  box-shadow: -12px 0 36px rgba(13, 30, 26, 0.16);
+}
+
+#root .reference-surface .mobile-nav a,
+#root .reference-surface .mobile-dropbtn,
+#root .reference-surface .mobile-sub-dropdown {
+  border-bottom-color: var(--atelier-border) !important;
+  color: var(--text-dark) !important;
+}
+
+#root .reference-surface .mobile-sub-dropbtn {
+  color: var(--atelier-emerald) !important;
+}
+
+#root .reference-surface .mobile-sub-content a {
+  border-bottom-color: var(--atelier-sand-deep) !important;
+  color: var(--text-gray) !important;
+}
+
+#root .reference-surface .mobile-nav a:hover {
+  color: var(--atelier-gold) !important;
+}
+
+/* ==========================================================================
+   3. HERO ATMOSPHERE & EDITORIAL FRAMING
+   ========================================================================== */
+#root .reference-surface :is(.hero, .service-hero, .ba-hero, .blog-hero) {
+  background: radial-gradient(ellipse at 78% 24%, #E8F1FC 0%, #FBF5FA 54%, #FCFAFD 100%) !important;
+}
+
+#root .reference-surface .hero h3 {
+  color: var(--atelier-gold) !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+#root .reference-surface .hero {
+  background: radial-gradient(ellipse at 70% 45%, #f8ebf8, transparent 65%), #fff !important;
+}
+
+#root .reference-surface .hero h1 {
+  font-size: clamp(34px, 5.2vw, 74px);
+  letter-spacing: -.058em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+#root .reference-surface .hero .hero-text-top,
+#root .reference-surface .hero .hero-text-bottom {
+  position: relative;
+  z-index: 2;
+}
+
+#root .reference-surface .clinic-hero-appointment {
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 10px 17px;
+  border: 1px solid var(--atelier-emerald);
+  border-radius: 10px;
+  font-size: .91rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+#root .reference-surface .clinic-hero-appointment {
+  display: inline-flex;
+  color: #fff;
+  background: var(--atelier-emerald);
+}
+
+#root .reference-surface .clinic-hero-appointment:hover {
+  color: #fff;
+  background: var(--atelier-emerald-hover);
+}
+
+#root .reference-surface .hero .cta-dual-buttons {
+  margin-top: 12px;
+}
+
+#root .reference-surface .hero .cta-dual-buttons .btn-primary {
+  flex: 0 1 auto;
+  padding-inline: clamp(12px, 2vw, 22px);
+  min-height: 44px;
+}
+
+
+#root .reference-surface .hero-image {
+  position: relative;
+}
+
+#root .reference-surface .hero-image::before {
+  content: "";
+  position: absolute;
+  inset: 10% 8% 4% 8%;
+  border-radius: 50% 50% 0 0;
+  background: radial-gradient(circle at 50% 42%, rgb(227 171 208 / 27%), rgb(34 91 181 / 9%) 72%, transparent 100%);
+  border: 1px solid rgb(148 74 121 / 14%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+#root .reference-surface .hero-image img,
+#root .reference-surface .hero-image .hero-portrait-motion,
+#root .reference-surface .hero-image .hero-scene {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 18px 34px rgba(19, 40, 35, 0.14));
+}
+
+#root .reference-surface .hero-image .hero-portrait-motion,
+#root .reference-surface .hero-image .hero-scene {
+  position: absolute;
+}
+
+#root .reference-surface .hero-image .hero-scene {
+  z-index: 0;
+  filter: none;
+}
+
+#root .reference-surface .hero-curve svg path {
+  fill: var(--atelier-ground) !important;
+}
+
+#root .reference-surface .service-hero-image img,
+#root .reference-surface .rsh-image-desktop img,
+#root .reference-surface .rsh-image-mobile img,
+#root .reference-surface .ba-hero-image img,
+#root .reference-surface .blog-hero-image img {
+  border-radius: 18px !important;
+  box-shadow: var(--atelier-shadow-md) !important;
+}
+
+#root .reference-surface .hero-doctor-badge {
+  background: var(--atelier-surface) !important;
+  border: 1px solid var(--atelier-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--atelier-shadow-sm) !important;
+}
+
+#root .reference-surface .hero-doctor-badge .doc-info h4 {
+  font-family: var(--font-display) !important;
+  font-size: 22px;
+  color: var(--atelier-pine) !important;
+}
+
+#root .reference-surface .hero-doctor-badge .doc-info p {
+  color: var(--text-gray) !important;
+}
+
+/* ==========================================================================
+   4. BUTTONS, PILLS & INTERACTIVE LINKS
+   ========================================================================== */
+#root .reference-surface :is(
+  .btn-primary, .view-all-btn, .faq-cta-box .btn-primary,
+  .final-dynamic-cta .btn-primary, .still-questions-section .btn-primary
+) {
+  background: var(--atelier-emerald) !important;
+  color: #FCFAFD !important;
+  border: 1px solid var(--atelier-emerald) !important;
+  border-radius: 999px !important;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  box-shadow: 0 6px 20px rgba(26, 60, 52, 0.20) !important;
+}
+
+#root .reference-surface :is(
+  .btn-primary, .view-all-btn, .faq-cta-box .btn-primary,
+  .final-dynamic-cta .btn-primary, .still-questions-section .btn-primary
+):hover {
+  background: var(--atelier-emerald-hover) !important;
+  border-color: var(--atelier-emerald-hover) !important;
+  box-shadow: 0 10px 26px rgba(19, 40, 35, 0.28) !important;
+}
+
+#root .reference-surface :is(.btn-primary.wa-btn, .wa-btn, .whatsapp-btn) {
+  background: var(--clinic-whatsapp) !important;
+  border-color: var(--clinic-whatsapp) !important;
+  color: var(--clinic-whatsapp-ink) !important;
+}
+
+#root .reference-surface :is(.btn-primary.wa-btn, .wa-btn, .whatsapp-btn):hover {
+  background: var(--clinic-whatsapp-hover) !important;
+  border-color: var(--clinic-whatsapp-hover) !important;
+}
+
+#root .reference-surface .btn-outline-pink,
+#root .reference-surface a[style*="border: 1px solid var(--pink)"] {
+  border: 1.5px solid var(--atelier-emerald) !important;
+  color: var(--atelier-emerald) !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+#root .reference-surface .btn-outline-pink:hover,
+#root .reference-surface a[style*="border: 1px solid var(--pink)"]:hover {
+  background: var(--atelier-emerald) !important;
+  color: #FCFAFD !important;
+}
+
+#root .reference-surface :is(.text-link-primary, .explore-link, .learn-more, .pink-link, .read-link) {
+  color: var(--atelier-emerald) !important;
+  font-weight: 600;
+}
+
+#root .reference-surface :is(.text-link-primary, .explore-link, .learn-more, .pink-link, .read-link):hover {
+  color: var(--atelier-gold) !important;
+}
+
+/* ==========================================================================
+   5. ALTERNATING TONAL BANDS & ARCHITECTURAL CARDS
+   ========================================================================== */
+#root .reference-surface .features,
+#root .reference-surface .trust-bar,
+#root .reference-surface .accreditations-section {
+  background: var(--atelier-surface) !important;
+  border-top: 1px solid var(--atelier-border);
+  border-bottom: 1px solid var(--atelier-border) !important;
+}
+
+#root .reference-surface :is(
+  .welcome-section, .why-choose, .journey-section,
+  .transformations-section, .faq-section, .treatments-list-section,
+  .what-is-section, .candidate-section, .types-section, .cost-banner-section,
+  .service-why-choose, .ba-quote-section, .ba-categories, .ba-all-results,
+  .blog-filters-section, .blog-featured-section, .blog-extended-section
+) {
+  background: var(--atelier-ground) !important;
+}
+
+#root .reference-surface :is(
+  .procedures-section, .surgeon-section, .testimonials-section,
+  .clinic-section, .process-recovery-section, .related-procedures-section,
+  .still-questions-section
+) {
+  background: var(--atelier-sand) !important;
+}
+
+/* Card Surfaces */
+#root .reference-surface :is(
+  .procedure-card, .surgeon-card, .review-card, .trans-slider-container,
+  .faq-container, .related-card, .r-card, .latest-card, .more-card,
+  .cat-list-item, .map-overlay-box, .related-procedures-section a
+) {
+  background: var(--atelier-surface) !important;
+  border: 1px solid var(--atelier-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--atelier-shadow-sm) !important;
+}
+
+#root .reference-surface .procedure-card,
+#root .reference-surface .related-card {
+  overflow: hidden;
+}
+
+#root .reference-surface .card-content {
+  padding: 16px 18px 18px;
+}
+
+#root .reference-surface .card-content h4 {
+  font-family: var(--font-display) !important;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+#root .reference-surface .surgeon-card {
+  border-radius: 20px !important;
+  overflow: hidden;
+}
+
+#root .reference-surface .surgeon-image {
+  align-self: stretch;
+  background: var(--atelier-sage);
+}
+
+/* Secondary / Soft Tinted Cards & Boxes */
+#root .reference-surface :is(
+  .benefit-card, .s-why-card, .disclaimer-box, .cta-box-pink,
+  .candidate-box, .benefits-box, .quote-image-block, .faq-cta-box,
+  .ba-quote-box, .filter-card, .featured-card, .sidebar-cta-box,
+  .final-result
+) {
+  background: var(--atelier-surface) !important;
+  border: 1px solid var(--atelier-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--atelier-shadow-sm) !important;
+}
+
+#root .reference-surface :is(.benefit-card, .s-why-card) {
+  background: var(--atelier-sand) !important;
+  padding: 22px 20px;
+}
+
+#root .reference-surface .service-why-choose .s-why-card {
+  background: var(--atelier-sand) !important;
+}
+
+#root .reference-surface .icon-circle,
+#root .reference-surface .cta-icon,
+#root .reference-surface .faq-cta-icon,
+#root .reference-surface .filter-card .f-icon,
+#root .reference-surface .cl-icon,
+#root .reference-surface .box-icon {
+  background: var(--atelier-gold-soft) !important;
+  border: 1px solid var(--atelier-border) !important;
+  box-shadow: 0 4px 12px rgba(154, 110, 67, 0.12) !important;
+}
+
+/* Clinic Location Card — Proper Inner Framing, Breathing Room & Balanced Feature Grid */
+#root .reference-surface .clinic-card {
+  background: var(--atelier-surface) !important;
+  border: 1px solid var(--atelier-border) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--atelier-shadow-md) !important;
+  overflow: hidden;
+  padding: 0;
+}
+
+#root .reference-surface .clinic-card .clinic-img {
+  border-radius: 0 !important;
+  margin-bottom: 0 !important;
+  max-height: 410px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--atelier-border);
+}
+
+#root .reference-surface .clinic-card .clinic-features {
+  padding: 28px 30px 20px;
+  margin-bottom: 0;
+  gap: 16px 28px;
+}
+
+#root .reference-surface .clinic-card .clinic-features li {
+  margin-bottom: 0;
+  align-items: center;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+#root .reference-surface .clinic-card .clinic-features svg {
+  width: 22px;
+  height: 22px;
+  margin-top: 0;
+}
+
+@media (min-width: 768px) {
+  #root .reference-surface .clinic-card .clinic-features {
+    padding: 32px 36px 24px;
+    gap: 18px 36px;
+  }
+  #root .reference-surface .clinic-card .clinic-features li:first-child {
+    grid-column: 1 / -1;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--atelier-border);
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+}
+
+#root .reference-surface .clinic-card .map-card-link {
+  padding: 0 24px 24px;
+}
+
+@media (min-width: 768px) {
+  #root .reference-surface .clinic-card .map-card-link {
+    padding: 0 36px 36px;
+  }
+}
+
+#root .reference-surface .clinic-section .map-card {
+  border: 1px solid var(--atelier-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--atelier-shadow-sm);
+}
+
+#root .reference-surface .map-overlay-box {
+  background: rgba(255, 253, 249, 0.96) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--atelier-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--atelier-shadow-md) !important;
+}
+
+#root .reference-surface .map-overlay-box h4 {
+  color: var(--atelier-pine) !important;
+  font-family: var(--font-display) !important;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Doctor Page & Inline Badges */
+#root .reference-surface [style*="background: #ffe6ef"] {
+  background: var(--atelier-gold-soft) !important;
+  color: var(--atelier-gold) !important;
+  border: 1px solid var(--atelier-border);
+}
+
+#root .reference-surface [style*="background: #f5f5f5"] {
+  background: var(--atelier-sand) !important;
+  border: 1px solid var(--atelier-border);
+}
+
+#root .reference-surface [style*="border-bottom: 1px solid #f0e1e6"],
+#root .reference-surface [style*="border-top: 1px solid #f0e1e6"] {
+  border-color: var(--atelier-border) !important;
+}
+
+/* Doctor Profile Structural Layout */
+#root .doc-profile-section {
+  background: radial-gradient(ellipse at 12% 7%, #E8F1FC, transparent 48%), var(--atelier-ground) !important;
+  padding-block: clamp(28px, 5vw, 72px) !important;
+}
+
+#root .doc-profile-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 28px);
+  align-items: start;
+}
+
+#root .doc-image-col { position: static; min-width: 0; }
+
+#root .doc-img-wrapper {
+  background: linear-gradient(145deg, #FFFFFF, #E1EAF7) !important;
+  border: 1px solid var(--atelier-border) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--atelier-shadow-md) !important;
+}
+
+#root .doc-img-wrapper img { max-width: min(100%, 420px) !important; }
+#root .doc-info-col { display: contents; }
+
+#root .doc-info-col > h1 {
+  align-self: end;
+  color: var(--atelier-pine) !important;
+  font-size: clamp(2.5rem, 5.5vw, 4.6rem) !important;
+  line-height: 1.02;
+  margin: 0 !important;
+}
+
+#root .doc-info-col > p {
+  max-width: 62ch;
+  color: var(--text-gray) !important;
+  font-size: clamp(1rem, 1.8vw, 1.15rem) !important;
+  margin: 0 !important;
+}
+
+#root .doc-info-col > span {
+  justify-self: start;
+  color: var(--atelier-gold) !important;
+  background: var(--atelier-gold-soft) !important;
+  border: 1px solid var(--atelier-border) !important;
+  font-size: .875rem !important;
+  padding: 6px 14px !important;
+  margin: 0 !important;
+}
+
+#root .doc-info-col :is(.doc-specs, .doc-bio) {
+  align-self: stretch;
+  margin: 0 !important;
+  padding: clamp(18px, 2.5vw, 30px);
+  border: 1px solid var(--atelier-border) !important;
+  border-radius: 18px;
+  box-shadow: var(--atelier-shadow-sm);
+  background: var(--atelier-surface);
+}
+
+#root .doc-info-col .spec-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr);
+  gap: 8px;
+}
+
+#root .doc-info-col .spec-row:first-child { padding-top: 0 !important; }
+#root .doc-info-col .spec-row:last-child { padding-bottom: 0 !important; }
+#root .doc-info-col .spec-label { width: auto !important; color: var(--atelier-pine) !important; }
+#root .doc-info-col .spec-value { overflow-wrap: anywhere; }
+#root .doc-info-col .spec-value a { color: var(--atelier-emerald) !important; }
+
+#root .doc-info-col .doc-bio {
+  background: var(--atelier-sand);
+  font-size: 1rem !important;
+  line-height: 1.75 !important;
+}
+
+#root .doc-actions > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  #root .doc-profile-container {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    grid-template-rows: 1fr auto auto auto auto;
+    column-gap: clamp(32px, 5vw, 72px);
+  }
+  #root .doc-image-col { grid-area: 1 / 1 / 4 / 2; }
+  #root .doc-info-col > h1 { grid-area: 1 / 2; }
+  #root .doc-info-col > p { grid-area: 2 / 2; }
+  #root .doc-info-col > span { grid-area: 3 / 2; }
+  #root .doc-info-col .doc-specs { grid-area: 4 / 1; }
+  #root .doc-info-col .doc-bio { grid-area: 4 / 2; }
+  #root .doc-actions { grid-area: 5 / 2; }
+}
+
+/* ==========================================================================
+   6. JOURNEY TIMELINE, TABS, SLIDERS & FAQ
+   ========================================================================== */
+#root .reference-surface .timeline-line {
+  background-color: var(--atelier-gold-light) !important;
+}
+
+#root .reference-surface .vertical-timeline::before {
+  background: var(--atelier-gold-light) !important;
+}
+
+#root .reference-surface :is(.timeline-number, .v-number, .check-circle, .trend-num, .cost-icon) {
+  background: var(--atelier-emerald) !important;
+  color: #FCFAFD !important;
+  border: 2px solid var(--atelier-emerald);
+  box-shadow: 0 4px 12px rgb(34 91 181 / 17%);
+}
+
+#root .reference-surface .tab-btn {
+  background: var(--atelier-surface) !important;
+  border: 1px solid var(--atelier-border) !important;
+  color: var(--text-dark) !important;
+  border-radius: 999px !important;
+}
+
+#root .reference-surface .tab-btn.active {
+  background: var(--atelier-emerald) !important;
+  border-color: var(--atelier-emerald) !important;
+  color: #FCFAFD !important;
+}
+
+#root .reference-surface :is(.trans-arrow, .nav-arrow, .play-btn) {
+  background: var(--atelier-surface) !important;
+  border: 1px solid var(--atelier-border) !important;
+  color: var(--atelier-emerald) !important;
+}
+
+#root .reference-surface :is(.trans-arrow, .nav-arrow):hover {
+  background: var(--atelier-sand) !important;
+  border-color: var(--atelier-emerald) !important;
+}
+
+#root .reference-surface .r-card {
+  border-left: 4px solid var(--atelier-gold-light) !important;
+}
+
+#root .reference-surface .r-card.final-result {
+  background: var(--atelier-sage) !important;
+  border-left-color: var(--atelier-emerald) !important;
+}
+
+#root .reference-surface .cost-banner {
+  background: linear-gradient(90deg, var(--atelier-surface) 0%, var(--atelier-sand) 100%) !important;
+  border: 1px solid var(--atelier-border) !important;
+  border-radius: 14px !important;
+}
+
+#root .reference-surface .cost-content p {
+  color: var(--atelier-gold) !important;
+}
+
+#root .reference-surface .ba-quote-mark,
+#root .reference-surface .quote-mark {
+  color: var(--atelier-gold-light) !important;
+}
+
+#root .reference-surface .ba-tag.before {
+  background: var(--atelier-pine) !important;
+  border-radius: 999px;
+}
+
+#root .reference-surface .ba-tag.after {
+  background: var(--atelier-gold) !important;
+  border-radius: 999px;
+}
+
+#root .reference-surface .category-badge {
+  background: var(--atelier-emerald) !important;
+  color: #FCFAFD !important;
+  border-radius: 999px;
+}
+
+/* FAQ Accordion */
+#root .reference-surface .faq-item {
+  border-bottom-color: var(--atelier-border) !important;
+  border-radius: 0 !important;
+}
+
+#root .reference-surface .faq-question:hover {
+  background: var(--atelier-gold-soft) !important;
+}
+
+#root .reference-surface .faq-item.active {
+  background-color: var(--atelier-gold-soft) !important;
+  border-color: var(--atelier-border) !important;
+  box-shadow: none !important;
+}
+
+#root .reference-surface .faq-icon {
+  color: var(--atelier-gold) !important;
+}
+
+#root .reference-surface .faq-answer {
+  background: var(--atelier-gold-soft) !important;
+}
+
+/* Blog Search & Dots */
+#root .reference-surface .blog-search-box {
+  border: 1px solid var(--atelier-border) !important;
+  border-radius: 999px !important;
+  background: var(--atelier-surface) !important;
+  box-shadow: var(--atelier-shadow-sm) !important;
+}
+
+#root .reference-surface .blog-search-btn {
+  background: var(--atelier-emerald) !important;
+  border-radius: 0 999px 999px 0;
+}
+
+#root .reference-surface .blog-search-btn:hover {
+  background: var(--atelier-emerald-hover) !important;
+}
+
+#root .reference-surface .treatments-grid a span {
+  color: var(--atelier-gold) !important;
+}
+
+/* ==========================================================================
+   7. INLINE SVG STROKE & FILL REMAPPING (Zero #e6005c pink left)
+   ========================================================================== */
+#root .reference-surface svg[stroke="#e6005c"],
+#root .reference-surface svg [stroke="#e6005c"] {
+  stroke: var(--atelier-emerald) !important;
+}
+
+#root .reference-surface svg[fill="#e6005c"],
+#root .reference-surface svg [fill="#e6005c"] {
+  fill: var(--atelier-emerald) !important;
+}
+
+#root .reference-surface svg [fill*="230,0,92"] {
+  fill: rgba(190, 214, 245, 0.14) !important;
+}
+
+#root .reference-surface svg [fill="#ffc107"],
+#root .reference-surface svg [stroke="#ffc107"],
+#root .reference-surface [style*="#ffc107"] {
+  color: #C49240 !important;
+  fill: #C49240 !important;
+  stroke: #C49240 !important;
+}
+
+/* ==========================================================================
+   8. FULL-BLEED MIDNIGHT PINE CTA, LOCAL DIRECTORY STRIP & FOOTER
+   ========================================================================== */
+#root .reference-surface :is(.final-cta, .service-final-cta, .final-dynamic-cta) {
+  background: radial-gradient(ellipse at 85% 15%, rgba(190, 214, 245, 0.14), transparent 55%),
+    linear-gradient(135deg, #251A35 0%, #1C3E35 100%) !important;
+  color: #FCFAFD !important;
+  padding: clamp(54px, 6vw, 84px) 20px !important;
+  position: relative;
+}
+
+#root .reference-surface :is(.final-cta, .service-final-cta, .final-dynamic-cta) h2 {
+  color: #FCFAFD !important;
+  font-size: clamp(32px, 3.6vw, 48px) !important;
+  line-height: 1.12;
+}
+
+#root .reference-surface :is(.final-cta, .service-final-cta, .final-dynamic-cta) p {
+  color: #D7E0DC !important;
+  margin-bottom: 28px;
+}
+
+#root .reference-surface :is(.final-cta, .service-final-cta, .final-dynamic-cta) .cta-dual-buttons {
+  max-width: 440px;
+  margin: 0 auto;
+  gap: 14px;
+}
+
+#root .reference-surface :is(.final-cta, .service-final-cta, .final-dynamic-cta) .btn-primary:not(.wa-btn, .whatsapp-btn) {
+  font-weight: 700;
+  min-height: 50px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+}
+
+#root .reference-surface :is(.final-cta, .service-final-cta, .final-dynamic-cta) .wa-btn {
+  min-height: 50px;
+}
+
+#root .reference-surface :is(.final-cta, .service-final-cta, .final-dynamic-cta) .btn-primary:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Local SEO Directory Strip — Full-Bleed Architectural Cards */
+#root .reference-surface .container.clinic-local-links {
+  max-width: none !important;
+  width: 100% !important;
+  padding-block: clamp(34px, 4vw, 52px) !important;
+  padding-inline: max(20px, calc((100% - 1200px) / 2 + 20px)) !important;
+  background: var(--atelier-ground) !important;
+  border-top: 1px solid var(--atelier-border) !important;
+}
+
+#root .reference-surface .clinic-local-links h2 {
+  font-family: var(--font-display) !important;
+  font-size: clamp(24px, 2.5vw, 32px) !important;
+  color: var(--atelier-pine) !important;
+  margin-bottom: 1.25rem;
+}
+
+#root .reference-surface .clinic-local-links ul {
+  gap: 12px 16px;
+}
+
+#root .reference-surface .clinic-local-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--atelier-surface);
+  border: 1px solid var(--atelier-border);
+  border-radius: 12px;
+  color: var(--atelier-emerald) !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none !important;
+  box-shadow: var(--atelier-shadow-sm);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, color 220ms ease;
+}
+
+#root .reference-surface .clinic-local-links a::after {
+  content: "→";
+  color: var(--atelier-gold);
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: transform 220ms ease;
+}
+
+#root .reference-surface .clinic-local-links a:hover {
+  transform: translateY(-2px);
+  border-color: var(--atelier-emerald);
+  color: var(--atelier-pine) !important;
+  box-shadow: var(--atelier-shadow-md);
+}
+
+#root .reference-surface .clinic-local-links a:hover::after {
+  transform: translateX(3px);
+}
+
+/* Midnight Pine Editorial Footer */
+#root .reference-surface .site-footer {
+  background-color: var(--atelier-pine-deep) !important;
+  color: #EAE4D7 !important;
+  border-top: 1px solid rgba(190, 214, 245, 0.25) !important;
+  padding: clamp(44px, 5vw, 68px) 0 28px !important;
+}
+
+#root .reference-surface .site-footer .footer-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+#root .reference-surface .site-footer .footer-logo-link {
+  display: inline-flex !important;
+  width: fit-content;
+  max-width: 100%;
+  background: var(--atelier-ground);
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(190, 214, 245, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  margin: 0 0 14px;
+}
+
+#root .reference-surface .site-footer .footer-tagline {
+  color: #D7E0DC !important;
+  font-family: var(--font-display) !important;
+  font-size: 20px;
+  font-style: italic;
+  margin: 0;
+}
+
+#root .reference-surface .site-footer .social-icons {
+  margin: 0;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#root .reference-surface .site-footer .social-icon {
+  background: var(--social-color, #353147) !important;
+  border: 1px solid rgb(255 255 255 / 25%);
+  color: #fff !important;
+  width: 44px;
+  height: 44px;
+}
+
+#root .site-footer .social-icon.fb { --social-color: #0866ff; }
+#root .site-footer .social-icon.x { --social-color: #000; }
+#root .site-footer .social-icon.ig { --social-color: linear-gradient(140deg, #7232bd, #c13584 55%, #a94717); }
+#root .site-footer .social-icon.yt { --social-color: #c00; }
+#root .site-footer .social-icon.in { --social-color: #0a66c2; }
+
+#root .reference-surface .site-footer .social-icon:hover { border-color: #fff; }
+#root .reference-surface .site-footer .social-icon:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+#root .reference-surface .site-footer .footer-contact {
+  margin: 0;
+  gap: 12px 28px;
+}
+
+#root .reference-surface .site-footer .contact-item {
+  color: #FCFAFD !important;
+  font-size: 15px;
+}
+
+#root .reference-surface .site-footer .contact-item svg {
+  color: #dcecff;
+}
+
+#root .reference-surface .site-footer .contact-item svg[stroke] { stroke: currentColor; }
+#root .reference-surface .site-footer .contact-item svg[fill]:not([fill="none"]) { fill: currentColor; }
+
+#root .reference-surface .site-footer .contact-item:hover {
+  color: var(--atelier-gold-light) !important;
+}
+
+#root .reference-surface .site-footer .footer-nav {
+  margin: 0;
+  gap: 10px 22px;
+}
+
+#root .reference-surface .site-footer :is(.footer-nav, .legal-links) > span.divider {
+  display: none;
+}
+
+#root .reference-surface .site-footer .footer-nav a,
+#root .reference-surface .site-footer .legal-links a {
+  color: #C8D1CC !important;
+  font-size: 14.5px;
+}
+
+#root .reference-surface .site-footer .footer-nav a:hover,
+#root .reference-surface .site-footer .legal-links a:hover {
+  color: var(--atelier-gold-light) !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#root .reference-surface .site-footer .footer-disclaimer {
+  max-width: none;
+  margin: 6px 0 0;
+  padding: 14px 20px;
+  background: rgba(250, 247, 242, 0.04);
+  border: 1px solid rgba(190, 214, 245, 0.20);
+  border-radius: 12px;
+  color: #BFCAC4 !important;
+  font-size: 12.5px;
+  text-align: left;
+}
+
+#root .reference-surface .site-footer .footer-disclaimer strong {
+  color: var(--atelier-gold-light) !important;
+}
+
+#root .reference-surface .site-footer .footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(190, 214, 245, 0.2) !important;
+  color: #BFCAC4 !important;
+}
+
+#root .reference-surface .site-footer .copyright {
+  margin: 0;
+}
+
+@media (min-width: 800px) {
+  #root .reference-surface .site-footer .footer-container {
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 1.45fr);
+    column-gap: clamp(32px, 5vw, 72px);
+    text-align: left;
+  }
+  #root .reference-surface .site-footer :is(.footer-brand, .social-icons) { grid-column: 1; }
+  #root .reference-surface .site-footer :is(.footer-contact, .footer-nav) { grid-column: 2; }
+  #root .reference-surface .site-footer .footer-contact { grid-row: 1; justify-content: flex-start; align-self: center; }
+  #root .reference-surface .site-footer .footer-nav { grid-row: 2; justify-content: flex-start; align-self: center; }
+  #root .reference-surface .site-footer .social-icons { justify-content: flex-start; }
+  #root .reference-surface .site-footer :is(.footer-disclaimer, .footer-bottom) { grid-column: 1 / -1; }
+  #root .reference-surface .site-footer .footer-bottom { justify-content: space-between; }
+}
+
+/* Fixed Mobile Bottom Bar */
+#root .reference-surface .fixed-bottom-bar {
+  background: var(--atelier-pine-deep) !important;
+  border-top: 1px solid rgba(190, 214, 245, 0.25);
+}
+
+#root .reference-surface .fixed-bottom-bar .call-btn {
+  background: var(--atelier-emerald) !important;
+}
+
+#root .reference-surface .fixed-bottom-bar .whatsapp-btn {
+  background: var(--clinic-whatsapp) !important;
+  color: var(--clinic-whatsapp-ink) !important;
+}
+
+#root :is(.clinic-page-action, .education-action, .button:not(.secondary), .clinic-chat-toggle, .clinic-chat-form button) {
+  background: var(--atelier-emerald);
+  border-color: var(--atelier-emerald);
+  color: #fff;
+}
+
+#root :is(.clinic-page-action, .education-action, .button:not(.secondary), .clinic-chat-toggle, .clinic-chat-form button):hover:not(:disabled) {
+  background: var(--atelier-emerald-hover);
+  border-color: var(--atelier-emerald-hover);
+  color: #fff;
+}
+
+#root :is(.clinic-contact-links, .clinic-chat) a[href^="https://wa.me/"] {
+  color: #146c43;
+}
+
+/* Booking Modal */
+#root .reference-surface .modal-content {
+  background-color: var(--atelier-surface) !important;
+  border: 1px solid var(--atelier-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--atelier-shadow-lg) !important;
+}
+
+#root .reference-surface .modal-content :is(input:not([type="checkbox"]), select) {
+  border: 1px solid var(--atelier-border-strong) !important;
+  border-radius: 10px !important;
+  background: var(--atelier-ground) !important;
+  color: var(--text-dark) !important;
+}
+
+#root .reference-surface .modal-content :is(input:not([type="checkbox"]), select):focus {
+  outline: none;
+  border-color: var(--atelier-emerald) !important;
+  box-shadow: 0 0 0 3px rgba(26, 60, 52, 0.14) !important;
+}
+
+#root .reference-surface .close-modal:hover {
+  color: var(--atelier-emerald) !important;
+}

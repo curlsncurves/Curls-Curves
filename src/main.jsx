@@ -6,10 +6,11 @@ import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-
 import catalog from './catalog.json';
 import fallbackStyle from './style.css?url';
 import './reference-motion.css';
+import './redesign-theme.css';
 import ReferenceSite, { referencePage } from './reference-site.jsx';
 import { updatePageHead } from './blog-seo.js';
 import { prepareReferencePage } from './reference-loading.js';
-import { useSiteMotion } from './site-motion.js';
+import { SmoothScrolling, useSiteMotion } from './site-motion.js';
 import { procedurePath } from './procedure-routes.js';
 import { normalizeSeoPath } from './seo-routes.js';
 
@@ -43,9 +44,12 @@ function Action({ children, to = '/contact', secondary = false }) {
   return <Link className={secondary ? 'button secondary' : 'button'} to={to}>{children}</Link>;
 }
 function Brand() {
-  return <Link className="brand" to="/" aria-label="Curls & Curves home">
-    <span className="mark" aria-hidden="true">C<span>&</span>C</span>
-    <span>Curls <i>&</i> Curves<small>Cosmetic Surgery Centre</small></span>
+  return <Link className="brand" to="/" aria-label="Curls & Curves home" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
+    <img src="/reference-site/0b553c914ecf8e4ea752.png" alt="" style={{ height: '42px', width: 'auto' }} />
+    <div className="logo-text">
+      <div className="logo-title">Curls <span>&amp;</span> Curves</div>
+      <div className="logo-subtitle">Cosmetic Surgery Centre</div>
+    </div>
   </Link>;
 }
 function Header() {
@@ -204,7 +208,7 @@ export function RoutedSite({ initialPage }) {
   const { pathname } = useLocation();
   useEffect(() => updatePageHead(pathname), [pathname]);
   const source = referencePage(pathname);
-  return source ? <ReferenceSite key={pathname} source={source} initialPage={initialPage} /> : <><link rel="stylesheet" href={fallbackStyle} /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" /><App /></>;
+  return source ? <ReferenceSite key={pathname} source={source} initialPage={initialPage} /> : <><link rel="stylesheet" href={fallbackStyle} /><App /></>;
 }
 
 function PreparedRoutes({ initialPage }) {
@@ -246,7 +250,7 @@ async function mount() {
   const root = document.getElementById('root');
   const source = referencePage(window.location.pathname);
   const initialPage = root.hasChildNodes() && source ? await prepareReferencePage(source).catch(() => null) : null;
-  createRoot(root).render(<BrowserRouter><PreparedRoutes initialPage={initialPage} /><ClinicChat /></BrowserRouter>);
+  createRoot(root).render(<BrowserRouter><PreparedRoutes initialPage={initialPage} /><ClinicChat /><SmoothScrolling /></BrowserRouter>);
 }
 
 if (typeof document !== 'undefined') mount();

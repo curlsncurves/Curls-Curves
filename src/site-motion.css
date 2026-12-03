@@ -1,0 +1,55 @@
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.hero-image:has(.hero-scene, .hero-portrait-motion) {
+  position: relative;
+}
+
+.hero-portrait-motion {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-image.portrait-motion-active > img { opacity: 0 !important; }
+  .portrait-motion-active > .hero-portrait-motion { display: block; }
+
+  #root [data-motion="icon"].motion-revealed {
+    animation: icon-arrive 440ms cubic-bezier(.22, .78, .32, 1) var(--motion-delay, 0ms) backwards;
+    transform-origin: center;
+  }
+
+  #root :is(a, button, .feature-item, .trust-item, .accred-item, .s-why-card, .journey-step, .stat-item)
+    :is(svg, img[class$="-icon"], img[class*="-icon "], .accred-item img, .clinic-chat-launcher img,
+        [class$="-icon"]:not(:has(svg, img)), [class*="-icon "]:not(:has(svg, img))) {
+    transition: rotate 250ms ease, scale 250ms ease;
+    transform-origin: center;
+  }
+
+  #root :is(a, button, .feature-item, .trust-item, .accred-item, .s-why-card, .journey-step, .stat-item):is(:hover, :focus-visible)
+    :is(svg, img[class$="-icon"], img[class*="-icon "], .accred-item img, .clinic-chat-launcher img,
+        [class$="-icon"]:not(:has(svg, img)), [class*="-icon "]:not(:has(svg, img))) {
+    rotate: -7deg;
+    scale: 1.1;
+  }
+
+  @keyframes icon-arrive {
+    from { translate: 0 5px; scale: .85; }
+    68% { translate: 0 -2px; scale: 1.065; }
+    to { translate: none; scale: 1; }
+  }
+}
+
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scene { display: none; }
+}

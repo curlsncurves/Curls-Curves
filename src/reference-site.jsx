@@ -81,7 +81,8 @@ export default function ReferenceSite({ source, initialPage }) {
   const [content, setContent] = useState(initialPage || null);
   const [failed, setFailed] = useState(false);
 
-  useSiteMotion(surface, Boolean(content));
+  const home = ['/', '/index.php', '/index'].includes(location.pathname);
+  useSiteMotion(surface, Boolean(content), home);
   useEffect(() => {
     if (initialPage) return;
     let live = true;
@@ -259,6 +260,29 @@ export default function ReferenceSite({ source, initialPage }) {
           return <ConsultationForm key={index} procedure={(catalogItem || procedureForPublishedPath(contentPath))?.slug} />;
         }
       }, transform(element, node, index) {
+        const classes = node.attribs?.class?.split(/\s+/) ?? [];
+        if (node.name === 'a' && classes.includes('social-icon')) {
+          const network = [['fb', 'Facebook'], ['x', 'X'], ['ig', 'Instagram'], ['yt', 'YouTube'], ['in', 'LinkedIn']]
+            .find(([name]) => classes.includes(name));
+          if (network) {
+            const icon = network[0] === 'x' ? <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.8 5.7 22H2.5l7.3-8.4L2.2 2h6.5l4.4 6.7L18.9 2Zm-1.1 18h1.7L7.7 3.9H5.8L17.8 20Z" />
+            </svg> : element.props.children;
+            return React.cloneElement(element, { 'aria-label': network[1] }, icon);
+          }
+        }
+        if (home && classes.includes('hero-text-bottom')) {
+          const children = React.Children.toArray(element.props.children);
+          const buttonsIndex = children.findIndex(child => child.props?.className === 'cta-dual-buttons');
+          if (buttonsIndex !== -1) {
+            children.splice(buttonsIndex, 0,
+              <a key="hero-appointment" className="clinic-hero-appointment" href="/contact" data-route="/contact">
+                Book an Appointment <span aria-hidden="true">↗</span>
+              </a>
+            );
+            return React.cloneElement(element, undefined, children);
+          }
+        }
         if (node.attribs?.id === 'featured-transformations') {
           return <React.Fragment key={index}><LocalCaseGallery />{element}</React.Fragment>;
         }

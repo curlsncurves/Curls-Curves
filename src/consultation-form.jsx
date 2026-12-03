@@ -25,7 +25,7 @@ export default function ConsultationForm({ procedure, fromChat = false }) {
   return <form className="clinic-consultation-form" action={consultationEndpoint || undefined} method="post"
     onSubmit={useWhatsApp ? openWhatsApp : undefined}>
     {useWhatsApp && <div className="clinic-form-notice">
-      <p>{fromChat ? 'Submit opens WhatsApp so you can review and send your callback request.' : 'Continue to WhatsApp to review and send your callback request.'}</p>
+      <p>Submit opens WhatsApp so you can review and send your callback request.</p>
       <a href="tel:+919480281652">Call the clinic</a>
     </div>}
     <fieldset aria-label="Callback details">
@@ -41,7 +41,7 @@ export default function ConsultationForm({ procedure, fromChat = false }) {
       <span>I agree to share these details with the clinic so it can contact me about my request.</span>
     </label>
     <input type="hidden" name="website" value="" />
-    <button type="submit" className="clinic-page-action">{fromChat ? 'Submit' : useWhatsApp ? 'Continue to WhatsApp' : 'Send callback request'}</button>
+    <button type="submit" className="clinic-page-action">Submit</button>
     </fieldset>
   </form>;
 }

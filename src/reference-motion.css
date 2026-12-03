@@ -20,7 +20,7 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, #c50050 0%, #e0adbf 50%, #523264 100%);
+    background: linear-gradient(90deg, var(--atelier-emerald) 0%, var(--atelier-emerald) 55%, var(--atelier-border-strong) 100%);
     transform-origin: 0 50%;
     transform: scaleX(var(--scroll-percent, 0));
     z-index: 9999;
@@ -28,13 +28,75 @@
     transition: transform 60ms linear;
   }
 
+  /* Kinetic Hero Word-by-Word Masked Reveal */
+  .motion-word-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-top: 0.06em;
+    margin-top: -0.06em;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+  .motion-word {
+    display: inline-block;
+    animation: word-rise 680ms var(--motion-ease) var(--word-delay, 0ms) both;
+  }
+  @keyframes word-rise {
+    from {
+      opacity: 0;
+      transform: translateY(112%);
+      filter: blur(3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
   /* Entrance animations */
   .motion-hero-text, .motion-hero-image, [data-motion].motion-revealed {
     animation: motion-arrive var(--motion-enter) var(--motion-ease) var(--motion-delay, 0ms) both;
   }
+  .motion-hero-eyebrow,
+  [data-motion="eyebrow"].motion-revealed {
+    animation: eyebrow-reveal 620ms var(--motion-ease) var(--motion-delay, 0ms) both;
+  }
+  @keyframes eyebrow-reveal {
+    from {
+      opacity: 0;
+      letter-spacing: 0.30em;
+      clip-path: inset(0 100% 0 0);
+      transform: translateX(-6px);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      transform: translateX(0);
+    }
+  }
+  [data-motion="headline"].motion-revealed {
+    animation: headline-reveal 640ms var(--motion-ease) var(--motion-delay, 0ms) both;
+  }
+  @keyframes headline-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+      clip-path: inset(0 0 100% 0);
+      filter: blur(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      clip-path: inset(0 0 0 0);
+      filter: blur(0);
+    }
+  }
   .motion-hero-text { --motion-y: 18px; }
   .motion-hero-image { --motion-scale: .98; --motion-start: 0; --motion-enter: 680ms; --motion-y: 14px; }
   [data-motion="text"] { --motion-y: 14px; --motion-start: 0; }
+  [data-motion="copy"] { --motion-x: -10px; --motion-y: 6px; --motion-start: 0; --motion-enter: 460ms; }
   [data-motion="card"] { --motion-y: 18px; --motion-start: 0; --motion-scale: .985; }
   [data-motion="image-left"] { --motion-x: 14px; --motion-scale: .985; --motion-start: 0; }
   [data-motion="image-right"] { --motion-x: -14px; --motion-scale: .985; --motion-start: 0; }
@@ -53,11 +115,20 @@
     }
   }
 
-  /* Transformation & review slides */
+  /* Transformation & review slides + staggered quote text */
   .reference-surface .t-slide.active,
   .reference-surface .t-slide-wrapper.active,
   .reference-surface .review-slide.active {
     animation: slide-crossfade 420ms var(--motion-ease) both;
+  }
+  .reference-surface .review-slide.active .review-quote {
+    animation: headline-reveal 520ms var(--motion-ease) 40ms both;
+  }
+  .reference-surface .review-slide.active .author-info {
+    animation: motion-arrive 440ms var(--motion-ease) 130ms both;
+  }
+  .reference-surface .faq-item.active .faq-answer p {
+    animation: motion-arrive 340ms var(--motion-ease) 40ms both;
   }
 
   @keyframes slide-crossfade {
@@ -101,9 +172,9 @@
     transition: box-shadow 320ms var(--motion-ease), background-color 320ms ease, backdrop-filter 320ms ease;
   }
   .reference-surface .site-header.motion-header-scrolled {
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 6px 24px rgba(26, 40, 66, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
 
   /* Desktop Nav link underlines */
@@ -119,7 +190,7 @@
     left: 50%;
     width: 0;
     height: 2px;
-    background: #c50050;
+    background: var(--atelier-emerald);
     transition: width 240ms var(--motion-ease), left 240ms var(--motion-ease);
     border-radius: 2px;
   }
@@ -134,7 +205,7 @@
   }
   .reference-surface .faq-item.active .faq-icon {
     rotate: 180deg;
-    color: #c50050;
+    color: var(--atelier-emerald);
   }
   .reference-surface .menu-toggle[aria-expanded="true"] svg {
     rotate: 90deg;
@@ -143,12 +214,12 @@
   /* FAQ Accordion Item active state */
   .reference-surface .faq-item {
     transition: background-color 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
-    border-radius: 8px;
+    border-radius: 10px;
   }
   .reference-surface .faq-item.active {
-    background-color: #fdf7fa;
-    border-color: #e5b2c6;
-    box-shadow: 0 4px 18px rgba(197, 0, 80, 0.05);
+    background-color: var(--atelier-gold-soft);
+    border-color: var(--atelier-border-strong);
+    box-shadow: 0 4px 18px rgba(34, 91, 181, 0.06);
   }
   .reference-surface .faq-answer {
     transition: opacity 300ms var(--motion-ease);
@@ -158,7 +229,7 @@
   #root :is(.btn-primary, .clinic-page-action, .button:not(.secondary), .case-reveal) {
     position: relative;
     overflow: hidden;
-    box-shadow: 0 4px 14px rgba(197, 0, 80, 0.22);
+    box-shadow: 0 6px 20px rgba(34, 91, 181, 0.22);
     transition: transform var(--motion-fast) var(--motion-ease),
                 box-shadow var(--motion-fast) var(--motion-ease),
                 background-color var(--motion-fast) ease,
@@ -176,7 +247,7 @@
     background: linear-gradient(
       60deg,
       rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.4) 50%,
+      rgba(255, 255, 255, 0.35) 50%,
       rgba(255, 255, 255, 0) 100%
     );
     transform: rotate(25deg);
@@ -192,12 +263,12 @@
 
   #root :is(.btn-primary, .clinic-page-action, .button:not(.secondary), .case-reveal):hover {
     transform: translateY(-2.5px);
-    box-shadow: 0 10px 24px -4px rgba(197, 0, 80, 0.35), 0 4px 10px -2px rgba(197, 0, 80, 0.2);
+    box-shadow: 0 12px 28px -4px rgba(26, 40, 66, 0.32), 0 4px 10px -2px rgba(34, 91, 181, 0.18);
   }
 
   #root :is(.btn-primary, .clinic-page-action, .button:not(.secondary), .case-reveal):active {
     transform: translateY(1px) scale(0.98);
-    box-shadow: 0 2px 8px rgba(197, 0, 80, 0.2);
+    box-shadow: 0 2px 8px rgba(26, 40, 66, 0.2);
   }
 
   /* Secondary & Tab buttons */
@@ -210,13 +281,13 @@
   }
   #root :is(.btn-secondary, .button.secondary):hover {
     transform: translateY(-2px);
-    background-color: #f7e8ef;
-    border-color: #bc517c;
+    background-color: var(--atelier-sand-deep);
+    border-color: var(--atelier-emerald);
   }
   #root :is(.tab-btn, .case-tabs button).active {
-    background-color: #c50050;
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(197, 0, 80, 0.25);
+    background-color: var(--atelier-emerald);
+    color: var(--atelier-ground);
+    box-shadow: 0 6px 16px rgba(34, 91, 181, 0.24);
   }
 
   /* Arrow and slider navigation controls */
@@ -227,7 +298,7 @@
   }
   #root :is(.case-arrow, .trans-arrow, .nav-arrow):hover {
     transform: scale(1.1);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 16px rgba(26, 40, 66, 0.15);
   }
   #root :is(.case-arrow, .trans-arrow, .nav-arrow):active {
     transform: scale(0.94);
@@ -250,8 +321,8 @@
               .accreditation-card, .directory > a, .clinic-blog-card, .clinic-page-card,
               .education-details article, .timeline-item):hover {
       transform: translateY(-6px);
-      box-shadow: 0 18px 38px rgba(45, 18, 35, 0.11), 0 4px 12px rgba(197, 0, 80, 0.06);
-      border-color: #dfb2c4;
+      box-shadow: 0 18px 38px rgba(26, 40, 66, 0.12), 0 4px 12px rgba(34, 91, 181, 0.08);
+      border-color: var(--atelier-border-strong);
     }
 
     #root :is(.procedure-card, .blog-card, .related-card, .type-card, .clinic-card, .clinic-blog-card) img {
@@ -276,8 +347,8 @@
     transition: border-color 220ms ease, box-shadow 220ms var(--motion-ease), transform 220ms var(--motion-ease);
   }
   .clinic-consultation-form :is(input:not([type="checkbox"]), select):focus {
-    border-color: #c50050;
-    box-shadow: 0 0 0 3px rgba(197, 0, 80, 0.15), 0 2px 6px rgba(0, 0, 0, 0.04);
+    border-color: var(--atelier-emerald);
+    box-shadow: 0 0 0 3px rgba(34, 91, 181, 0.15), 0 2px 6px rgba(0, 0, 0, 0.04);
     transform: translateY(-1px);
   }
   .clinic-consultation-consent input {
@@ -353,8 +424,8 @@
 .reference-image-missing {
   min-height: 72px;
   width: 100%;
-  background: #fbf3f6;
-  color: #663649;
+  background: var(--atelier-sand);
+  color: var(--atelier-emerald);
   text-align: center;
   align-content: center;
   font-size: .85rem;
