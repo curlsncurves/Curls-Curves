@@ -7,18 +7,47 @@ import './site-motion.css';
 
 if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger);
 
+let pageScroller;
+
+export function scrollPage(target = 0) {
+  if (pageScroller) {
+    pageScroller.resize();
+    pageScroller.reset();
+    if (target === 0) {
+      pageScroller.scrollTo(0, { immediate: true });
+    } else {
+      pageScroller.scrollTo(target, {
+        duration: 0.85,
+        onComplete(scroller) {
+          // Lazy-loaded content above a section can shift it during the scroll.
+          if (target.isConnected) scroller.scrollTo(target, { immediate: true });
+        }
+      });
+    }
+  } else if (target === 0) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  } else {
+    target.scrollIntoView();
+  }
+}
+
 export function SmoothScrolling() {
   useEffect(() => {
     const motion = gsap.matchMedia();
-    motion.add('(prefers-reduced-motion: no-preference) and (pointer: fine)', () => {
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
       const lenis = new Lenis({
         autoRaf: true,
         anchors: false,
         stopInertiaOnNavigate: true,
+        allowNestedScroll: true,
         prevent: node => Boolean(node.closest?.('.clinic-chat, .mobile-nav, #bookingModal, dialog'))
       });
+      pageScroller = lenis;
       lenis.on('scroll', ScrollTrigger.update);
-      return () => lenis.destroy();
+      return () => {
+        pageScroller = undefined;
+        lenis.destroy();
+      };
     });
     return () => motion.revert();
   }, []);
@@ -41,17 +70,24 @@ export function useSiteMotion(rootRef, ready, showScene = false) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reduced.matches) return;
 
-    let disposeScene;
-    let disposePortrait;
     let active = true;
     const hero = showScene && root.querySelector('.hero .hero-image');
-    if (hero) {
+    const portraitMedia = gsap.matchMedia();
+    if (hero) portraitMedia.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      let mounted = true;
+      let disposeScene;
+      let disposePortrait;
       import('./hero-scene.js').then(({ mountHeroScene, mountPortraitMotion }) => {
-        if (!active || reduced.matches) return;
+        if (!active || !mounted || reduced.matches) return;
         disposeScene = mountHeroScene(hero, ScrollTrigger);
         disposePortrait = mountPortraitMotion(hero);
       }).catch(() => { /* Keep the original hero if the scene cannot load. */ });
-    }
+      return () => {
+        mounted = false;
+        disposeScene?.();
+        disposePortrait?.();
+      };
+    });
 
     // Scroll progress & sticky header
     let frame = 0;
@@ -180,8 +216,7 @@ export function useSiteMotion(rootRef, ready, showScene = false) {
 
     return () => {
       active = false;
-      disposeScene?.();
-      disposePortrait?.();
+      portraitMedia.revert();
       triggers.forEach(trigger => trigger.kill());
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);

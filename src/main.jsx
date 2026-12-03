@@ -10,7 +10,7 @@ import './redesign-theme.css';
 import ReferenceSite, { referencePage } from './reference-site.jsx';
 import { updatePageHead } from './blog-seo.js';
 import { prepareReferencePage } from './reference-loading.js';
-import { SmoothScrolling, useSiteMotion } from './site-motion.js';
+import { scrollPage, SmoothScrolling, useSiteMotion } from './site-motion.js';
 import { procedurePath } from './procedure-routes.js';
 import { normalizeSeoPath } from './seo-routes.js';
 
@@ -45,11 +45,7 @@ function Action({ children, to = '/contact', secondary = false }) {
 }
 function Brand() {
   return <Link className="brand" to="/" aria-label="Curls & Curves home" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
-    <img src="/reference-site/0b553c914ecf8e4ea752.png" alt="" style={{ height: '42px', width: 'auto' }} />
-    <div className="logo-text">
-      <div className="logo-title">Curls <span>&amp;</span> Curves</div>
-      <div className="logo-subtitle">Cosmetic Surgery Centre</div>
-    </div>
+    <img className="clinic-wordmark" src="/media/clinic-logo.webp" width="920" height="188" alt="Curls & Curves Cosmetic Surgery Centre" />
   </Link>;
 }
 function Header() {
@@ -183,7 +179,8 @@ function App() {
     if (document.head.querySelector('meta[name="seo-route"]')?.content !== normalizeSeoPath(pathname)) {
       document.title = (item?.title || titles[path] || 'Cosmetic Surgery Centre, Bengaluru') + ' | Curls & Curves';
     }
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    const section = document.getElementById(window.location.hash.slice(1));
+    scrollPage(section ?? 0);
     if (key !== 'default' && !window.location.hash) document.getElementById('main')?.focus({ preventScroll: true });
     if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const observer = new IntersectionObserver(records => records.forEach(record => {

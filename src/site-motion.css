@@ -2,6 +2,10 @@ html.lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
 
+#root :where(main, .reference-surface) :where([id]) {
+  scroll-margin-top: 88px;
+}
+
 .hero-image:has(.hero-scene, .hero-portrait-motion) {
   position: relative;
 }

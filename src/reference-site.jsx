@@ -4,7 +4,7 @@ import parse from 'html-react-parser';
 import routes from './reference-routes.json';
 import './reference-motion.css';
 import './reference-responsive.css';
-import { useSiteMotion } from './site-motion.js';
+import { scrollPage, useSiteMotion } from './site-motion.js';
 import { prepareReferencePage } from './reference-loading.js';
 import missingImages from './missing-reference-images.json';
 import ClinicPage, { brandedPage } from './clinic-pages.jsx';
@@ -109,9 +109,9 @@ export default function ReferenceSite({ source, initialPage }) {
       const featured = surface.current?.querySelector('#featured-transformations');
       if (tab && featured) selectTransformation(featured, tab);
       const target = document.getElementById(id) ?? (tab || id === 'procedure-galleries' || id === 'results' ? featured : null);
-      target?.scrollIntoView();
+      if (target) scrollPage(target);
     }
-    else window.scrollTo({ top: 0, behavior: 'instant' });
+    else scrollPage();
   }, [content, location.pathname, location.hash, location.key]);
 
   function close() {
@@ -244,7 +244,7 @@ export default function ReferenceSite({ source, initialPage }) {
             href = node.attribs.href = sectionLinks[fragment];
           }
           if (href === '/services.php') href = node.attribs.href = '/procedures';
-          if (!href?.startsWith('/') || href.startsWith('//') || node.attribs.target === '_blank' || node.attribs.download != null) return;
+          if (!(href?.startsWith('/') || fragment) || href.startsWith('//') || node.attribs.target === '_blank' || node.attribs.download != null) return;
           node.attribs['data-route'] = href;
         }
         if (node.attribs.class?.split(' ').includes('close-modal')) {
@@ -261,6 +261,11 @@ export default function ReferenceSite({ source, initialPage }) {
         }
       }, transform(element, node, index) {
         const classes = node.attribs?.class?.split(/\s+/) ?? [];
+        if (node.name === 'a' && classes.includes('logo')) {
+          return <a className="logo" href="/" data-route="/" aria-label="Curls & Curves home">
+            <img className="clinic-wordmark" src="/media/clinic-logo.webp" width="920" height="188" alt="Curls & Curves Cosmetic Surgery Centre" />
+          </a>;
+        }
         if (node.name === 'a' && classes.includes('social-icon')) {
           const network = [['fb', 'Facebook'], ['x', 'X'], ['ig', 'Instagram'], ['yt', 'YouTube'], ['in', 'LinkedIn']]
             .find(([name]) => classes.includes(name));
