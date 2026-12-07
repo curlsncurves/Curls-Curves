@@ -7,7 +7,7 @@
   padding-bottom: max(24px, env(safe-area-inset-bottom));
   overscroll-behavior: contain;
 }
-.reference-surface .mobile-nav:not(.open) { visibility: hidden; }
+.reference-surface .mobile-nav:not(.open) { display: none; }
 .reference-surface .mobile-nav :is(a, button) { min-height: 44px; }
 .reference-surface .mobile-nav a { display: flex; align-items: center; }
 .reference-surface .menu-toggle, .reference-surface .close-menu {

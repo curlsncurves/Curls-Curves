@@ -111,13 +111,13 @@ details[open] { background: var(--atelier-surface); border-color: var(--atelier-
 summary { cursor: pointer; padding: 17px 24px 17px 10px; font-weight: 700; transition: color .2s ease; }
 summary:hover { color: var(--green); }
 details p { padding: 0 16px 17px 10px; animation: rise .3s var(--ease) both; }
-.cta { background: linear-gradient(135deg, var(--atelier-pine) 0%, var(--atelier-emerald-hover) 100%); color: var(--atelier-ground); }
-.cta .kicker { color: var(--atelier-border-strong); }
-.cta h2 { color: var(--atelier-ground); }
-.cta .button { background: var(--atelier-border-strong); border-color: var(--atelier-border-strong); color: var(--atelier-pine-deep); }
-.cta .button:hover { background: #E9F1FC; border-color: #E9F1FC; }
+.cta { background: var(--clinic-consultation-bg); color: var(--text-dark); }
+.cta .kicker { color: var(--atelier-emerald); }
+.cta h2 { color: var(--atelier-pine); }
+.cta .button { background: var(--atelier-emerald); border-color: var(--atelier-emerald); color: var(--atelier-ground); }
+.cta .button:hover { background: var(--atelier-emerald-hover); border-color: var(--atelier-emerald-hover); }
 .cta .split-line { margin-bottom: 0; align-items: center; }
-.cta p:last-child { margin-top: 12px; color: #DDE7F6; }
+.cta p:last-child { margin-top: 12px; color: var(--text-gray); }
 footer { background: var(--atelier-pine-deep); color: var(--atelier-ground); padding-block: 48px 18px; border-top: 1px solid rgba(193, 211, 233, 0.25); }
 footer .brand i, footer .mark span { color: var(--atelier-border-strong); }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 30px; }

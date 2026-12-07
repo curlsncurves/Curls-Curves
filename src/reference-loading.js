@@ -14,7 +14,14 @@ export async function prepareReferencePage(url) {
     pages.set(url, request);
   }
   const page = await pages.get(url);
-  await prepareStyle(page.style);
+  const procedureShell = url.endsWith('/clinic-page-shell.json') ||
+    page.html.includes('class="service-hero"') ||
+    page.html.includes('Discuss treatment options, suitability and recovery with the clinic.');
+  if (procedureShell && page.style !== procedureLayout.style) {
+    await Promise.all([prepareStyle(page.style), prepareStyle(procedureLayout.style)]);
+  } else {
+    await prepareStyle(page.style);
+  }
   return page;
 }
 
@@ -39,3 +46,4 @@ function prepareStyle(url) {
   styles.set(url, loaded);
   return loaded;
 }
+import procedureLayout from './procedure-layout-template.json';

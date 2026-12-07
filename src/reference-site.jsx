@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import parse from 'html-react-parser';
+import { domToReact, htmlToDOM } from 'html-react-parser';
 import routes from './reference-routes.json';
 import './reference-motion.css';
 import './reference-responsive.css';
@@ -13,11 +13,13 @@ import LocalCaseGallery from './local-case-gallery.jsx';
 import { catalogProcedure, procedureForPublishedPath, procedurePath } from './procedure-routes.js';
 import { findLocalPage, localPages } from './local-seo.js';
 import { canonicalPath, normalizeSeoPath } from './seo-routes.js';
-import ProcedureEducation from './procedure-education.jsx';
-import { educationFor, rhinoplastyFaq, rhinoplastySource } from './procedure-education.js';
+import { ProcedureSection, ProcedureFaq, ProcedureImageCredit } from './procedure-education.jsx';
+import { educationFor, rhinoplastySource } from './procedure-education.js';
+import { faqAnswer } from './procedure-faq.js';
+import { procedureListingFor, procedureServiceFor } from './procedure-services.js';
+import { buildProcedureLayout } from './procedure-layout.js';
 
 const unavailableImages = new Set(missingImages);
-const placeholderOverview = 'Discuss treatment options, suitability and recovery with the clinic.';
 function isProminentImage(node) {
   for (let parent = node; parent; parent = parent.parent) {
     const classes = parent.attribs?.class || '';
@@ -198,12 +200,17 @@ export default function ReferenceSite({ source, initialPage }) {
 
   if (failed) return <p>Could not load this page. <a href="/">Return home</a></p>;
   if (!content) return null;
-  const education = content.html.includes(placeholderOverview) ? educationFor(contentPath) : null;
+  const supplied = procedureServiceFor(location.pathname) || procedureServiceFor(contentPath);
+  const listing = procedureListingFor(location.pathname) || catalogItem || procedureForPublishedPath(contentPath);
+  const fatGrafting = ['facial-fat-grafting', 'fat-grafting-surgery'].includes(listing?.slug);
+  const title = (fatGrafting && listing.title) || supplied?.title || content.title.split(' | ')[0];
+  const education = listing && (educationFor(listing.slug) || educationFor(contentPath));
+  const entry = supplied ? { ...education, ...supplied } : education;
+  const layout = entry && buildProcedureLayout(content, entry, unavailableImages, listing?.slug);
   const fillNoseFaq = contentPath === '/service-rhinoplasty.php';
-  let faqIndex = 0;
   return <>
-    <link rel="stylesheet" href={content.style} />
-    {content.fonts.map(font => <link rel="stylesheet" key={font} href={font} />)}
+    <link rel="stylesheet" href={layout?.style || content.style} />
+    {(layout?.fonts || content.fonts).map(font => <link rel="stylesheet" key={font} href={font} />)}
     <div className="reference-surface" style={{ display: 'contents' }} ref={surface} onClick={click} onFocus={warmRoute} onPointerDown={warmRoute}
       onKeyDown={event => {
         if (event.key === 'Escape') close();
@@ -212,8 +219,25 @@ export default function ReferenceSite({ source, initialPage }) {
           close();
         }
       }}>
-      {parse(content.html, { replace(node, index) {
+      {domToReact(layout?.nodes || htmlToDOM(content.html, { lowerCaseAttributeNames: false }), { replace(node, index) {
         if (!node.attribs) return;
+        if (layout && node.name === 'procedure-slot') {
+          const section = node.attribs.name;
+          if (section === 'faq') return <ProcedureFaq key={index} entry={entry} />;
+          return <ProcedureSection key={index} section={section} entry={entry} title={title} slug={listing?.slug}
+            typeCards={section === 'types-section' && layout.typeCards && domToReact([layout.typeCards], {
+              replace(cardNode) {
+                if (cardNode.name === 'img' && unavailableImages.has(cardNode.attribs.src)) return <></>;
+              },
+            })} />;
+        }
+        if (node.attribs['data-procedure-slot'] === 'image') {
+          node.attribs.src = layout.image;
+          node.attribs.alt = layout.alt || title;
+        }
+        if (node.attribs['data-procedure-slot'] === 'whatsapp') {
+          node.attribs.href = 'https://wa.me/919480281652?text=' + encodeURIComponent('Hello, I would like to book a consultation for ' + title + '.');
+        }
         if (node.attribs.class?.split(' ').includes('accreditations-section')) node.attribs.id ??= 'accreditations';
         if (node.name === 'img' && unavailableImages.has(node.attribs.src)) {
           const alt = node.attribs.alt;
@@ -257,10 +281,47 @@ export default function ReferenceSite({ source, initialPage }) {
           node.attribs['aria-label'] = 'Book your consultation';
         }
         if (node.name === 'form' && node.attribs.action?.endsWith('/process_booking.php')) {
-          return <ConsultationForm key={index} procedure={(catalogItem || procedureForPublishedPath(contentPath))?.slug} />;
+          return <ConsultationForm key={index} procedure={listing?.slug} />;
         }
       }, transform(element, node, index) {
         const classes = node.attribs?.class?.split(/\s+/) ?? [];
+        if (classes.some(name => ['desktop-nav', 'mobile-nav', 'footer-nav'].includes(name))) {
+          return React.cloneElement(element, undefined, element.props.children,
+            <a key="clinic-gallery" href="/gallery" data-route="/gallery"
+              aria-current={branded?.kind === 'gallery' ? 'page' : undefined}>Gallery</a>);
+        }
+        if (classes.includes('faq-answer') && (entry || canonicalPath(contentPath) === '/before-after.php')) {
+          const previous = nodeText(node).trim();
+          if (!previous || /^(?:yes\.?|answer will be updated shortly\.?)$/i.test(previous)) {
+            const question = node.parent?.children.find(child => child.attribs?.class?.split(/\s+/).includes('faq-question'));
+            const answer = question && faqAnswer(nodeText(question), entry);
+            if (answer) {
+              const booking = /book .*consultation/i.test(nodeText(question));
+              return React.cloneElement(element, undefined, <p>{answer}
+                {booking && <> <a href={listing ? '/contact?procedure=' + listing.slug : '/contact'}
+                  data-route={listing ? '/contact?procedure=' + listing.slug : '/contact'}>Request a consultation</a></>}
+              </p>);
+            }
+          }
+        }
+        const slot = node.attribs?.['data-procedure-slot'];
+        if (slot === 'title') {
+          return !fatGrafting && layout.heading ? domToReact([layout.heading])
+            : React.cloneElement(element, undefined, title + ' in Bangalore');
+        }
+        if (slot === 'subtitle') return layout.subtitle ? domToReact([layout.subtitle]) : <React.Fragment key={index} />;
+        if (slot === 'summary') return layout.summary ? domToReact([layout.summary])
+          : React.cloneElement(element, undefined, entry.overview);
+        if (slot === 'hero-benefits') return layout.benefits ? domToReact([layout.benefits])
+          : React.cloneElement(element, undefined, entry.benefits && <li><span className="check-circle" aria-hidden="true">✓</span>{entry.benefits}</li>);
+        if (slot === 'image' && layout.asset) {
+          return <React.Fragment key={index}>{element}<ProcedureImageCredit asset={layout.asset} /></React.Fragment>;
+        }
+        if (slot === 'image' && ['portrait', 'diagram'].includes(layout.type)) {
+          return <React.Fragment key={index}>{element}
+            <small className="procedure-image-note">{layout.type === 'diagram' ? 'Anatomical illustration' : 'AI-generated illustrative portrait'}</small>
+          </React.Fragment>;
+        }
         if (node.name === 'a' && classes.includes('social-icon')) {
           const network = [['fb', 'Facebook'], ['x', 'X'], ['ig', 'Instagram'], ['yt', 'YouTube'], ['in', 'LinkedIn']]
             .find(([name]) => classes.includes(name));
@@ -297,16 +358,8 @@ export default function ReferenceSite({ source, initialPage }) {
             {element}
           </React.Fragment>;
         }
-        if (branded && node.name === 'footer' && node.attribs?.class?.split(' ').includes('site-footer')) {
+        if (!layout && branded && node.name === 'footer' && node.attribs?.class?.split(' ').includes('site-footer')) {
           return <React.Fragment key={index}><ClinicPage page={branded} />{element}</React.Fragment>;
-        }
-        if (education && node.name === 'main' && nodeText(node).includes(placeholderOverview)) {
-          return <main key={index}><ProcedureEducation title={content.title.split(' | ')[0]} entry={education} /></main>;
-        }
-        if (fillNoseFaq && node.attribs?.class?.split(' ').includes('faq-answer') &&
-            nodeText(node).includes('Answer will be updated shortly.')) {
-          const answer = rhinoplastyFaq[faqIndex++];
-          if (answer) return React.cloneElement(element, undefined, <p>{answer}</p>);
         }
         if (node.name !== 'section' || !node.attribs) return element;
         if (fillNoseFaq && node.attribs.id === 'faqs') {

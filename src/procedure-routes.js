@@ -8,6 +8,7 @@ const publishedPaths = {
   'deep-plane-facelift-facial-rejuvenation': '/deep-plane-facelift-in-bangalore',
   'deviated-septum': '/deviated-septum-treatment-in-bangalore',
   'dimple-creation': '/dimple-creation-surgery-in-bangalore',
+  'fat-grafting-surgery': '/procedure/fat-grafting-surgery-in-bangalore',
   'gynecomastia': '/gynecomastia-surgery-in-bangalore',
   'revision-rhinoplasty': '/revision-rhinoplasty-surgery-in-bangalore',
   'rhinoplasty': '/service-rhinoplasty.php',

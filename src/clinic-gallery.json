@@ -1,0 +1,128 @@
+[
+  {
+    "src": "/media/clinic-gallery/clinic-reception.webp",
+    "caption": "Clinic reception",
+    "category": "Clinic",
+    "width": 244,
+    "height": 174
+  },
+  {
+    "src": "/media/clinic-gallery/clinic-entrance-sign.webp",
+    "caption": "Clinic entrance sign",
+    "category": "Clinic",
+    "width": 564,
+    "height": 402
+  },
+  {
+    "src": "/media/clinic-gallery/clinic-exterior.webp",
+    "caption": "Clinic exterior",
+    "category": "Clinic",
+    "width": 244,
+    "height": 174
+  },
+  {
+    "src": "/media/clinic-gallery/illuminated-clinic-sign.webp",
+    "caption": "Illuminated clinic sign",
+    "category": "Clinic",
+    "width": 244,
+    "height": 174
+  },
+  {
+    "src": "/media/clinic-gallery/sign-near-the-reception-area.webp",
+    "caption": "Sign near the reception area",
+    "category": "Clinic",
+    "width": 224,
+    "height": 298
+  },
+  {
+    "src": "/media/clinic-gallery/treatment-room.webp",
+    "caption": "Treatment room",
+    "category": "Clinic",
+    "width": 224,
+    "height": 298
+  },
+  {
+    "src": "/media/clinic-gallery/dr-girish-a-c.webp",
+    "caption": "Dr. Girish A C",
+    "category": "People & events",
+    "width": 244,
+    "height": 174
+  },
+  {
+    "src": "/media/clinic-gallery/recognition-ceremony.webp",
+    "caption": "Recognition ceremony",
+    "category": "People & events",
+    "width": 203,
+    "height": 136
+  },
+  {
+    "src": "/media/clinic-gallery/a-group-visit-to-the-treatment-room.webp",
+    "caption": "A group visit to the treatment room",
+    "category": "People & events",
+    "width": 244,
+    "height": 204
+  },
+  {
+    "src": "/media/clinic-gallery/group-photo-at-an-event.webp",
+    "caption": "Group photo at an event",
+    "category": "People & events",
+    "width": 244,
+    "height": 204
+  },
+  {
+    "src": "/media/clinic-gallery/group-photo-at-the-clinic.webp",
+    "caption": "Group photo at the clinic",
+    "category": "People & events",
+    "width": 244,
+    "height": 174
+  },
+  {
+    "src": "/media/clinic-gallery/photo-in-the-consultation-room.webp",
+    "caption": "Photo in the consultation room",
+    "category": "People & events",
+    "width": 244,
+    "height": 174
+  },
+  {
+    "src": "/media/clinic-gallery/photo-at-the-clinic.webp",
+    "caption": "Photo at the clinic",
+    "category": "People & events",
+    "width": 244,
+    "height": 174
+  },
+  {
+    "src": "/media/clinic-gallery/hair-restoration-poster.webp",
+    "caption": "Hair restoration poster",
+    "category": "Clinic posters",
+    "width": 244,
+    "height": 204
+  },
+  {
+    "src": "/media/clinic-gallery/hair-loss-awareness-poster.webp",
+    "caption": "Hair loss awareness poster",
+    "category": "Clinic posters",
+    "width": 244,
+    "height": 244
+  },
+  {
+    "src": "/media/clinic-gallery/prp-hair-treatment-poster.webp",
+    "caption": "PRP hair treatment poster",
+    "category": "Clinic posters",
+    "width": 244,
+    "height": 204
+  },
+  {
+    "src": "/media/clinic-gallery/facelift-information-poster.webp",
+    "caption": "Facelift information poster",
+    "category": "Clinic posters",
+    "width": 202,
+    "height": 203
+  },
+  {
+    "src": "/media/clinic-gallery/liposuction-information-poster.webp",
+    "caption": "Liposuction information poster",
+    "category": "Clinic posters",
+    "width": 244,
+    "height": 204
+  }
+]

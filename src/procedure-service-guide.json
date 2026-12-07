@@ -1,0 +1,2027 @@
+{
+  "rhinoplasty": {
+    "title": "Rhinoplasty",
+    "category": "FACE PROCEDURES",
+    "overview": "Nose reshaping changes the bone or cartilage that gives the nose its outline and support.",
+    "benefits": "It can soften a prominent bridge, refine the tip or improve airflow when a structural obstruction is treated.",
+    "candidate": "A consultation may help if a specific feature bothers you or an old injury affects your breathing. Nasal growth should usually be complete.",
+    "types": "Aesthetic rhinoplasty focuses on shape, functional rhinoplasty on airflow, and revision rhinoplasty on a previously operated nose.",
+    "process": "Examine the outside and inside of the nose, agree on shape and breathing goals, and choose an open or closed approach. Follow-up checks both airflow and healing.",
+    "recovery": [
+      [
+        "Days 1–7",
+        "Congestion, swelling and bruising are common. The team may remove a splint at about one week."
+      ],
+      [
+        "Weeks 2–6",
+        "Bruising fades and daily activities increase gradually. Ask when exercise and contact sports are safe."
+      ],
+      [
+        "Later months",
+        "The tip often settles last. The clinic's reference page allows up to a year for refinement."
+      ]
+    ],
+    "source": [
+      "NHS • Nose reshaping",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/nose-reshaping-rhinoplasty/"
+    ]
+  },
+  "primary-rhinoplasty": {
+    "title": "Primary Rhinoplasty",
+    "category": "FACE PROCEDURES",
+    "overview": "Primary rhinoplasty is a person's first nose reshaping operation.",
+    "benefits": "It can address bridge, tip or nostril concerns together while preserving breathing support.",
+    "candidate": "You may consider it after nasal growth is complete if you have never had rhinoplasty and can describe the change you want.",
+    "types": "Open or closed access may be used. Bridge reshaping, tip work or septal correction may be combined.",
+    "process": "Review photographs from several angles and assess nasal support before planning the first operation. Compare healing with the original goals at review.",
+    "recovery": [
+      [
+        "Days 1–7",
+        "Congestion, swelling and bruising are common. The team may remove a splint at about one week."
+      ],
+      [
+        "Weeks 2–6",
+        "Bruising fades and daily activities increase gradually. Ask when exercise and contact sports are safe."
+      ],
+      [
+        "Later months",
+        "The tip often settles last. The clinic's reference page allows up to a year for refinement."
+      ]
+    ],
+    "source": [
+      "NHS • Nose reshaping",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/nose-reshaping-rhinoplasty/"
+    ]
+  },
+  "revision-rhinoplasty": {
+    "title": "Revision Rhinoplasty",
+    "category": "FACE PROCEDURES",
+    "overview": "Revision rhinoplasty treats a shape or breathing concern that remains or develops after earlier nose surgery.",
+    "benefits": "It may rebuild lost support, improve an uneven contour or open a narrowed airway. Scar tissue can limit the correction.",
+    "candidate": "Seek assessment if a persistent concern affects daily life after healing. Your surgeon will discuss whether more time is needed before revision.",
+    "types": "Options range from a limited contour correction to reconstruction using cartilage grafts.",
+    "process": "Review earlier operative records if available, examine the airway and identify available cartilage. Agree on priorities and follow healing over an extended period.",
+    "recovery": [
+      [
+        "Days 1–7",
+        "Congestion, swelling and bruising are common. The team may remove a splint at about one week."
+      ],
+      [
+        "Weeks 2–6",
+        "Bruising fades and daily activities increase gradually. Ask when exercise and contact sports are safe."
+      ],
+      [
+        "Later months",
+        "Scarred tissue can settle more slowly than after a first operation. Your surgeon may monitor changes beyond a year."
+      ]
+    ],
+    "source": [
+      "NHS • Nose reshaping",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/nose-reshaping-rhinoplasty/"
+    ]
+  },
+  "male-rhinoplasty": {
+    "title": "Male Rhinoplasty",
+    "category": "FACE PROCEDURES",
+    "overview": "This is nose reshaping planned around a male patient's individual features and wishes.",
+    "benefits": "Bridge height, width or tip projection can be adjusted while retaining features you value.",
+    "candidate": "It may suit you if you can identify a shape or breathing concern and want a plan tailored to your face.",
+    "types": "Tip refinement, bridge reshaping or functional correction can be performed through open or closed access.",
+    "process": "Use profile and front views to discuss the desired bridge and tip. Check the septum and breathing before selecting the approach.",
+    "recovery": [
+      [
+        "Days 1–7",
+        "Congestion, swelling and bruising are common. The team may remove a splint at about one week."
+      ],
+      [
+        "Weeks 2–6",
+        "Bruising fades and daily activities increase gradually. Ask when exercise and contact sports are safe."
+      ],
+      [
+        "Later months",
+        "The tip often settles last. The clinic's reference page allows up to a year for refinement."
+      ]
+    ],
+    "source": [
+      "NHS • Nose reshaping",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/nose-reshaping-rhinoplasty/"
+    ]
+  },
+  "female-rhinoplasty": {
+    "title": "Female Rhinoplasty",
+    "category": "FACE PROCEDURES",
+    "overview": "This is nose reshaping planned around a female patient's facial structure and personal preferences.",
+    "benefits": "It may improve the balance of the nose with the cheeks, lips and chin or address an airway concern.",
+    "candidate": "Consider consultation if your nasal growth is complete and you want a specific change that fits your features.",
+    "types": "Bridge, tip and nostril changes may be considered alone or with septal correction.",
+    "process": "Discuss what you want to preserve as well as what you hope to change. Assess skin thickness, support and airflow before planning surgery.",
+    "recovery": [
+      [
+        "Days 1–7",
+        "Congestion, swelling and bruising are common. The team may remove a splint at about one week."
+      ],
+      [
+        "Weeks 2–6",
+        "Bruising fades and daily activities increase gradually. Ask when exercise and contact sports are safe."
+      ],
+      [
+        "Later months",
+        "The tip often settles last. The clinic's reference page allows up to a year for refinement."
+      ]
+    ],
+    "source": [
+      "NHS • Nose reshaping",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/nose-reshaping-rhinoplasty/"
+    ]
+  },
+  "functional-rhinoplasty": {
+    "title": "Functional Rhinoplasty",
+    "category": "FACE PROCEDURES",
+    "overview": "Functional rhinoplasty rebuilds the nasal framework when narrowing or collapse restricts airflow.",
+    "benefits": "It may make nasal breathing easier during rest or activity when a structural problem is the cause.",
+    "candidate": "Assessment is useful for persistent obstruction, particularly if the side of the nose draws inward during breathing.",
+    "types": "Nasal valve repair, structural cartilage grafting and combined septorhinoplasty are possible approaches.",
+    "process": "Assess the valve and septum and check for inflammation. Discuss which part causes the blockage and reassess breathing after swelling settles.",
+    "recovery": [
+      [
+        "Days 1–7",
+        "Congestion, swelling and bruising are common. The team may remove a splint at about one week."
+      ],
+      [
+        "Weeks 2–6",
+        "Bruising fades and daily activities increase gradually. Ask when exercise and contact sports are safe."
+      ],
+      [
+        "Later months",
+        "The tip often settles last. The clinic's reference page allows up to a year for refinement."
+      ]
+    ],
+    "source": [
+      "NHS • Nose reshaping",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/nose-reshaping-rhinoplasty/"
+    ]
+  },
+  "septoplasty": {
+    "title": "Septoplasty",
+    "category": "FACE PROCEDURES",
+    "overview": "Septoplasty straightens the internal partition between the two nasal passages.",
+    "benefits": "Improved space on the narrowed side can reduce obstruction caused by the septum.",
+    "candidate": "It may be considered if blockage affects sleep or daily activity and assessment confirms a septal cause.",
+    "types": "Septoplasty alone or combined with turbinate treatment or nasal valve repair, depending on the examination.",
+    "process": "Discuss symptoms on each side and examine the nasal lining and septum. If correction is appropriate, review congestion and airflow after surgery.",
+    "recovery": [
+      [
+        "First days",
+        "Internal swelling or splints can make breathing feel more blocked at first."
+      ],
+      [
+        "Weeks 1–2",
+        "An early review checks healing and removes splints if used. Congestion can continue."
+      ],
+      [
+        "Following months",
+        "Internal healing continues. Persistent blockage warrants reassessment of the septum, valve and nasal lining."
+      ]
+    ],
+    "source": [
+      "Cleveland Clinic • Septoplasty",
+      "https://my.clevelandclinic.org/health/treatments/17779-septoplasty"
+    ]
+  },
+  "deviated-septum": {
+    "title": "Deviated Septum",
+    "category": "FACE PROCEDURES",
+    "overview": "A deviated septum is a bend in the wall inside the nose. This service evaluates whether the bend explains your symptoms.",
+    "benefits": "Identifying the cause helps distinguish a structural blockage from allergy or swelling and guides treatment.",
+    "candidate": "Consider assessment for persistent one-sided or two-sided obstruction. A bend without symptoms may need no treatment.",
+    "types": "Observation, treatment of coexisting inflammation, or septoplasty for a symptomatic structural blockage.",
+    "process": "Describe when blockage occurs and any injury or allergy history. An examination guides a trial of medical care or discussion of surgery.",
+    "recovery": [
+      [
+        "If managed without surgery",
+        "There is no surgical downtime. If you have septoplasty, expect congestion during the first days."
+      ],
+      [
+        "Weeks 1–2",
+        "An early review checks healing and removes splints if used. Congestion can continue."
+      ],
+      [
+        "Following months",
+        "Internal healing continues. Persistent blockage warrants reassessment of the septum, valve and nasal lining."
+      ]
+    ],
+    "source": [
+      "Cleveland Clinic • Septoplasty",
+      "https://my.clevelandclinic.org/health/treatments/17779-septoplasty"
+    ]
+  },
+  "functional-nasal-surgery": {
+    "title": "Functional Nasal Surgery",
+    "category": "FACE PROCEDURES",
+    "overview": "This term covers operations that improve the passage of air through the nose.",
+    "benefits": "Targeted correction can ease obstruction caused by the septum, enlarged turbinates or a weak nasal valve.",
+    "candidate": "Assessment may help if troublesome blockage continues despite appropriate treatment for nasal inflammation.",
+    "types": "Septoplasty, turbinate reduction, nasal valve repair or a combination.",
+    "process": "Locate the source of narrowing, discuss nonsurgical treatment and select the smallest suitable intervention. Review airflow after internal swelling eases.",
+    "recovery": [
+      [
+        "First days",
+        "Internal swelling or splints can make breathing feel more blocked at first."
+      ],
+      [
+        "Weeks 1–2",
+        "An early review checks healing and removes splints if used. Congestion can continue."
+      ],
+      [
+        "Following months",
+        "Internal healing continues. Persistent blockage warrants reassessment of the septum, valve and nasal lining."
+      ]
+    ],
+    "source": [
+      "Cleveland Clinic • Septoplasty",
+      "https://my.clevelandclinic.org/health/treatments/17779-septoplasty"
+    ]
+  },
+  "deep-plane-facelift": {
+    "title": "Deep Plane Facelift",
+    "category": "FACE PROCEDURES",
+    "overview": "A deep plane facelift lifts deeper facial tissue together with the overlying skin to address descent in the cheeks and lower face.",
+    "benefits": "It may soften jowls and restore definition where the cheek meets the jaw.",
+    "candidate": "It may suit people with tissue descent who understand the risks of bruising, bleeding and facial nerve injury.",
+    "types": "The deep plane approach can be planned for the face alone or combined with neck correction.",
+    "process": "Assess where tissue has descended, discuss incisions around the ear and review the need for neck work. Follow-up checks skin healing and facial movement.",
+    "recovery": [
+      [
+        "First week",
+        "Bruising, swelling and tightness can be noticeable. The team checks dressings and incisions."
+      ],
+      [
+        "Weeks 2–4",
+        "Many people feel ready for more daily activity. Numbness or visible swelling may persist."
+      ],
+      [
+        "Later months",
+        "Contours and scars continue to settle. Recovery is longer when several areas are treated together."
+      ]
+    ],
+    "source": [
+      "NHS • Facelift",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/facelift/"
+    ]
+  },
+  "full-facelift": {
+    "title": "Full Facelift",
+    "category": "FACE PROCEDURES",
+    "overview": "A full facelift repositions deeper tissues and adjusts loose skin across the lower face, often including the neck.",
+    "benefits": "It may improve cheek descent, jowls and the transition into the neck.",
+    "candidate": "Consider assessment if several areas of laxity bother you and you can plan for a longer recovery than a limited lift.",
+    "types": "Techniques include SMAS tightening or repositioning and deep plane lifting, with neck treatment when indicated.",
+    "process": "Map the cheeks, jaw and neck together. Agree on the incision pattern and review healing around the ears and hairline.",
+    "recovery": [
+      [
+        "First week",
+        "Bruising, swelling and tightness can be noticeable. The team checks dressings and incisions."
+      ],
+      [
+        "Weeks 2–4",
+        "Many people feel ready for more daily activity. Numbness or visible swelling may persist."
+      ],
+      [
+        "Later months",
+        "Contours and scars continue to settle. Recovery is longer when several areas are treated together."
+      ]
+    ],
+    "source": [
+      "NHS • Facelift",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/facelift/"
+    ]
+  },
+  "mini-facelift": {
+    "title": "Mini Facelift",
+    "category": "FACE PROCEDURES",
+    "overview": "A mini facelift uses a more limited lift to address early sagging in the lower face.",
+    "benefits": "It may reduce mild jowling with a smaller area of tissue adjustment.",
+    "candidate": "It may suit someone with early lower-face laxity and little excess neck skin. More advanced laxity may require a different plan.",
+    "types": "Short-scar lower-face lift, sometimes with limited tightening of underlying support tissue.",
+    "process": "Assess the amount of loose skin and show which areas a limited lift can reach. Review the jawline and incision sites as swelling settles.",
+    "recovery": [
+      [
+        "First week",
+        "Bruising, swelling and tightness can be noticeable. The team checks dressings and incisions."
+      ],
+      [
+        "Weeks 2–4",
+        "Many people feel ready for more daily activity. Numbness or visible swelling may persist."
+      ],
+      [
+        "Later months",
+        "Contours and scars continue to settle. Recovery is longer when several areas are treated together."
+      ]
+    ],
+    "source": [
+      "NHS • Facelift",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/facelift/"
+    ]
+  },
+  "neck-face-lift": {
+    "title": "Neck & Face Lift",
+    "category": "FACE PROCEDURES",
+    "overview": "A combined lift treats loose tissue of the lower face and neck in one surgical plan.",
+    "benefits": "It may improve jowls together with neck folds or visible muscle bands.",
+    "candidate": "Consider consultation when both the jawline and neck bother you and you can arrange help during early recovery.",
+    "types": "Facelift with neck skin redraping, neck muscle tightening or selected fat reduction.",
+    "process": "Assess skin, fat and muscle separately. Discuss the extent of combined surgery, then monitor both the neck and facial incisions.",
+    "recovery": [
+      [
+        "First week",
+        "Bruising, swelling and tightness can be noticeable. The team checks dressings and incisions."
+      ],
+      [
+        "Weeks 2–4",
+        "Many people feel ready for more daily activity. Numbness or visible swelling may persist."
+      ],
+      [
+        "Later months",
+        "Contours and scars continue to settle. Recovery is longer when several areas are treated together."
+      ]
+    ],
+    "source": [
+      "NHS • Facelift",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/facelift/"
+    ]
+  },
+  "neck-lift": {
+    "title": "Neck Lift",
+    "category": "FACE PROCEDURES",
+    "overview": "A neck lift adjusts loose neck skin and, when appropriate, the muscle layer underneath.",
+    "benefits": "It can soften neck bands and give the area below the jaw a more defined outline.",
+    "candidate": "It may suit you if loose skin or banding is the main concern and the skin is unlikely to retract after fat removal alone.",
+    "types": "Skin redraping, platysma muscle tightening or a combined approach.",
+    "process": "Examine the neck at rest and in motion, discuss scar placement, and review swelling and neck movement during follow-up.",
+    "recovery": [
+      [
+        "First week",
+        "Bruising, swelling and tightness can be noticeable. The team checks dressings and incisions."
+      ],
+      [
+        "Weeks 2–4",
+        "Many people feel ready for more daily activity. Numbness or visible swelling may persist."
+      ],
+      [
+        "Later months",
+        "Contours and scars continue to settle. Recovery is longer when several areas are treated together."
+      ]
+    ],
+    "source": [
+      "NHS • Facelift",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/facelift/"
+    ]
+  },
+  "neck-contouring": {
+    "title": "Neck Contouring",
+    "category": "FACE PROCEDURES",
+    "overview": "Neck contouring is a treatment plan for fullness, loose skin or muscle banding beneath the chin.",
+    "benefits": "Matching the approach to the cause can improve the chin-to-neck outline.",
+    "candidate": "It may help if fullness is localised and your surgeon can distinguish fat from skin laxity or deeper structures.",
+    "types": "Submental liposuction for selected fat deposits, a neck lift for loose skin, or a combined approach.",
+    "process": "Examine skin recoil and deeper anatomy. Compare fat removal with lifting, then review the outline once early swelling has settled.",
+    "recovery": [
+      [
+        "First week",
+        "Bruising, swelling and tightness can be noticeable. The team checks dressings and incisions."
+      ],
+      [
+        "Weeks 2–4",
+        "Many people feel ready for more daily activity. Numbness or visible swelling may persist."
+      ],
+      [
+        "Later months",
+        "Contours and scars continue to settle. Recovery is longer when several areas are treated together."
+      ]
+    ],
+    "source": [
+      "NHS • Facelift",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/facelift/"
+    ]
+  },
+  "neck-jawline-lift": {
+    "title": "Neck & Jawline Lift",
+    "category": "FACE PROCEDURES",
+    "overview": "This lift treats sagging along the lower jaw and adjoining upper neck.",
+    "benefits": "It can reduce jowling and improve continuity from the chin to the angle of the jaw.",
+    "candidate": "Consider assessment if loose tissue interrupts the jawline and you want to address the upper neck at the same time.",
+    "types": "Lower-face lift with neck tightening, sometimes with targeted fat reduction.",
+    "process": "Trace the jawline with you, identify skin and muscle contributions, and plan treatment around the ear and under the chin if needed.",
+    "recovery": [
+      [
+        "First week",
+        "Bruising, swelling and tightness can be noticeable. The team checks dressings and incisions."
+      ],
+      [
+        "Weeks 2–4",
+        "Many people feel ready for more daily activity. Numbness or visible swelling may persist."
+      ],
+      [
+        "Later months",
+        "Contours and scars continue to settle. Recovery is longer when several areas are treated together."
+      ]
+    ],
+    "source": [
+      "NHS • Facelift",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/facelift/"
+    ]
+  },
+  "brow-lift": {
+    "title": "Brow Lift & Forehead Lift",
+    "category": "FACE PROCEDURES",
+    "overview": "A brow lift repositions a low brow and can reduce forehead heaviness.",
+    "benefits": "It may open up the area above the eyes where brow descent contributes to hooding.",
+    "candidate": "Assessment is useful if raising the brow changes the heaviness. Upper eyelid skin or eyelid droop may need separate care.",
+    "types": "Endoscopic, temporal or direct brow lift, depending on brow shape, hairline and goals.",
+    "process": "Assess brow height, hairline, forehead movement and eyelid position. Discuss scar visibility and review symmetry after swelling eases.",
+    "recovery": [
+      [
+        "First week",
+        "Bruising, swelling and tightness can be noticeable. The team checks dressings and incisions."
+      ],
+      [
+        "Weeks 2–4",
+        "Many people feel ready for more daily activity. Numbness or visible swelling may persist."
+      ],
+      [
+        "Later months",
+        "Contours and scars continue to settle. Recovery is longer when several areas are treated together."
+      ]
+    ],
+    "source": [
+      "ASPS • Brow lift recovery",
+      "https://www.plasticsurgery.org/cosmetic-procedures/brow-lift/recovery"
+    ]
+  },
+  "blepharoplasty": {
+    "title": "Blepharoplasty",
+    "category": "FACE PROCEDURES",
+    "overview": "Eyelid surgery removes or repositions selected skin or fat in the upper or lower lids.",
+    "benefits": "It can reduce upper-lid hooding or lower-lid bags. Upper-lid surgery may improve sight when excess skin blocks the visual field.",
+    "candidate": "Consider evaluation if eyelid changes affect vision or appearance. Dry eyes, thyroid eye disease and eyelid position matter.",
+    "types": "Upper-lid, lower-lid or combined blepharoplasty.",
+    "process": "Check the eye surface, brow and lid support. Match the incision and tissue adjustment to the cause, then review eye closure and comfort.",
+    "recovery": [
+      [
+        "First days",
+        "Bruising, swelling and eye irritation are common. Sudden vision change or severe eye pain needs urgent attention."
+      ],
+      [
+        "Around weeks 1–2",
+        "The team checks closure, lid position and stitches if used. Visible bruising can remain."
+      ],
+      [
+        "Following weeks to months",
+        "Swelling and scar colour settle gradually. Dryness or difficulty closing the eyes deserves review."
+      ]
+    ],
+    "source": [
+      "American Society of Plastic Surgeons • Eyelid surgery",
+      "https://www.plasticsurgery.org/cosmetic-procedures/eyelid-surgery/candidates"
+    ]
+  },
+  "upper-blepharoplasty": {
+    "title": "Upper Blepharoplasty",
+    "category": "FACE PROCEDURES",
+    "overview": "Upper blepharoplasty removes redundant upper-lid skin, usually through the natural lid fold.",
+    "benefits": "It may make the crease more visible or relieve obstruction from overhanging skin.",
+    "candidate": "Assessment can distinguish excess skin from a low brow or a drooping eyelid muscle, which need different treatment.",
+    "types": "Skin-only correction or selected skin and fat adjustment. Eyelid muscle repair is a separate decision.",
+    "process": "Check lid height, closure and dry-eye symptoms. Mark the skin conservatively and reassess closure during healing.",
+    "recovery": [
+      [
+        "First days",
+        "Bruising, swelling and eye irritation are common. Sudden vision change or severe eye pain needs urgent attention."
+      ],
+      [
+        "Around weeks 1–2",
+        "The team checks closure, lid position and stitches if used. Visible bruising can remain."
+      ],
+      [
+        "Following weeks to months",
+        "Swelling and scar colour settle gradually. Dryness or difficulty closing the eyes deserves review."
+      ]
+    ],
+    "source": [
+      "American Society of Plastic Surgeons • Eyelid surgery",
+      "https://www.plasticsurgery.org/cosmetic-procedures/eyelid-surgery/candidates"
+    ]
+  },
+  "lower-blepharoplasty": {
+    "title": "Lower Blepharoplasty",
+    "category": "FACE PROCEDURES",
+    "overview": "Lower-lid surgery treats bags or loose skin beneath the eyes by adjusting fat, skin or lid support.",
+    "benefits": "It may smooth the transition between the lower lid and cheek. Pigment-related dark circles can remain.",
+    "candidate": "It may suit people with persistent under-eye bags after evaluation of lid laxity and eye health.",
+    "types": "An incision inside the lid or below the lash line, with fat repositioning or removal when appropriate.",
+    "process": "Examine lid support and cheek volume. Discuss whether skin adjustment is needed and check lid position at follow-up.",
+    "recovery": [
+      [
+        "First days",
+        "Bruising, swelling and eye irritation are common. Sudden vision change or severe eye pain needs urgent attention."
+      ],
+      [
+        "Around weeks 1–2",
+        "The team checks closure, lid position and stitches if used. Visible bruising can remain."
+      ],
+      [
+        "Following weeks to months",
+        "Swelling and scar colour settle gradually. Dryness or difficulty closing the eyes deserves review."
+      ]
+    ],
+    "source": [
+      "American Society of Plastic Surgeons • Eyelid surgery",
+      "https://www.plasticsurgery.org/cosmetic-procedures/eyelid-surgery/candidates"
+    ]
+  },
+  "asian-blepharoplasty-double-eyelid-surgery": {
+    "title": "Asian Blepharoplasty",
+    "category": "FACE PROCEDURES",
+    "overview": "Also called double-eyelid surgery, this procedure creates or defines an upper-lid crease at a height chosen with the patient.",
+    "benefits": "It can change crease visibility and shape while respecting existing eyelid features.",
+    "candidate": "It may suit someone who personally wants a defined crease and understands that some asymmetry can remain.",
+    "types": "Suture-based crease formation or an incisional approach, depending on skin and soft tissue.",
+    "process": "Discuss crease height with the eyes open and closed. Check eyelid function and reassess the fold as swelling subsides.",
+    "recovery": [
+      [
+        "First days",
+        "Bruising, swelling and eye irritation are common. Sudden vision change or severe eye pain needs urgent attention."
+      ],
+      [
+        "Around weeks 1–2",
+        "The team checks closure, lid position and stitches if used. Visible bruising can remain."
+      ],
+      [
+        "Following weeks to months",
+        "Swelling and scar colour settle gradually. Dryness or difficulty closing the eyes deserves review."
+      ]
+    ],
+    "source": [
+      "Clinical review • Upper-lid crease surgery",
+      "https://pubmed.ncbi.nlm.nih.gov/34579834/"
+    ]
+  },
+  "lip-lift": {
+    "title": "Lip Lift",
+    "category": "FACE PROCEDURES",
+    "overview": "A lip lift changes the position of the upper lip or mouth corners by removing a small amount of skin.",
+    "benefits": "It can increase visible pink lip or change the resting position of a downturned corner.",
+    "candidate": "Consider assessment when position or lip length is the concern and you accept a permanent scar.",
+    "types": "Subnasal upper lip lift, direct lip lift or corner lip lift.",
+    "process": "Measure the lip at rest and while smiling. Discuss the proposed scar and how the change may affect tooth show.",
+    "recovery": [
+      [
+        "First days",
+        "Swelling can temporarily exaggerate the change. Eating and smiling may feel different."
+      ],
+      [
+        "First few weeks",
+        "The team reviews the wound and any stitches. Tightness and uneven swelling often ease gradually."
+      ],
+      [
+        "Later months",
+        "Scar colour, movement and the final outline continue to change as tissue softens."
+      ]
+    ],
+    "source": [
+      "Cleveland Clinic • Lip lift",
+      "https://my.clevelandclinic.org/health/procedures/lip-lift"
+    ]
+  },
+  "upper-lip-lift": {
+    "title": "Upper Lip Lift",
+    "category": "FACE PROCEDURES",
+    "overview": "An upper lip lift shortens the skin distance between the nose and upper lip, usually with an incision beneath the nose.",
+    "benefits": "It may expose more of the upper lip and upper teeth at rest.",
+    "candidate": "It may suit a longer upper lip with limited tooth show. The existing smile and gum exposure influence the plan.",
+    "types": "Subnasal or bullhorn lift, with the amount and distribution of lift tailored to the lip.",
+    "process": "Assess lip length, dental show and nasal base. Agree on a conservative change and review the scar beneath the nose.",
+    "recovery": [
+      [
+        "First days",
+        "Swelling can temporarily exaggerate the change. Eating and smiling may feel different."
+      ],
+      [
+        "First few weeks",
+        "The team reviews the wound and any stitches. Tightness and uneven swelling often ease gradually."
+      ],
+      [
+        "Later months",
+        "Scar colour, movement and the final outline continue to change as tissue softens."
+      ]
+    ],
+    "source": [
+      "Cleveland Clinic • Lip lift",
+      "https://my.clevelandclinic.org/health/procedures/lip-lift"
+    ]
+  },
+  "corner-lip-lift": {
+    "title": "Corner Lip Lift",
+    "category": "FACE PROCEDURES",
+    "overview": "A corner lift raises the outer ends of the mouth by adjusting the skin beside each corner.",
+    "benefits": "It may soften a downturned resting expression.",
+    "candidate": "Consider consultation if the corners sit low at rest and you accept scars close to the mouth.",
+    "types": "Isolated corner lift or corner lift combined with a central upper lip lift.",
+    "process": "Examine both corners at rest and during speech. Discuss asymmetry and scar position before choosing the extent of lift.",
+    "recovery": [
+      [
+        "First days",
+        "Swelling can temporarily exaggerate the change. Eating and smiling may feel different."
+      ],
+      [
+        "First few weeks",
+        "The team reviews the wound and any stitches. Tightness and uneven swelling often ease gradually."
+      ],
+      [
+        "Later months",
+        "Scar colour, movement and the final outline continue to change as tissue softens."
+      ]
+    ],
+    "source": [
+      "Cleveland Clinic • Lip lift",
+      "https://my.clevelandclinic.org/health/procedures/lip-lift"
+    ]
+  },
+  "lip-reduction": {
+    "title": "Lip Reduction",
+    "category": "FACE PROCEDURES",
+    "overview": "Lip reduction removes selected tissue from the inner lip to reduce bulk.",
+    "benefits": "It can reduce projection or improve the balance between upper and lower lips.",
+    "candidate": "It may suit stable excess lip volume. New or intermittent swelling needs assessment before cosmetic surgery.",
+    "types": "Upper lip, lower lip or both lips, with the reduction tailored to their proportions.",
+    "process": "Assess the cause of fullness and how the lips meet. Discuss an internal incision and review speech, sensation and symmetry during healing.",
+    "recovery": [
+      [
+        "First days",
+        "Swelling can temporarily exaggerate the change. Eating and smiling may feel different."
+      ],
+      [
+        "First few weeks",
+        "The team reviews the wound and any stitches. Tightness and uneven swelling often ease gradually."
+      ],
+      [
+        "Later months",
+        "Scar colour, movement and the final outline continue to change as tissue softens."
+      ]
+    ],
+    "source": [
+      "Cleveland Clinic • Lip reduction",
+      "https://my.clevelandclinic.org/health/procedures/lip-reduction-surgery"
+    ]
+  },
+  "lip-augmentation": {
+    "title": "Lip Augmentation",
+    "category": "FACE PROCEDURES",
+    "overview": "Lip augmentation increases fullness or changes lip definition using a temporary or surgical approach.",
+    "benefits": "It may add volume or improve a difference in shape between the lips.",
+    "candidate": "Assessment may help if you want more fullness and understand the differences in duration, risks and reversibility.",
+    "types": "Temporary hyaluronic acid filler, fat transfer or selected implants. Each requires a different risk discussion.",
+    "process": "Discuss the desired shape, earlier injections and medical history. Choose the approach and arrange method-specific follow-up.",
+    "recovery": [
+      [
+        "First days",
+        "Filler can cause swelling and bruising. Unusual pain, pale or dusky skin, or visual symptoms after injection need immediate medical attention."
+      ],
+      [
+        "Following weeks",
+        "Filler swelling usually subsides earlier than healing from an implant or fat graft. Your review depends on the method."
+      ],
+      [
+        "Later",
+        "Temporary fillers wear off. Grafted fat and implants need different follow-up if shape or texture changes."
+      ]
+    ],
+    "source": [
+      "NHS • Procedures and treatment choices",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/"
+    ]
+  },
+  "surgical-lip-augmentation": {
+    "title": "Surgical Lip Augmentation",
+    "category": "FACE PROCEDURES",
+    "overview": "Surgical lip augmentation adds volume using a graft or implant rather than a routine filler injection.",
+    "benefits": "It may offer longer-lasting fullness, although fat survival varies and an implant can require revision.",
+    "candidate": "It may suit adults seeking a longer-term change who accept the possibility of unevenness or another procedure.",
+    "types": "Fat grafting, tissue grafting or a lip implant in selected cases.",
+    "process": "Examine lip mobility and available space. Compare graft and implant options and review lip movement and healing afterwards.",
+    "recovery": [
+      [
+        "First days",
+        "Swelling can temporarily exaggerate the change. Eating and smiling may feel different."
+      ],
+      [
+        "First few weeks",
+        "The team reviews the wound and any stitches. Tightness and uneven swelling often ease gradually."
+      ],
+      [
+        "Later months",
+        "Fat retention or implant position becomes easier to assess. Persistent firmness, pain or asymmetry needs review."
+      ]
+    ],
+    "source": [
+      "NHS • Surgical fat transfer",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/surgical-fat-transfer/"
+    ]
+  },
+  "otoplasty": {
+    "title": "Otoplasty",
+    "category": "FACE PROCEDURES",
+    "overview": "Otoplasty reshapes the external ear cartilage to change its prominence or contour.",
+    "benefits": "It can bring prominent ears closer to the head or improve the balance between sides.",
+    "candidate": "It may suit adults or children with sufficiently developed ears who personally want correction. A child's wishes matter.",
+    "types": "Ear pinning, cartilage reshaping or selected correction of an earlier operation.",
+    "process": "Examine both ears from the front and back. Agree on a natural position and review protection of the ears during healing.",
+    "recovery": [
+      [
+        "First week",
+        "Dressings protect the ears while tenderness and swelling begin to settle."
+      ],
+      [
+        "Following weeks",
+        "Follow the surgeon's headband and sleep advice. Resume school or work according to comfort and the care plan."
+      ],
+      [
+        "Later",
+        "Return to contact sport only after clearance. Residual tenderness can outlast visible bruising."
+      ]
+    ],
+    "source": [
+      "American Society of Plastic Surgeons • Ear surgery recovery",
+      "https://www.plasticsurgery.org/cosmetic-procedures/ear-surgery/recovery"
+    ]
+  },
+  "chin-augmentation": {
+    "title": "Chin Implant Surgery",
+    "category": "FACE PROCEDURES",
+    "overview": "A shaped implant is placed over the chin bone to increase projection or change its outline.",
+    "benefits": "It may improve profile balance between the chin, nose and neck.",
+    "candidate": "A small or recessed chin with an appropriate bite may be suitable. Bite problems may need jaw specialist assessment.",
+    "types": "Implants vary in shape and projection. Sliding genioplasty is a separate bone-based option.",
+    "process": "Assess facial profile, bite and soft tissue. Discuss implant size, scar location and risks such as displacement or altered sensation.",
+    "recovery": [
+      [
+        "First days",
+        "Swelling, tightness or lower-lip numbness may affect comfort when eating."
+      ],
+      [
+        "First few weeks",
+        "Follow-up checks the wound and implant position. Resume activities according to the incision and surgeon's advice."
+      ],
+      [
+        "Later months",
+        "The final profile becomes clearer as swelling falls. New asymmetry or persistent numbness needs review."
+      ]
+    ],
+    "source": [
+      "American Society of Plastic Surgeons • Chin surgery recovery",
+      "https://www.plasticsurgery.org/cosmetic-procedures/chin-surgery/recovery"
+    ]
+  },
+  "dimple-creation": {
+    "title": "Dimple Creation Surgery",
+    "category": "FACE PROCEDURES",
+    "overview": "Dimpleplasty creates an attachment inside the cheek so a small indentation forms, usually most visible on smiling.",
+    "benefits": "It can add a cheek dimple on one or both sides. Depth and symmetry vary.",
+    "candidate": "It may suit someone who wants a lasting indentation and accepts that it may also show at rest.",
+    "types": "One-sided or two-sided cheek dimple creation, with placement tailored to the smile.",
+    "process": "Mark the position together while smiling. Discuss depth and whether the dimple might persist at rest or soften over time.",
+    "recovery": [
+      [
+        "First days",
+        "The cheek may be swollen and the dimple can appear deep even at rest."
+      ],
+      [
+        "Following weeks",
+        "The inside of the cheek heals and the indentation often softens."
+      ],
+      [
+        "Later months",
+        "Review its depth at rest and on smiling. Persistence varies and the indentation can fade or remain visible."
+      ]
+    ],
+    "source": [
+      "Published clinical series • Dimple creation",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3385407/"
+    ]
+  },
+  "face-liposuction": {
+    "title": "Face Liposuction",
+    "category": "FACE PROCEDURES",
+    "overview": "Facial liposuction reduces selected superficial fat deposits in the lower face or beneath the chin.",
+    "benefits": "It can refine local fullness where the skin has enough elasticity to settle over a smaller volume.",
+    "candidate": "It may suit a defined pocket of fat. Thin faces or marked skin laxity can develop hollowness or unevenness.",
+    "types": "Limited lower-face suction, under-chin suction or a combined contouring plan.",
+    "process": "Identify which fat is safely accessible and assess skin recoil. Agree how much fullness to preserve and review symmetry after swelling resolves.",
+    "recovery": [
+      [
+        "First days",
+        "Soreness, bruising and swelling are expected in the treated area. Follow the prescribed support and movement plan."
+      ],
+      [
+        "Following weeks",
+        "Swelling usually declines gradually. Return to exercise depends on the sites and extent treated."
+      ],
+      [
+        "Later months",
+        "Reassess contour when swelling has settled. Firmness or unevenness can take time to resolve."
+      ]
+    ],
+    "source": [
+      "NHS • Liposuction",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/liposuction/"
+    ]
+  },
+  "double-chin-liposuction": {
+    "title": "Double Chin Liposuction",
+    "category": "FACE PROCEDURES",
+    "overview": "Submental liposuction removes a localised layer of fat beneath the chin.",
+    "benefits": "It may sharpen the transition between chin and neck.",
+    "candidate": "It may suit people with pinchable under-chin fat and adequate skin elasticity. Chin projection and muscle bands also affect the outline.",
+    "types": "Isolated under-chin suction or treatment alongside a neck lift when loose skin is significant.",
+    "process": "Assess the fullness in profile and from the front. Discuss whether skin can retract and whether a support garment is appropriate.",
+    "recovery": [
+      [
+        "First days",
+        "Soreness, bruising and swelling are expected in the treated area. Follow the prescribed support and movement plan."
+      ],
+      [
+        "Following weeks",
+        "Swelling usually declines gradually. Return to exercise depends on the sites and extent treated."
+      ],
+      [
+        "Later months",
+        "Reassess contour when swelling has settled. Firmness or unevenness can take time to resolve."
+      ]
+    ],
+    "source": [
+      "NHS • Liposuction",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/liposuction/"
+    ]
+  },
+  "cheek-liposuction": {
+    "title": "Cheek Liposuction",
+    "category": "FACE PROCEDURES",
+    "overview": "Cheek liposuction selectively reduces superficial cheek fat. Buccal fat removal targets a separate, deeper fat pad.",
+    "benefits": "It may reduce a localised bulge in a carefully selected cheek.",
+    "candidate": "Assessment should consider existing cheek volume and the chance of looking hollow as the face ages.",
+    "types": "Limited suction of suitable superficial fat or observation. Deep buccal fat surgery requires a separate assessment.",
+    "process": "Assess cheek thickness and asymmetry, discuss facial nerve and contour risks, then review the result after swelling fades.",
+    "recovery": [
+      [
+        "First days",
+        "Soreness, bruising and swelling are expected in the treated area. Follow the prescribed support and movement plan."
+      ],
+      [
+        "Following weeks",
+        "Swelling usually declines gradually. Return to exercise depends on the sites and extent treated."
+      ],
+      [
+        "Later months",
+        "Reassess contour when swelling has settled. Firmness or unevenness can take time to resolve."
+      ]
+    ],
+    "source": [
+      "NHS • Liposuction",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/liposuction/"
+    ]
+  },
+  "jawline-contouring": {
+    "title": "Jawline Contouring",
+    "category": "FACE PROCEDURES",
+    "overview": "Jawline contouring changes the outline of the lower face by addressing fat, loose tissue or chin projection.",
+    "benefits": "It may improve definition at the jaw edge or balance the chin with the neck.",
+    "candidate": "It may suit a specific contour concern once its cause is identified. Bite changes or marked skeletal asymmetry warrant specialist assessment.",
+    "types": "Under-chin liposuction, lower-face lifting or chin augmentation, selected for the underlying anatomy.",
+    "process": "Examine the jaw at rest and in profile. Compare the effect of fat, skin and bone before choosing treatment or observation.",
+    "recovery": [
+      [
+        "First days",
+        "Bruising and swelling depend on whether the treatment involved suction, lifting or an implant."
+      ],
+      [
+        "Following weeks",
+        "Check wound healing and lower-lip or chin sensation before increasing activity."
+      ],
+      [
+        "Later months",
+        "Review the jawline once swelling has settled. An implant or combined lift may require additional follow-up."
+      ]
+    ],
+    "source": [
+      "American Society of Plastic Surgeons • Neck lift",
+      "https://www.plasticsurgery.org/cosmetic-procedures/neck-lift/candidates"
+    ]
+  },
+  "facial-fat-grafting": {
+    "title": "Fat Grafting Surgery",
+    "category": "FACE PROCEDURES",
+    "overview": "Facial fat grafting transfers small amounts of your own fat to areas that have lost volume.",
+    "benefits": "It may soften hollow areas or improve contour differences in the cheeks or other selected sites.",
+    "candidate": "It may suit stable volume loss with adequate donor fat. The amount of fat that survives is variable.",
+    "types": "Targeted correction of one hollow or multi-area facial volume restoration.",
+    "process": "Map volume loss, select a donor site and discuss partial fat resorption. Review both the donor and treated areas before considering any further session.",
+    "recovery": [
+      [
+        "First days",
+        "Both donor and recipient areas may swell or bruise. Early fullness includes swelling."
+      ],
+      [
+        "Following weeks",
+        "Tenderness generally eases. Protect the grafted area as directed and review any persistent lump."
+      ],
+      [
+        "Around 3–6 months",
+        "Retained volume becomes easier to judge as some fat is reabsorbed. A later session can then be discussed."
+      ]
+    ],
+    "source": [
+      "NHS • Surgical fat transfer",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/surgical-fat-transfer/"
+    ]
+  },
+  "breast-augmentation": {
+    "title": "Breast Augmentation",
+    "category": "BREAST PROCEDURES",
+    "overview": "Breast augmentation adds volume with implants or, for selected patients, transferred fat.",
+    "benefits": "It may restore fullness after weight change or pregnancy and improve size balance between breasts.",
+    "candidate": "It may suit adults whose breast development is complete and who understand the long-term implications of each option.",
+    "types": "Implant augmentation, fat transfer or a combined approach. A lift may be needed if nipple position is the main concern.",
+    "process": "Discuss desired size, examine the skin envelope and compare implants with fat transfer. Plan follow-up and future breast screening.",
+    "recovery": [
+      [
+        "First days",
+        "Tightness, soreness and swelling are common. A support bra or dressings may be recommended."
+      ],
+      [
+        "Following weeks",
+        "The team checks incisions and advises on work, lifting and exercise based on the operation."
+      ],
+      [
+        "Later months",
+        "Breast shape and scars settle gradually. Follow the screening or device-monitoring plan agreed at review."
+      ]
+    ],
+    "source": [
+      "NHS • Cosmetic breast and body procedures",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/"
+    ]
+  },
+  "silicone-breast-implants": {
+    "title": "Silicone Breast Implants",
+    "category": "BREAST PROCEDURES",
+    "overview": "These implants have a silicone shell filled with silicone gel and are used to increase or restore breast volume.",
+    "benefits": "They offer a choice of dimensions and projection for a planned change in breast shape.",
+    "candidate": "You should be comfortable with long-term follow-up and the possibility of further surgery. Implants have a limited lifespan.",
+    "types": "Implant sizes, profiles and placement above or beneath muscle are selected for the individual's tissues.",
+    "process": "Review device information, risks of capsule tightening and silent rupture, and future imaging. Record the device details and arrange follow-up.",
+    "recovery": [
+      [
+        "First days",
+        "Tightness, soreness and swelling are common. A support bra or dressings may be recommended."
+      ],
+      [
+        "Following weeks",
+        "The team checks incisions and advises on work, lifting and exercise based on the operation."
+      ],
+      [
+        "Later months",
+        "Breast shape and scars settle gradually. Follow the screening or device-monitoring plan agreed at review."
+      ]
+    ],
+    "source": [
+      "FDA • Breast implant risks",
+      "https://www.fda.gov/medical-devices/breast-implants/risks-and-complications-breast-implants"
+    ]
+  },
+  "breast-augmentation-by-fat-grafting": {
+    "title": "Breast Augmentation With Fat Transfer",
+    "category": "BREAST PROCEDURES",
+    "overview": "Fat taken from another area of the body is transferred to the breasts to add volume.",
+    "benefits": "It may provide a modest increase or improve a contour difference using your own tissue.",
+    "candidate": "It may suit people seeking a modest change who have enough donor fat and accept that some volume will be reabsorbed.",
+    "types": "A single session or staged sessions, sometimes focused on a particular area of asymmetry.",
+    "process": "Assess the breasts and donor areas and discuss the effect on future imaging. Review retained volume after swelling resolves.",
+    "recovery": [
+      [
+        "First days",
+        "Both donor and recipient areas may swell or bruise. Early fullness includes swelling."
+      ],
+      [
+        "Following weeks",
+        "Tenderness generally eases. Protect the grafted area as directed and review any persistent lump."
+      ],
+      [
+        "Around 3–6 months",
+        "Retained volume becomes easier to judge as some fat is reabsorbed. A later session can then be discussed."
+      ]
+    ],
+    "source": [
+      "NHS • Surgical fat transfer",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/surgical-fat-transfer/"
+    ]
+  },
+  "breast-lift": {
+    "title": "Breast Lift",
+    "category": "BREAST PROCEDURES",
+    "overview": "A breast lift, or mastopexy, reshapes breast tissue, removes excess skin and lifts the nipple position.",
+    "benefits": "It may improve droop, breast outline and the position of the areola.",
+    "candidate": "It may suit breasts that have stretched after pregnancy, weight change or ageing. Future pregnancy can affect the result.",
+    "types": "Around-the-areola, vertical or anchor-pattern lifts, with implants discussed separately if more volume is desired.",
+    "process": "Measure breast and nipple positions, agree on the scar pattern, and discuss sensation, breastfeeding and future changes.",
+    "recovery": [
+      [
+        "First days",
+        "Tightness, soreness and swelling are common. A support bra or dressings may be recommended."
+      ],
+      [
+        "Following weeks",
+        "The team checks incisions and advises on work, lifting and exercise based on the operation."
+      ],
+      [
+        "Later months",
+        "Breast shape and scars settle gradually. Follow the screening or device-monitoring plan agreed at review."
+      ]
+    ],
+    "source": [
+      "NHS • Cosmetic breast and body procedures",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/"
+    ]
+  },
+  "breast-lift-without-implants": {
+    "title": "Breast Lift Without Implants",
+    "category": "BREAST PROCEDURES",
+    "overview": "This lift reshapes the existing breast tissue and skin without adding an implant.",
+    "benefits": "It can raise the nipple and improve shape while retaining your own breast volume.",
+    "candidate": "It may suit someone happy with their size who primarily wants to address sagging.",
+    "types": "A vertical or anchor-pattern lift, or a limited lift for carefully selected mild droop.",
+    "process": "Discuss the difference between lift and added volume. Select the scar pattern and review breast shape as swelling settles.",
+    "recovery": [
+      [
+        "First days",
+        "Tightness, soreness and swelling are common. A support bra or dressings may be recommended."
+      ],
+      [
+        "Following weeks",
+        "The team checks incisions and advises on work, lifting and exercise based on the operation."
+      ],
+      [
+        "Later months",
+        "Breast shape and scars settle gradually. Follow the screening or device-monitoring plan agreed at review."
+      ]
+    ],
+    "source": [
+      "NHS • Cosmetic breast and body procedures",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/"
+    ]
+  },
+  "breast-lift-with-implants": {
+    "title": "Breast Lift With Implants",
+    "category": "BREAST PROCEDURES",
+    "overview": "Augmentation mastopexy combines repositioning of the breast and nipple with an implant for added volume.",
+    "benefits": "It may address both droop and loss of upper-breast fullness.",
+    "candidate": "It may suit someone who wants both changes and accepts implant follow-up, scarring and the possibility of revision.",
+    "types": "A combined operation or a staged lift and augmentation when tissue or safety considerations favour two operations.",
+    "process": "Assess skin quality and nipple position, balance implant weight against tissue support, and discuss whether staging is safer.",
+    "recovery": [
+      [
+        "First days",
+        "Tightness, soreness and swelling are common. A support bra or dressings may be recommended."
+      ],
+      [
+        "Following weeks",
+        "The team checks incisions and advises on work, lifting and exercise based on the operation."
+      ],
+      [
+        "Later months",
+        "Breast shape and scars settle gradually. Follow the screening or device-monitoring plan agreed at review."
+      ]
+    ],
+    "source": [
+      "NHS • Cosmetic breast and body procedures",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/"
+    ]
+  },
+  "breast-reduction": {
+    "title": "Breast Reduction",
+    "category": "BREAST PROCEDURES",
+    "overview": "Breast reduction removes excess tissue, fat and skin from heavy breasts and reshapes the remaining breast.",
+    "benefits": "It may ease neck, back or shoulder discomfort and make exercise or finding supportive clothing easier.",
+    "candidate": "It may suit persistent breast-related symptoms after assessment. Discuss sensation, breastfeeding goals and future weight changes.",
+    "types": "Vertical or anchor-pattern reduction, with the technique adapted to tissue volume and nipple position.",
+    "process": "Review symptoms and screening needs, agree on a practical reduction goal and scar pattern, and review wound healing and symptom relief.",
+    "recovery": [
+      [
+        "First days",
+        "Tightness, soreness and swelling are common. A support bra or dressings may be recommended."
+      ],
+      [
+        "Following weeks",
+        "The team checks incisions and advises on work, lifting and exercise based on the operation."
+      ],
+      [
+        "Later months",
+        "Breast shape and scars settle gradually. Follow the screening or device-monitoring plan agreed at review."
+      ]
+    ],
+    "source": [
+      "NHS • Cosmetic breast and body procedures",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/"
+    ]
+  },
+  "reduction-mammoplasty": {
+    "title": "Reduction Mammoplasty",
+    "category": "BREAST PROCEDURES",
+    "overview": "Reduction mammoplasty is the medical name for breast reduction. The operation reduces breast weight and repositions the remaining tissue.",
+    "benefits": "It may relieve bra-strap pressure, skin irritation in the fold and activity limitations from heavy breasts.",
+    "candidate": "Consider assessment if symptoms affect everyday activities and you understand that a specific final cup size cannot be predicted.",
+    "types": "Different tissue-support and scar patterns are used according to breast size, blood supply and the planned reduction.",
+    "process": "Document the areas of discomfort, discuss nipple blood supply and sensation, and review comfort and support as the breasts settle.",
+    "recovery": [
+      [
+        "First days",
+        "Tightness, soreness and swelling are common. A support bra or dressings may be recommended."
+      ],
+      [
+        "Following weeks",
+        "The team checks incisions and advises on work, lifting and exercise based on the operation."
+      ],
+      [
+        "Later months",
+        "Breast shape and scars settle gradually. Follow the screening or device-monitoring plan agreed at review."
+      ]
+    ],
+    "source": [
+      "NHS • Cosmetic breast and body procedures",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/"
+    ]
+  },
+  "gynecomastia": {
+    "title": "Gynecomastia Surgery",
+    "category": "BREAST PROCEDURES",
+    "overview": "This operation reduces persistent excess glandular breast tissue in men, sometimes together with excess fat or skin.",
+    "benefits": "It can flatten a prominent chest contour and reduce discomfort from excess tissue.",
+    "candidate": "An evaluation should first look for medication effects, hormonal causes and other causes of a breast lump.",
+    "types": "Gland excision, liposuction for a fatty component, or a combination. Excess skin may also need correction.",
+    "process": "Review the history and examine the chest before deciding on tests. Tailor surgery to gland, fat and skin, then review healing and symmetry.",
+    "recovery": [
+      [
+        "First days",
+        "Tightness, soreness and swelling are common. A support bra or dressings may be recommended."
+      ],
+      [
+        "Following weeks",
+        "The team checks incisions and advises on work, lifting and exercise based on the operation."
+      ],
+      [
+        "Later months",
+        "Breast shape and scars settle gradually. Follow the screening or device-monitoring plan agreed at review."
+      ]
+    ],
+    "source": [
+      "Mayo Clinic • Gynecomastia",
+      "https://www.mayoclinic.org/diseases-conditions/gynecomastia/diagnosis-treatment/drc-20351799"
+    ]
+  },
+  "axillary-breast-tissue-removal": {
+    "title": "Axillary Breast Tissue Removal",
+    "category": "BREAST PROCEDURES",
+    "overview": "Accessory breast tissue can develop in the armpit. Surgery removes confirmed tissue that causes symptoms or a bothersome bulge.",
+    "benefits": "It may ease rubbing, cyclic tenderness or fullness under the arm.",
+    "candidate": "A new or changing armpit lump needs diagnosis first. An examination and sometimes imaging help distinguish breast tissue, fat and lymph nodes.",
+    "types": "Excision of glandular tissue, liposuction of a fatty component or combined treatment.",
+    "process": "Assess the lump and its relationship to movement or the menstrual cycle. Discuss the underarm scar and follow up shoulder comfort and tissue findings.",
+    "recovery": [
+      [
+        "First days",
+        "Tenderness and swelling can restrict comfortable reaching. Follow the individual dressing and movement advice."
+      ],
+      [
+        "Following weeks",
+        "Review the wound, shoulder motion and any fluid collection before resuming heavy lifting."
+      ],
+      [
+        "Later months",
+        "The scar softens gradually. Discuss persistent swelling, pain or a new lump with the treating team."
+      ]
+    ],
+    "source": [
+      "Published clinical series • Accessory axillary breast tissue",
+      "https://pubmed.ncbi.nlm.nih.gov/39734378/"
+    ]
+  },
+  "inverted-nipple-surgery": {
+    "title": "Inverted Nipple Surgery",
+    "category": "BREAST PROCEDURES",
+    "overview": "Correction releases tissue that holds a nipple inward so it can project outward.",
+    "benefits": "It can improve projection when a longstanding inversion is bothersome. Inversion can recur.",
+    "candidate": "Longstanding stable inversion can be assessed for correction. A newly inverted nipple, especially on one side, needs prompt breast evaluation first.",
+    "types": "Duct-preserving and duct-dividing approaches have different implications for future breastfeeding.",
+    "process": "Establish when inversion began, examine both breasts and discuss breastfeeding goals before choosing observation or surgery.",
+    "recovery": [
+      [
+        "First days",
+        "Follow the plan for dressings and protection from pressure on the nipple."
+      ],
+      [
+        "Following weeks",
+        "Review wound healing, sensitivity and whether the nipple retains its projection."
+      ],
+      [
+        "Later",
+        "Projection and sensation can change as the scar matures. Let the surgeon know if inversion recurs."
+      ]
+    ],
+    "source": [
+      "Cleveland Clinic • Inverted nipples",
+      "https://my.clevelandclinic.org/health/diseases/25118-flat-and-inverted-nipples"
+    ]
+  },
+  "liposuction": {
+    "title": "Liposuction",
+    "category": "BODY CONTOURING",
+    "overview": "Liposuction removes selected fat deposits beneath the skin through small access points.",
+    "benefits": "It can change a local contour that persists despite stable weight. Skin quality influences how smoothly the area settles.",
+    "candidate": "It may suit people near a stable weight with localised fat and reasonable skin elasticity. It does not treat obesity.",
+    "types": "Conventional suction, power-assisted or ultrasound-assisted methods may be discussed according to the site.",
+    "process": "Map target areas while standing, assess skin recoil and agree on realistic changes. Discuss fluid shifts, garment use and follow-up.",
+    "recovery": [
+      [
+        "First days",
+        "Soreness, bruising and swelling are expected in the treated area. Follow the prescribed support and movement plan."
+      ],
+      [
+        "Following weeks",
+        "Swelling usually declines gradually. Return to exercise depends on the sites and extent treated."
+      ],
+      [
+        "Later months",
+        "Reassess contour when swelling has settled. Firmness or unevenness can take time to resolve."
+      ]
+    ],
+    "source": [
+      "NHS • Liposuction",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/liposuction/"
+    ]
+  },
+  "abdomen-liposuction": {
+    "title": "Abdomen Liposuction",
+    "category": "BODY CONTOURING",
+    "overview": "Abdominal liposuction reduces the layer of fat directly beneath the skin of the abdomen.",
+    "benefits": "It may flatten a localised fatty bulge where skin can retract.",
+    "candidate": "It may suit pinchable abdominal fat. Deep fat around the organs, loose skin or separated muscles need different management.",
+    "types": "Upper abdomen, lower abdomen or a combined abdomen-and-flank plan.",
+    "process": "Examine for loose skin, abdominal wall weakness or a hernia. Mark treatable fat and reassess the contour once swelling subsides.",
+    "recovery": [
+      [
+        "First days",
+        "Soreness, bruising and swelling are expected in the treated area. Follow the prescribed support and movement plan."
+      ],
+      [
+        "Following weeks",
+        "Swelling usually declines gradually. Return to exercise depends on the sites and extent treated."
+      ],
+      [
+        "Later months",
+        "Reassess contour when swelling has settled. Firmness or unevenness can take time to resolve."
+      ]
+    ],
+    "source": [
+      "NHS • Liposuction",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/liposuction/"
+    ]
+  },
+  "arm-liposuction": {
+    "title": "Arm Liposuction",
+    "category": "BODY CONTOURING",
+    "overview": "Arm liposuction reduces selected fat deposits around the upper arms.",
+    "benefits": "It may reduce upper-arm fullness and improve proportion where the skin can retract.",
+    "candidate": "It may suit localised fat with firm skin. Hanging skin after weight loss often needs a lift.",
+    "types": "Limited upper-arm suction or suction combined with an arm lift where excess skin is significant.",
+    "process": "Assess the arm raised and relaxed. Discuss skin recoil, differences between arms and how to return gradually to reaching and lifting.",
+    "recovery": [
+      [
+        "First days",
+        "Soreness, bruising and swelling are expected in the treated area. Follow the prescribed support and movement plan."
+      ],
+      [
+        "Following weeks",
+        "Swelling usually declines gradually. Return to exercise depends on the sites and extent treated."
+      ],
+      [
+        "Later months",
+        "Reassess contour when swelling has settled. Firmness or unevenness can take time to resolve."
+      ]
+    ],
+    "source": [
+      "NHS • Liposuction",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/liposuction/"
+    ]
+  },
+  "thigh-liposuction": {
+    "title": "Thigh Liposuction",
+    "category": "BODY CONTOURING",
+    "overview": "Thigh liposuction reduces selected pockets of superficial fat on the inner or outer thighs.",
+    "benefits": "It may improve leg contour or reduce a local bulge. Loose skin and cellulite may remain.",
+    "candidate": "It may suit stable-weight adults with focal fullness and sufficient skin elasticity.",
+    "types": "Inner-thigh, outer-thigh or selected combined treatment, planned to preserve smooth transitions.",
+    "process": "Map the thighs while standing and discuss asymmetry and friction. Review walking comfort and swelling before increasing activity.",
+    "recovery": [
+      [
+        "First days",
+        "Soreness, bruising and swelling are expected in the treated area. Follow the prescribed support and movement plan."
+      ],
+      [
+        "Following weeks",
+        "Swelling usually declines gradually. Return to exercise depends on the sites and extent treated."
+      ],
+      [
+        "Later months",
+        "Reassess contour when swelling has settled. Firmness or unevenness can take time to resolve."
+      ]
+    ],
+    "source": [
+      "NHS • Liposuction",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/liposuction/"
+    ]
+  },
+  "back-liposuction": {
+    "title": "Back Liposuction",
+    "category": "BODY CONTOURING",
+    "overview": "Back liposuction removes localised fat from areas such as the upper back or bra line.",
+    "benefits": "It may reduce the bulk of a fold where fat is the main contributor.",
+    "candidate": "It may suit a defined fatty fold. A fold made mostly of excess skin may need excision instead.",
+    "types": "Upper-back, mid-back or selected back-and-flank contouring.",
+    "process": "Assess the folds upright and discuss garment pressure, scar positions and the limits of fat removal where loose skin persists.",
+    "recovery": [
+      [
+        "First days",
+        "Soreness, bruising and swelling are expected in the treated area. Follow the prescribed support and movement plan."
+      ],
+      [
+        "Following weeks",
+        "Swelling usually declines gradually. Return to exercise depends on the sites and extent treated."
+      ],
+      [
+        "Later months",
+        "Reassess contour when swelling has settled. Firmness or unevenness can take time to resolve."
+      ]
+    ],
+    "source": [
+      "NHS • Liposuction",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/liposuction/"
+    ]
+  },
+  "flank-love-handle-liposuction": {
+    "title": "Flank / Love Handle Liposuction",
+    "category": "BODY CONTOURING",
+    "overview": "Flank liposuction targets fatty deposits at the sides of the waist.",
+    "benefits": "It may improve the transition between the waist, abdomen and lower back.",
+    "candidate": "It may suit localised waist fullness at a stable weight. Rib and pelvic shape also influence the waistline.",
+    "types": "Isolated flank treatment or contouring alongside the abdomen or lower back.",
+    "process": "Mark the waist from front, side and back. Discuss symmetry and check the contour around the pelvis as swelling falls.",
+    "recovery": [
+      [
+        "First days",
+        "Soreness, bruising and swelling are expected in the treated area. Follow the prescribed support and movement plan."
+      ],
+      [
+        "Following weeks",
+        "Swelling usually declines gradually. Return to exercise depends on the sites and extent treated."
+      ],
+      [
+        "Later months",
+        "Reassess contour when swelling has settled. Firmness or unevenness can take time to resolve."
+      ]
+    ],
+    "source": [
+      "NHS • Liposuction",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/liposuction/"
+    ]
+  },
+  "full-body-liposuction": {
+    "title": "Full Body Liposuction",
+    "category": "BODY CONTOURING",
+    "overview": "This menu term describes a plan for several selected body areas. Each site and its treatment volume require separate assessment.",
+    "benefits": "Staged or limited treatment can improve proportion across several areas.",
+    "candidate": "Assessment includes general health, clot risk and the extent of surgery. Treating many areas in one operation may be unsuitable.",
+    "types": "A limited combination in one session or staged sessions with recovery between them.",
+    "process": "Prioritise areas, assess total treatment burden and decide whether to stage. Arrange monitoring, support at home and review before any next stage.",
+    "recovery": [
+      [
+        "First days",
+        "Soreness, bruising and swelling are expected in the treated area. Follow the prescribed support and movement plan."
+      ],
+      [
+        "Following weeks",
+        "Swelling usually declines gradually. Return to exercise depends on the sites and extent treated."
+      ],
+      [
+        "Later months",
+        "Review the first treated areas and your overall recovery before choosing whether and when to proceed to another stage."
+      ]
+    ],
+    "source": [
+      "NHS • Liposuction",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/liposuction/"
+    ]
+  },
+  "tummy-tuck": {
+    "title": "Tummy Tuck",
+    "category": "BODY CONTOURING",
+    "overview": "A tummy tuck removes loose abdominal skin and may tighten a stretched abdominal wall.",
+    "benefits": "It may reduce a hanging lower-abdominal fold and improve the shape of the front of the abdomen.",
+    "candidate": "It may suit people at stable weight after pregnancy or weight loss. Future pregnancy may stretch the repair.",
+    "types": "Mini, full or extended tummy tuck, depending on the distribution of excess skin.",
+    "process": "Check the abdominal wall and skin above and below the navel. Discuss scar position, recovery help and restrictions on lifting.",
+    "recovery": [
+      [
+        "First days",
+        "Tightness and reduced mobility are common. Arrange help at home and follow the team's walking plan."
+      ],
+      [
+        "Weeks 2–6",
+        "Gradual increases in activity are typical. A full tummy tuck commonly needs several weeks away from heavier work."
+      ],
+      [
+        "Later months",
+        "Swelling and scar firmness continue to settle. Return to core exercise and heavy lifting requires clearance."
+      ]
+    ],
+    "source": [
+      "NHS • Tummy tuck",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/tummy-tuck/"
+    ]
+  },
+  "mommy-makeover": {
+    "title": "Mommy Makeover",
+    "category": "BODY CONTOURING",
+    "overview": "This is a patient-chosen combination of procedures for changes after pregnancy, often involving breasts and abdomen.",
+    "benefits": "It can address several concerns in a coordinated plan, such as loose abdominal skin and breast droop.",
+    "candidate": "Consider assessment after recovery from childbirth, when weight and breast size are stable and practical help with childcare is available.",
+    "types": "A tummy tuck, breast lift, reduction or augmentation may be selected and performed together or in stages.",
+    "process": "Prioritise the changes that matter to you. Review future pregnancy plans, operation length and clot risk before deciding on a staged or combined approach.",
+    "recovery": [
+      [
+        "First days",
+        "Tightness and reduced mobility are common. Arrange help at home and follow the team's walking plan."
+      ],
+      [
+        "Weeks 2–6",
+        "Gradual increases in activity are typical. A full tummy tuck commonly needs several weeks away from heavier work."
+      ],
+      [
+        "Later months",
+        "Each area heals at its own pace. The operation with the longest restrictions determines the return to lifting children or strenuous exercise."
+      ]
+    ],
+    "source": [
+      "NHS • Tummy tuck",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/tummy-tuck/"
+    ]
+  },
+  "post-bariatric-surgery": {
+    "title": "Post Bariatric Surgery",
+    "category": "BODY CONTOURING",
+    "overview": "In this menu, the term means body contouring after substantial weight loss, including after bariatric surgery.",
+    "benefits": "Removing excess folds may ease rubbing, improve mobility and make clothes fit more comfortably.",
+    "candidate": "Assessment usually follows weight stabilisation. Nutrition, anaemia and healing capacity matter after weight-loss surgery.",
+    "types": "Abdominal, arm, thigh, breast or trunk lifts chosen individually and often staged.",
+    "process": "Assess skin folds and nutrition with the relevant clinicians. Prioritise the most troublesome area and review healing before scheduling another stage.",
+    "recovery": [
+      [
+        "First days",
+        "The care plan covers wound support, assisted movement and drains if used."
+      ],
+      [
+        "Following weeks",
+        "Wound checks guide return to work and movement. Long incisions or staged operations can extend recovery."
+      ],
+      [
+        "Later months",
+        "Scars soften and the contour becomes easier to assess. Plan further stages only after adequate healing."
+      ]
+    ],
+    "source": [
+      "American Society of Plastic Surgeons • Body contouring",
+      "https://www.plasticsurgery.org/cosmetic-procedures/body-contouring"
+    ]
+  },
+  "abdominoplasty": {
+    "title": "Abdominoplasty",
+    "category": "BODY CONTOURING",
+    "overview": "Abdominoplasty is the surgical name for a tummy tuck. Excess skin is removed and the abdominal wall can be tightened when appropriate.",
+    "benefits": "It may improve abdominal contour where redundant skin or muscle separation persists.",
+    "candidate": "It may suit people with stable weight and realistic scar expectations. A suspected hernia needs its own evaluation.",
+    "types": "Limited lower-abdominal correction, full abdominoplasty or an extended operation for wider skin excess.",
+    "process": "Measure skin excess, examine the navel and abdominal wall, and choose the scar length and position. Review posture, wound healing and return to lifting.",
+    "recovery": [
+      [
+        "First days",
+        "Tightness and reduced mobility are common. Arrange help at home and follow the team's walking plan."
+      ],
+      [
+        "Weeks 2–6",
+        "Gradual increases in activity are typical. A full tummy tuck commonly needs several weeks away from heavier work."
+      ],
+      [
+        "Later months",
+        "Swelling and scar firmness continue to settle. Return to core exercise and heavy lifting requires clearance."
+      ]
+    ],
+    "source": [
+      "NHS • Tummy tuck",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/tummy-tuck/"
+    ]
+  },
+  "thighplasty": {
+    "title": "Thighplasty",
+    "category": "BODY CONTOURING",
+    "overview": "A thigh lift removes excess skin from the thighs, commonly along the inner thigh after weight loss.",
+    "benefits": "It may reduce rubbing and smooth an overhanging inner-thigh fold.",
+    "candidate": "It may suit stable weight with loose skin that causes friction or interferes with clothing.",
+    "types": "A groin-crease incision or a longer vertical inner-thigh incision, depending on how far laxity extends.",
+    "process": "Assess where skin gathers during walking. Discuss scar length, groin wound care and the plan for gradually increasing activity.",
+    "recovery": [
+      [
+        "First days",
+        "The care plan covers wound support, assisted movement and drains if used."
+      ],
+      [
+        "Following weeks",
+        "Wound checks guide return to work and movement. Long incisions or staged operations can extend recovery."
+      ],
+      [
+        "Later months",
+        "Scars soften and the contour becomes easier to assess. Plan further stages only after adequate healing."
+      ]
+    ],
+    "source": [
+      "American Society of Plastic Surgeons • Body contouring",
+      "https://www.plasticsurgery.org/cosmetic-procedures/body-contouring"
+    ]
+  },
+  "arm-lift": {
+    "title": "Arm Lift (Brachioplasty)",
+    "category": "BODY CONTOURING",
+    "overview": "Brachioplasty removes hanging upper-arm skin, sometimes with liposuction of localised fat.",
+    "benefits": "It may reduce a dangling fold and make sleeves more comfortable.",
+    "candidate": "It may suit stable weight and significant skin laxity if you accept a visible inner-arm scar.",
+    "types": "Limited underarm correction or a longer upper-arm lift, with or without liposuction.",
+    "process": "Evaluate loose skin from armpit to elbow. Discuss the trade-off between scar length and correction and plan help with lifting during recovery.",
+    "recovery": [
+      [
+        "First days",
+        "The care plan covers wound support, assisted movement and drains if used."
+      ],
+      [
+        "Following weeks",
+        "Wound checks guide return to work and movement. Long incisions or staged operations can extend recovery."
+      ],
+      [
+        "Later months",
+        "Scars soften and the contour becomes easier to assess. Plan further stages only after adequate healing."
+      ]
+    ],
+    "source": [
+      "American Society of Plastic Surgeons • Body contouring",
+      "https://www.plasticsurgery.org/cosmetic-procedures/body-contouring"
+    ]
+  },
+  "lower-body-lift": {
+    "title": "Lower Body Lift",
+    "category": "BODY CONTOURING",
+    "overview": "A lower body lift removes a belt of excess skin around the lower trunk and lifts adjoining tissue.",
+    "benefits": "It may improve loose folds around the abdomen, hips, buttocks and outer thighs after weight loss.",
+    "candidate": "It may suit stable weight, good nutritional status and willingness to plan for a substantial recovery.",
+    "types": "Circumferential belt lipectomy or staged front and back corrections.",
+    "process": "Map the full circumference, discuss scar position and the safest way to stage care. Plan early mobility, wound checks and help at home.",
+    "recovery": [
+      [
+        "First days",
+        "The care plan covers wound support, assisted movement and drains if used."
+      ],
+      [
+        "Following weeks",
+        "Wound checks guide return to work and movement. Long incisions or staged operations can extend recovery."
+      ],
+      [
+        "Later months",
+        "Scars soften and the contour becomes easier to assess. Plan further stages only after adequate healing."
+      ]
+    ],
+    "source": [
+      "American Society of Plastic Surgeons • Body contouring",
+      "https://www.plasticsurgery.org/cosmetic-procedures/body-contouring"
+    ]
+  },
+  "upper-body-lift": {
+    "title": "Upper Body Lift",
+    "category": "BODY CONTOURING",
+    "overview": "An upper body lift removes loose skin around the upper trunk, such as a fold across the back or side of the chest.",
+    "benefits": "It may ease fold irritation and improve the fit of bras or close-fitting clothing.",
+    "candidate": "It may suit persistent upper-trunk skin excess after substantial, stable weight loss.",
+    "types": "Bra-line back lift, lateral chest lift or staged combinations with breast or arm surgery.",
+    "process": "Identify folds with your usual garments in mind. Discuss scar visibility and movement restrictions, then review healing under the arms and across the back.",
+    "recovery": [
+      [
+        "First days",
+        "The care plan covers wound support, assisted movement and drains if used."
+      ],
+      [
+        "Following weeks",
+        "Wound checks guide return to work and movement. Long incisions or staged operations can extend recovery."
+      ],
+      [
+        "Later months",
+        "Scars soften and the contour becomes easier to assess. Plan further stages only after adequate healing."
+      ]
+    ],
+    "source": [
+      "American Society of Plastic Surgeons • Body contouring",
+      "https://www.plasticsurgery.org/cosmetic-procedures/body-contouring"
+    ]
+  },
+  "fat-grafting-surgery": {
+    "title": "Fat Grafting Surgery",
+    "category": "BODY CONTOURING",
+    "overview": "Fat grafting collects fat from one area and transfers it to another to restore volume or soften an indentation.",
+    "benefits": "It can address a local contour difference while using your own tissue. Some transferred volume is naturally lost.",
+    "candidate": "It may suit a defined volume deficit with adequate donor tissue and stable weight.",
+    "types": "Small-volume contour correction or staged volume restoration. Safety considerations depend on the receiving area.",
+    "process": "Assess donor and recipient sites, discuss realistic volume retention and plan follow-up before deciding whether another session would help.",
+    "recovery": [
+      [
+        "First days",
+        "Both donor and recipient areas may swell or bruise. Early fullness includes swelling."
+      ],
+      [
+        "Following weeks",
+        "Tenderness generally eases. Protect the grafted area as directed and review any persistent lump."
+      ],
+      [
+        "Around 3–6 months",
+        "Retained volume becomes easier to judge as some fat is reabsorbed. A later session can then be discussed."
+      ]
+    ],
+    "source": [
+      "NHS • Surgical fat transfer",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/surgical-fat-transfer/"
+    ]
+  },
+  "body-fat-transfer": {
+    "title": "Body Fat Transfer",
+    "category": "BODY CONTOURING",
+    "overview": "Body fat transfer redistributes your own fat to a selected soft-tissue hollow or contour deficit.",
+    "benefits": "It can smooth an indentation or improve the transition between adjacent body areas.",
+    "candidate": "It may suit someone with a specific contour deficit, suitable donor fat and realistic expectations about partial absorption.",
+    "types": "Targeted correction of an indentation or broader contour balancing in stages. Buttock transfer needs its own safety discussion.",
+    "process": "Identify the deficit and its cause, select a donor site and discuss pressure restrictions for the area receiving the graft.",
+    "recovery": [
+      [
+        "First days",
+        "Both donor and recipient areas may swell or bruise. Early fullness includes swelling."
+      ],
+      [
+        "Following weeks",
+        "Tenderness generally eases. Protect the grafted area as directed and review any persistent lump."
+      ],
+      [
+        "Around 3–6 months",
+        "Retained volume becomes easier to judge as some fat is reabsorbed. A later session can then be discussed."
+      ]
+    ],
+    "source": [
+      "NHS • Surgical fat transfer",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/surgical-fat-transfer/"
+    ]
+  },
+  "breast-fat-transfer": {
+    "title": "Breast Fat Transfer",
+    "category": "BODY CONTOURING",
+    "overview": "Breast fat transfer uses your own fat to restore local fullness or soften an uneven breast contour.",
+    "benefits": "It may correct a small difference between breasts or provide modest volume without an implant.",
+    "candidate": "It may suit a modest volume goal. A new lump or unexplained breast change needs assessment first.",
+    "types": "Targeted contour correction, modest augmentation or repeat grafting after the first result settles.",
+    "process": "Review breast health and screening, mark the donor site, and discuss fat necrosis or oil cysts that can later feel like a lump.",
+    "recovery": [
+      [
+        "First days",
+        "Both donor and recipient areas may swell or bruise. Early fullness includes swelling."
+      ],
+      [
+        "Following weeks",
+        "Tenderness generally eases. Protect the grafted area as directed and review any persistent lump."
+      ],
+      [
+        "Around 3–6 months",
+        "Retained volume becomes easier to judge as some fat is reabsorbed. A later session can then be discussed."
+      ]
+    ],
+    "source": [
+      "NHS • Surgical fat transfer",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/surgical-fat-transfer/"
+    ]
+  },
+  "buttock-fat-grafting": {
+    "title": "Buttock Fat Transfer",
+    "category": "BODY CONTOURING",
+    "overview": "Gluteal fat grafting transfers fat to the buttocks to change volume or contour. It carries a recognised risk of fatal fat embolism.",
+    "benefits": "It may change the buttock outline, but the potential benefit must be weighed against a serious, procedure-specific risk.",
+    "candidate": "Specialist assessment must cover overall fitness, donor tissue and the ability to follow positioning instructions. Choosing no surgery is a valid option.",
+    "types": "A plan may target selected contour deficits. Professional safety guidance supports real-time ultrasound and placement only in the fat layer above the muscle.",
+    "process": "Ask about surgeon credentials, facility capability and ultrasound use. Agree on monitoring, travel, sitting precautions and access to urgent care before deciding.",
+    "recovery": [
+      [
+        "First days",
+        "Follow the team's monitoring and positioning plan. Sudden breathlessness, chest pain or collapse needs emergency care."
+      ],
+      [
+        "Following weeks",
+        "Pressure on the grafted area and prolonged sitting may need to be limited according to individual instructions."
+      ],
+      [
+        "Later months",
+        "Bruising fades and retained volume becomes clearer. Follow-up should assess donor areas as well as the buttocks."
+      ]
+    ],
+    "source": [
+      "Multi-society safety advisory • Gluteal fat grafting",
+      "https://www.plasticsurgery.org/documents/Patient-Safety/BBL/Gluteal-Fat-Grafting-Safety-Advisory_Aug22.pdf"
+    ]
+  },
+  "hair-transplantation": {
+    "title": "Hair Transplantation",
+    "category": "HAIR RESTORATION",
+    "overview": "A hair transplant moves follicles from a suitable donor region to an area of lasting hair loss.",
+    "benefits": "It can restore coverage or a hairline where donor hair is available. Existing untreated hair may continue to thin.",
+    "candidate": "Assessment should establish the cause of loss, whether it is stable and whether the donor area can support the plan.",
+    "types": "Follicular unit extraction (FUE) collects individual units. Follicular unit transplantation (FUT) collects a strip for graft preparation.",
+    "process": "Diagnose the pattern, assess donor density and design a hairline that can age well. Discuss medical options and review regrowth over time.",
+    "recovery": [
+      [
+        "First 2 weeks",
+        "Protect the grafts and follow individual washing instructions while redness and crusts settle."
+      ],
+      [
+        "Weeks to month 4",
+        "Transplanted shafts often shed. New scalp growth commonly becomes visible around the fourth month."
+      ],
+      [
+        "Months 10–18",
+        "Scalp coverage and hair thickness can continue to mature throughout this period."
+      ]
+    ],
+    "source": [
+      "NHS • Hair transplant",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/hair-transplant/"
+    ]
+  },
+  "fue-hair-transplant": {
+    "title": "FUE Hair Transplant",
+    "category": "HAIR RESTORATION",
+    "overview": "Follicular unit extraction collects small groups of hairs individually from the donor area before transplantation.",
+    "benefits": "It avoids a single linear strip scar, although small extraction scars remain.",
+    "candidate": "It may suit suitable donor density and a plan that preserves enough hair for future needs.",
+    "types": "A shaved or selectively trimmed donor approach may be possible. FUT is a separate harvesting method.",
+    "process": "Assess donor density, plan the distribution of grafts and discuss how the donor area will look with short hair. Review healing in both regions.",
+    "recovery": [
+      [
+        "First 2 weeks",
+        "Protect the grafts and follow individual washing instructions while redness and crusts settle."
+      ],
+      [
+        "Weeks to month 4",
+        "Transplanted shafts often shed. New scalp growth commonly becomes visible around the fourth month."
+      ],
+      [
+        "Months 10–18",
+        "Scalp coverage and hair thickness can continue to mature throughout this period."
+      ]
+    ],
+    "source": [
+      "NHS • Hair transplant",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/hair-transplant/"
+    ]
+  },
+  "male-hair-transplant": {
+    "title": "Male Hair Transplant",
+    "category": "HAIR RESTORATION",
+    "overview": "This transplant restores selected areas affected by male-pattern loss, commonly the hairline, mid-scalp or crown.",
+    "benefits": "It can frame the face or improve coverage in a priority area.",
+    "candidate": "Assessment matters if hair loss is still progressing. Donor supply and future thinning can limit how much can be covered.",
+    "types": "Hairline, mid-scalp or crown restoration with FUE or FUT harvesting, sometimes in stages.",
+    "process": "Discuss likely future loss, prioritise the area with greatest benefit and design a conservative hairline. Review the plan for maintaining existing hair.",
+    "recovery": [
+      [
+        "First 2 weeks",
+        "Protect the grafts and follow individual washing instructions while redness and crusts settle."
+      ],
+      [
+        "Weeks to month 4",
+        "Transplanted shafts often shed. New scalp growth commonly becomes visible around the fourth month."
+      ],
+      [
+        "Months 10–18",
+        "Scalp coverage and hair thickness can continue to mature throughout this period."
+      ]
+    ],
+    "source": [
+      "NHS • Hair transplant",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/hair-transplant/"
+    ]
+  },
+  "female-hair-transplant": {
+    "title": "Female Hair Transplant",
+    "category": "HAIR RESTORATION",
+    "overview": "This transplant places donor follicles into selected areas of lasting thinning in women.",
+    "benefits": "It may add coverage along a widened part or restore a localised area of loss.",
+    "candidate": "A clinician should assess diffuse shedding and possible medical causes first. The donor area must have stable density.",
+    "types": "Targeted hairline or part-line restoration, with the harvesting method chosen for donor quality and hairstyle.",
+    "process": "Review onset, shedding and scalp health. Examine both donor and thinning areas before discussing medical treatment or graft placement.",
+    "recovery": [
+      [
+        "First 2 weeks",
+        "Protect the grafts and follow individual washing instructions while redness and crusts settle."
+      ],
+      [
+        "Weeks to month 4",
+        "Transplanted shafts often shed. New scalp growth commonly becomes visible around the fourth month."
+      ],
+      [
+        "Months 10–18",
+        "Scalp coverage and hair thickness can continue to mature throughout this period."
+      ]
+    ],
+    "source": [
+      "NHS • Hair transplant",
+      "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/hair-transplant/"
+    ]
+  },
+  "eyebrow-hair-transplant": {
+    "title": "Eyebrow Hair Transplant",
+    "category": "HAIR RESTORATION",
+    "overview": "Individual follicles are placed into sparse areas of the eyebrow following its changing hair direction.",
+    "benefits": "It can restore definition after stable loss or selected scarring. Scalp donor hairs may need regular trimming.",
+    "candidate": "Consider assessment if loss is stable and active skin disease or an ongoing cause of eyebrow loss has been addressed.",
+    "types": "Partial brow restoration, tail restoration or full brow reconstruction.",
+    "process": "Draw the desired shape together, check symmetry and donor hair calibre, and plan the angle of growth. Review direction and grooming as hairs grow.",
+    "recovery": [
+      [
+        "First days to 2 weeks",
+        "Protect the grafts from rubbing and follow the team's cleansing instructions."
+      ],
+      [
+        "Following weeks",
+        "Some transplanted hairs shed before growth resumes. Ask when trimming or shaving is appropriate."
+      ],
+      [
+        "Following months",
+        "Growth and density develop gradually. Review direction, grooming and any uneven areas once growth is established."
+      ]
+    ],
+    "source": [
+      "Published clinical series • Hair restoration on the face",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8662677/"
+    ]
+  },
+  "beard-transplantation": {
+    "title": "Beard Transplantation",
+    "category": "HAIR RESTORATION",
+    "overview": "Beard transplantation moves suitable follicles to sparse areas of the cheeks, chin or beard line.",
+    "benefits": "It may fill patches or soften a visible gap in a healed scar.",
+    "candidate": "It may suit stable patchiness with an adequate donor supply. New round patches need assessment for an underlying condition.",
+    "types": "Patch filling, scar restoration or broader beard-line design.",
+    "process": "Assess the skin and donor hair, map the beard in relation to existing growth and review texture, density and shaving once healed.",
+    "recovery": [
+      [
+        "First days to 2 weeks",
+        "Protect the grafts from rubbing and follow the team's cleansing instructions."
+      ],
+      [
+        "Following weeks",
+        "Some transplanted hairs shed before growth resumes. Ask when trimming or shaving is appropriate."
+      ],
+      [
+        "Following months",
+        "Growth and density develop gradually. Review direction, grooming and any uneven areas once growth is established."
+      ]
+    ],
+    "source": [
+      "Published clinical series • Hair restoration on the face",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8662677/"
+    ]
+  },
+  "moustache-transplantation": {
+    "title": "Moustache Transplantation",
+    "category": "HAIR RESTORATION",
+    "overview": "This transplant places donor follicles along the upper lip to restore or increase moustache coverage.",
+    "benefits": "It may improve a stable gap or asymmetry, including selected healed scars.",
+    "candidate": "It may suit a stable concern with healthy recipient skin and suitable donor hair. Scarring can affect graft survival.",
+    "types": "Local gap filling, scar restoration or wider upper-lip coverage.",
+    "process": "Map each half of the moustache at rest, discuss hair direction and texture, and plan follow-up for density and grooming.",
+    "recovery": [
+      [
+        "First days to 2 weeks",
+        "Protect the grafts from rubbing and follow the team's cleansing instructions."
+      ],
+      [
+        "Following weeks",
+        "Some transplanted hairs shed before growth resumes. Ask when trimming or shaving is appropriate."
+      ],
+      [
+        "Following months",
+        "Growth and density develop gradually. Review direction, grooming and any uneven areas once growth is established."
+      ]
+    ],
+    "source": [
+      "Published clinical series • Hair restoration on the face",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8662677/"
+    ]
+  },
+  "hymenoplasty-surgery": {
+    "title": "Hymenoplasty Surgery / Revirgination",
+    "category": "INTIMATE PROCEDURES",
+    "overview": "Hymenoplasty attempts to reconstruct hymenal tissue. Virginity is a social concept. Hymen appearance cannot establish a person's sexual history.",
+    "benefits": "There is no established medical benefit for proving virginity. Surgery cannot guarantee bleeding, and it carries risks of pain, infection and scarring.",
+    "candidate": "A request prompted by family, partner or safety concerns deserves a private, pressure-free consultation with an appropriately qualified clinician.",
+    "types": "A procedure for an obstructing hymen is medically distinct. A clinician can explain normal anatomy and offer confidential support without an examination to establish virginity.",
+    "process": "A clinician should speak with you privately, listen to your concerns, check for pressure or threats and offer support or referral. You decide whether to involve anyone else.",
+    "recovery": [
+      [
+        "If no procedure is performed",
+        "There is no surgical recovery period. Confidential support can continue as needed."
+      ],
+      [
+        "If you have already had surgery",
+        "Follow up with a qualified clinician for a wound assessment and personal aftercare advice."
+      ],
+      [
+        "At any point",
+        "Heavy bleeding, fever, worsening pain or difficulty passing urine needs prompt medical attention."
+      ]
+    ],
+    "source": [
+      "Expert panel • Hymenoplasty background paper",
+      "https://www.gov.uk/government/publications/expert-panel-on-hymenoplasty/hymenoplasty-background-paper"
+    ]
+  },
+  "vagina-tightening-surgery": {
+    "title": "Vagina Tightening Surgery",
+    "category": "INTIMATE PROCEDURES",
+    "overview": "This menu label may refer to elective vaginal narrowing or to repair of a diagnosed pelvic-floor injury. These require different assessments.",
+    "benefits": "Repair for a diagnosed defect may address related symptoms. Evidence for cosmetic tightening to improve sexual function is limited, and pain during sex can occur.",
+    "candidate": "A gynaecology or urogynecology assessment is appropriate for pelvic pressure, a bulge, pain or symptoms after childbirth.",
+    "types": "Options may include pelvic-floor physiotherapy or a specific reconstructive repair. Elective cosmetic narrowing has a different purpose and evidence base.",
+    "process": "Discuss the symptoms in private. With consent, assess pelvic support, explain conservative options and agree on a symptom-based plan and follow-up.",
+    "recovery": [
+      [
+        "Without surgery",
+        "A physiotherapy or observation plan has its own review schedule based on symptoms."
+      ],
+      [
+        "After a repair",
+        "Soreness and spotting may occur early. The treating clinician should specify wound checks and restrictions."
+      ],
+      [
+        "Following weeks",
+        "Return to strenuous activity and penetrative sex depends on the exact repair and confirmation of healing."
+      ]
+    ],
+    "source": [
+      "ACOG • Elective female genital cosmetic surgery",
+      "https://pubmed.ncbi.nlm.nih.gov/31856125/"
+    ]
+  },
+  "lipoma-surgery": {
+    "title": "Lipoma Surgery",
+    "category": "OTHER PROCEDURES",
+    "overview": "A lipoma is a benign fatty lump. Excision removes a lump that has been assessed as a lipoma.",
+    "benefits": "Removal can reduce discomfort from pressure or rubbing and allows tissue examination when indicated.",
+    "candidate": "Consider assessment for an uncomfortable or enlarging lump. A rapidly growing, deep, firm or fixed lump needs diagnostic evaluation before routine removal.",
+    "types": "Observation for a typical symptom-free lipoma or surgical excision. Larger or uncertain lumps may need imaging or specialist referral.",
+    "process": "Examine the lump and arrange imaging or referral if needed. Discuss the scar, whether tissue will be examined and how results will be communicated.",
+    "recovery": [
+      [
+        "First days",
+        "Mild wound soreness is common. Follow the dressing instructions for the site of the lump."
+      ],
+      [
+        "Around 1–2 weeks",
+        "Small superficial excisions may be checked or have stitches removed. Timing depends on the site and closure."
+      ],
+      [
+        "Later weeks",
+        "Review tissue results if a sample was sent. A deeper operation or a wound under tension can take longer to settle."
+      ]
+    ],
+    "source": [
+      "NHS • Lipoma",
+      "https://www.nhs.uk/conditions/lipoma/"
+    ]
+  }
+}

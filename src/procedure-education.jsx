@@ -1,38 +1,85 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import catalog from './catalog.json';
-import { educationFor } from './procedure-education.js';
 import './procedure-education.css';
 
-export default function ProcedureEducation({ title, entry, slug }) {
-  const topic = catalog.procedures.find(item => item.slug === slug) ||
-    catalog.procedures.find(item => educationFor(item.slug) === entry);
-  const [image, alt, type] = entry.image;
-  return <section className="procedure-education" aria-labelledby="education-title">
-    <div className="container education-wrap">
-      <div className="education-hero">
-        <div>
-          <p className="education-category">{entry.category}</p>
-          <h1 id="education-title">{title}</h1>
-          <p>{entry.overview}</p>
-          <Link className="education-action" to={topic ? '/contact?procedure=' + topic.slug : '/contact'}>
-            Request a consultation
-          </Link>
+function Reading({ sources }) {
+  return sources?.length > 0 && <p className="education-faq-source">
+    {sources.map(([label, href]) => <a href={href} key={href}>{label}</a>)}
+  </p>;
+}
+
+export function ProcedureImageCredit({ asset }) {
+  return <small className="procedure-image-credit">
+    {asset.caption}
+    {asset.source && <> · <a href={asset.source}>{asset.author}</a></>}
+    {asset.license && <> · {asset.licenseUrl ? <a href={asset.licenseUrl}>{asset.license}</a> : asset.license}</>}
+  </small>;
+}
+
+export function ProcedureSection({ section, entry, title, id, slug, typeCards }) {
+  return <section className={section + ' procedure-guide-section'} id={id}>
+    {section === 'what-is-section' && <div className="container">
+      <h2 className="section-title">{'What Is ' + title + '?'}</h2>
+      <p className="section-desc what-desc">{entry.overview}</p>
+      {entry.benefits && <div className="benefits-box">
+        <h3>Key Benefits</h3><ul className="key-benefits-list"><li>{entry.benefits}</li></ul>
+      </div>}
+    </div>}
+    {section === 'candidate-section' && <div className="container candidate-grid">
+      <div className="candidate-content">
+        <h2 className="section-title">Are You a Suitable Candidate?</h2>
+        <ul className="candidate-list"><li><span className="check-circle" aria-hidden="true">✓</span>{entry.candidate || entry.assessment}</li></ul>
+      </div>
+      {entry.risks ? <aside className="candidate-box"><h3>Risks to consider</h3><p>{entry.risks}</p></aside> :
+        <aside className="candidate-box"><h3>Discuss your options</h3>
+          <Link className="clinic-hero-appointment" to={slug ? '/contact?procedure=' + slug : '/contact'}>Request a consultation</Link>
+        </aside>}
+    </div>}
+    {section === 'types-section' && <div className="container">
+      <h2 className="section-title">Types of Procedures</h2>
+      <p className="section-desc what-desc">{entry.types || entry.assessment}</p>
+      {typeCards}
+    </div>}
+    {section === 'process-recovery-section' && <div className="container process-recovery-grid">
+      <div className="process-column">
+        <h2 className="section-title">Our Process</h2>
+        <div className="vertical-timeline"><div className="v-timeline-item">
+          <span className="v-number" aria-hidden="true">1</span>
+          <div className="v-content"><h3>Consultation and Planning</h3><p>{entry.process || entry.assessment}</p></div>
+        </div></div>
+      </div>
+      <div className="recovery-column">
+        <h2 className="section-title">Recovery Timeline</h2>
+        <div className="recovery-cards">
+          {Array.isArray(entry.recovery) ? entry.recovery.map(([label, description]) =>
+            <article className="r-card" key={label}><h3>{label}</h3><p>{description}</p></article>
+          ) : <article className="r-card"><p>{entry.recovery}</p></article>}
         </div>
-        <figure className={type === 'diagram' ? undefined : 'education-cutout'}>
-          <img src={image} alt={alt} width="720" height="470" decoding="async" />
-          <figcaption>{type === 'diagram' ? 'Anatomical illustration' : type === 'portrait' ? 'AI-generated illustrative portrait' : 'Illustrative photo'}</figcaption>
-        </figure>
       </div>
-      <div className="education-details">
-        <article><h2>What to discuss</h2><p>{entry.assessment}</p></article>
-        <article><h2>Recovery and follow-up</h2><p>{entry.recovery}</p></article>
-        <article><h2>Risks to consider</h2><p>{entry.risks}</p></article>
-      </div>
-      <div className="education-sources">
-        <h2>Patient information sources</h2>
-        <ul>{entry.sources.map(([name, url]) => <li key={url}><a href={url}>{name}</a></li>)}</ul>
-      </div>
+      <Reading sources={entry.source ? [entry.source] : entry.sources} />
+      {catalog.guides.some(guide => guide.slug === slug) &&
+        <p className="education-faq-source"><Link to={'/guide/' + slug}>Read the patient guide</Link></p>}
+    </div>}
+  </section>;
+}
+
+export function ProcedureFaq({ entry }) {
+  const questions = [
+    ['What should I discuss at my consultation?', entry.candidate || entry.assessment],
+    ['What happens after the procedure?', Array.isArray(entry.recovery) ? entry.recovery[0][1] : entry.recovery],
+    ['What can change the cost?', 'The clinic can explain how the treatment plan and follow-up needs affect the cost during your consultation.'],
+  ];
+  return <section className="faq-section" id="faqs">
+    <div className="container">
+      <h2 className="section-title">Frequently Asked Questions</h2>
+      <div className="faq-container">{questions.map(([question, answer]) =>
+        <div className="faq-item" key={question}>
+          <button className="faq-question" type="button" aria-expanded="false">
+            {question}<span className="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div className="faq-answer"><p>{answer}</p></div>
+        </div>)}</div>
     </div>
   </section>;
 }

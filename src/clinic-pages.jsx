@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import articles from './blogs.json';
-import catalog from './catalog.json';
 import { blogPath, findArticle } from './blog-seo.js';
 import ConsultationForm from './consultation-form.jsx';
-import ProcedureEducation from './procedure-education.jsx';
-import { educationFor } from './procedure-education.js';
+import ClinicGallery from './clinic-gallery.jsx';
 import { catalogProcedure, procedurePath } from './procedure-routes.js';
+import { procedureDirectory } from './procedure-services.js';
 import './clinic-pages.css';
 
 export function brandedPage(pathname) {
@@ -14,19 +13,20 @@ export function brandedPage(pathname) {
   if (['/procedures', '/procedures.html', '/services.php'].includes(path)) return { title: 'Cosmetic procedures', kind: 'procedures' };
   if (['/contact', '/contact.html'].includes(path)) return { title: 'Request a consultation', kind: 'contact' };
   if (['/blog', '/blog.php'].includes(path)) return { title: 'Blogs', kind: 'blog' };
+  if (path === '/gallery') return { title: 'Clinic Gallery', kind: 'gallery' };
   const procedure = catalogProcedure(path);
   if (procedure && procedurePath(procedure.slug) === path.replace(/\.html$/, '')) return { title: procedure.title, kind: 'procedure', procedure };
   const article = findArticle(path);
   return article ? { title: article.title, kind: 'article', article } : null;
 }
 
-const categories = [...new Set(catalog.procedures.map(item => item.category))].sort();
+const categories = [...new Set(procedureDirectory.map(item => item.category))].sort();
 
 function ProcedureDirectory({ title }) {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
   const query = search.trim().toLowerCase();
-  const results = catalog.procedures.filter(item => (!category || item.category === category) && item.title.toLowerCase().includes(query));
+  const results = procedureDirectory.filter(item => (!category || item.category === category) && item.title.toLowerCase().includes(query));
 
   return <main id="main" className="clinic-new-page">
     <section className="clinic-page-lead"><div className="container">
@@ -43,7 +43,7 @@ function ProcedureDirectory({ title }) {
       </div>
       <p className="clinic-directory-count" role="status">{results.length} {results.length === 1 ? 'procedure' : 'procedures'}</p>
       <div className="clinic-directory-grid">
-        {results.map(item => <Link className="clinic-page-card" key={item.slug} to={procedurePath(item.slug)}>
+        {results.map(item => <Link className="clinic-page-card" key={item.slug} to={item.path}>
           <p className="clinic-page-category">{item.category}</p><h2>{item.title}</h2>
         </Link>)}
       </div>
@@ -52,41 +52,12 @@ function ProcedureDirectory({ title }) {
   </main>;
 }
 
-function ProcedureDetail({ item }) {
-  const education = educationFor(item.slug);
-  return <main id="main" className="clinic-new-page">
-    {education ? <ProcedureEducation title={item.title} entry={education} slug={item.slug} /> : <>
-      <section className="clinic-page-lead"><div className="container">
-        <p className="clinic-page-category">{item.category}</p>
-        <h1>{item.title}</h1><p>Discuss suitability, potential risks and recovery with your surgeon.</p>
-      </div></section>
-      <section className="container clinic-contact-grid">
-        <article><h2>What to discuss</h2>
-          <ul className="clinic-procedure-questions">
-            <li>What could this procedure address in my case?</li>
-            <li>What approaches and alternatives are available?</li>
-            <li>Which risks are most relevant to my circumstances?</li>
-            <li>What will recovery and follow-up involve?</li>
-          </ul>
-          {catalog.guides.some(guide => guide.slug === item.slug) && <Link className="clinic-text-link" to={'/guide/' + item.slug}>Read the patient guide</Link>}
-        </article>
-        <aside className="clinic-page-card"><h2>Speak to the clinic</h2>
-          <div className="clinic-procedure-actions">
-            <Link className="clinic-page-action" to={'/contact?procedure=' + item.slug}>Request a consultation</Link>
-            <a className="clinic-text-link" href="tel:+919480281652">+91 94802 81652</a>
-          </div>
-        </aside>
-      </section>
-    </>}
-    <div className="container clinic-procedure-back"><Link to="/procedures">View all procedures</Link></div>
-  </main>;
-}
-
 export default function ClinicPage({ page }) {
   const { search } = useLocation();
   const topic = new URLSearchParams(search).get('procedure');
   if (page.kind === 'procedures') return <ProcedureDirectory title={page.title} />;
-  if (page.kind === 'procedure') return <ProcedureDetail item={page.procedure} />;
+  if (page.kind === 'gallery') return <ClinicGallery />;
+  if (page.kind === 'procedure') return null;
   if (page.kind === 'contact') return <main id="main" className="clinic-new-page">
     <section className="clinic-page-lead"><div className="container">
       <h1>{page.title}</h1><p>Request a callback or contact Curls &amp; Curves directly.</p>

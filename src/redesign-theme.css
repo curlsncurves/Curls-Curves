@@ -19,6 +19,8 @@ html:root {
   --clinic-whatsapp: #25D366;
   --clinic-whatsapp-hover: #20BD5B;
   --clinic-whatsapp-ink: #092918;
+  --clinic-consultation-bg: radial-gradient(ellipse at 12% 5%, #eee8f8, transparent 58%),
+    linear-gradient(115deg, #f1f0fa 0%, #e8f1fc 55%, #e0f3ed 100%);
   --atelier-gold: #944A79;
   --atelier-gold-light: #BED6F5;
   --atelier-gold-soft: #F7ECF5;
@@ -869,6 +871,10 @@ body {
   background: var(--atelier-gold-soft) !important;
 }
 
+#root .reference-surface .faq-item.active .faq-answer {
+  max-height: none;
+}
+
 /* Blog Search & Dots */
 #root .reference-surface .blog-search-box {
   border: 1px solid var(--atelier-border) !important;
@@ -916,25 +922,32 @@ body {
 }
 
 /* ==========================================================================
-   8. FULL-BLEED MIDNIGHT PINE CTA, LOCAL DIRECTORY STRIP & FOOTER
+   8. CONSULTATION BANNERS, LOCAL DIRECTORY STRIP & FOOTER
    ========================================================================== */
 #root .reference-surface :is(.final-cta, .service-final-cta, .final-dynamic-cta) {
-  background: radial-gradient(ellipse at 85% 15%, rgba(190, 214, 245, 0.14), transparent 55%),
-    linear-gradient(135deg, #251A35 0%, #1C3E35 100%) !important;
-  color: #FCFAFD !important;
+  background: var(--clinic-consultation-bg) !important;
+  color: var(--text-dark) !important;
   padding: clamp(54px, 6vw, 84px) 20px !important;
   position: relative;
 }
 
 #root .reference-surface :is(.final-cta, .service-final-cta, .final-dynamic-cta) h2 {
-  color: #FCFAFD !important;
+  color: var(--atelier-pine) !important;
   font-size: clamp(32px, 3.6vw, 48px) !important;
   line-height: 1.12;
 }
 
 #root .reference-surface :is(.final-cta, .service-final-cta, .final-dynamic-cta) p {
-  color: #D7E0DC !important;
+  color: var(--text-gray) !important;
   margin-bottom: 28px;
+}
+
+#root .reference-surface .service-final-cta .cta-wave-bg path {
+  fill: rgb(34 91 181 / 6%);
+}
+
+#root .reference-surface .service-final-cta .cta-wave-bg path + path {
+  fill: rgb(54 118 124 / 7%);
 }
 
 #root .reference-surface :is(.final-cta, .service-final-cta, .final-dynamic-cta) .cta-dual-buttons {
@@ -946,7 +959,7 @@ body {
 #root .reference-surface :is(.final-cta, .service-final-cta, .final-dynamic-cta) .btn-primary:not(.wa-btn, .whatsapp-btn) {
   font-weight: 700;
   min-height: 50px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: 0 8px 24px rgb(34 91 181 / 18%) !important;
 }
 
 #root .reference-surface :is(.final-cta, .service-final-cta, .final-dynamic-cta) .wa-btn {
@@ -954,7 +967,7 @@ body {
 }
 
 #root .reference-surface :is(.final-cta, .service-final-cta, .final-dynamic-cta) .btn-primary:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--atelier-emerald-hover);
   outline-offset: 3px;
 }
 

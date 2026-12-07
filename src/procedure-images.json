@@ -1,0 +1,169 @@
+{
+  "hair-transplantation": {
+    "src": "/media/procedure-images/hair-transplantation.jpg",
+    "alt": "Labeled cross-section of a hair follicle and surrounding skin",
+    "caption": "Anatomical illustration",
+    "author": "OpenStax College",
+    "source": "https://commons.wikimedia.org/wiki/File:511_Hair_Follicle.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "hero": {
+      "src": "/media/procedure-images/scalp-treatment-hero.webp",
+      "alt": "Front hairline with white guide marks and arrows",
+      "caption": "AI-generated treatment-area illustration"
+    }
+  },
+  "fue-hair-transplant": {
+    "src": "/media/procedure-images/fue-hair-transplant.png",
+    "alt": "Diagram of individual hair follicle extraction and placement during FUE",
+    "caption": "FUE procedure illustration",
+    "author": "Amroalucard",
+    "source": "https://commons.wikimedia.org/wiki/File:Hair_Transplant_Fue.png",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hero": {
+      "src": "/media/procedure-images/fue-donor-hero.webp",
+      "alt": "Back of the scalp with an illustrative FUE donor area marked by a dashed outline",
+      "caption": "AI-generated treatment-area illustration"
+    }
+  },
+  "male-hair-transplant": {
+    "src": "/media/procedure-images/male-hair-transplant.png",
+    "alt": "Illustrated Norwood patterns of recession at the hairline and crown",
+    "caption": "Male-pattern hair loss illustration",
+    "author": "Keministi",
+    "source": "https://commons.wikimedia.org/wiki/File:Partial_Norwood_scale_for_male_pattern_baldness.png",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "hero": {
+      "src": "/media/procedure-images/male-hairline-hero.webp",
+      "alt": "Close-up of an adult man’s hairline and temples with white guide marks",
+      "caption": "AI-generated treatment-area illustration"
+    }
+  },
+  "female-hair-transplant": {
+    "src": "/media/procedure-images/female-hair-transplant.png",
+    "alt": "Ludwig scale illustration showing widening of the part and thinning at the crown",
+    "caption": "Female-pattern hair loss illustration",
+    "author": "Keministi",
+    "source": "https://commons.wikimedia.org/wiki/File:Ludwid_scale_for_female_pattern_baldness.png",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "hero": {
+      "src": "/media/procedure-images/female-part-hero.webp",
+      "alt": "Overhead view of a central hair part with white guide marks",
+      "caption": "AI-generated treatment-area illustration"
+    }
+  },
+  "beard-transplantation": {
+    "src": "/media/procedure-images/beard-transplantation.jpg",
+    "alt": "Portrait showing beard growth along the cheeks, jaw and chin",
+    "caption": "Illustrative stock photo",
+    "author": "Pexels",
+    "source": "https://www.pexels.com/photo/close-up-shot-of-a-bearded-man-7192569/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "hero": {
+      "src": "/media/procedure-images/facial-beard-hero.webp",
+      "alt": "Lower face with beard growth and illustrative marks along the cheek and jaw",
+      "caption": "AI-generated treatment-area illustration"
+    }
+  },
+  "eyebrow-hair-transplant": {
+    "src": "/media/procedure-images/eyebrow-hair-transplant.jpg",
+    "alt": "Close-up of both eyebrows showing hair shape and direction",
+    "caption": "Illustrative stock photo",
+    "author": "Pexels",
+    "source": "https://www.pexels.com/photo/close-up-portrait-of-blue-eyes-and-eyebrows-39976001/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "hero": {
+      "src": "/media/procedure-images/eyebrow-detail-hero.webp",
+      "alt": "Close-up of eyebrows with dotted markings that follow the brow arches",
+      "caption": "AI-generated treatment-area illustration"
+    }
+  },
+  "moustache-transplantation": {
+    "src": "/media/procedure-images/moustache-transplantation.jpg",
+    "alt": "Portrait showing moustache growth across the upper lip",
+    "caption": "Illustrative stock photo",
+    "author": "Pexels",
+    "source": "https://www.pexels.com/photo/close-up-view-of-man-with-moustache-11323376/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "hero": {
+      "src": "/media/procedure-images/moustache-detail-hero.webp",
+      "alt": "Close-up of a moustache with guide marks along the upper lip",
+      "caption": "AI-generated treatment-area illustration"
+    }
+  },
+  "hymenoplasty-surgery": {
+    "src": "/media/procedure-images/hymenoplasty-surgery.png",
+    "alt": "Labeled clinical illustration showing two common variations of hymenal anatomy",
+    "caption": "Anatomical illustration",
+    "author": "RWhitwam",
+    "source": "https://commons.wikimedia.org/wiki/File:Hymen_structures_most_common.svg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hero": {
+      "src": "/media/procedure-images/pelvic-health-hero.webp",
+      "alt": "Clothed lower abdomen with guide marks indicating the pelvic region",
+      "caption": "AI-generated treatment-area illustration"
+    }
+  },
+  "vagina-tightening-surgery": {
+    "src": "/media/procedure-images/vagina-tightening-surgery.jpg",
+    "alt": "Labeled illustration of the pelvic floor muscles and vaginal opening",
+    "caption": "Pelvic floor illustration",
+    "author": "OpenStax",
+    "source": "https://commons.wikimedia.org/wiki/File:1115_Muscles_of_the_Pelvic_Floor.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "hero": {
+      "src": "/media/procedure-images/pelvic-health-hero.webp",
+      "alt": "Clothed lower abdomen with guide marks indicating the pelvic region",
+      "caption": "AI-generated treatment-area illustration"
+    }
+  },
+  "labia-majora-augmentation": {
+    "src": "/media/procedure-images/labia-majora-augmentation.png",
+    "alt": "Simplified illustration showing external vulvar anatomy including the outer labial folds",
+    "caption": "Anatomical illustration",
+    "author": "Nonbinary-Naturalist",
+    "source": "https://commons.wikimedia.org/wiki/File:Vulva_diagram_unlabeled_June_30_2026_cc0.png",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "hero": {
+      "src": "/media/procedure-images/pelvic-health-hero.webp",
+      "alt": "Clothed lower abdomen with guide marks indicating the pelvic region",
+      "caption": "AI-generated treatment-area illustration"
+    }
+  },
+  "labiaplasty": {
+    "src": "/media/procedure-images/labiaplasty.png",
+    "alt": "Medical line drawing of external vulvar anatomy including the inner and outer labial folds",
+    "caption": "Anatomical illustration",
+    "author": "Haultain and Ferguson, 1902",
+    "source": "https://commons.wikimedia.org/wiki/File:Haultain_and_Ferguson_-_external_female_genital_organs.svg",
+    "license": "Public domain",
+    "hero": {
+      "src": "/media/procedure-images/pelvic-health-hero.webp",
+      "alt": "Clothed lower abdomen with guide marks indicating the pelvic region",
+      "caption": "AI-generated treatment-area illustration"
+    }
+  },
+  "lipoma-surgery": {
+    "src": "/media/procedure-images/lipoma-surgery.jpg",
+    "alt": "Ultrasound example of a lipoma in the fatty tissue under the skin",
+    "caption": "Illustrative ultrasound",
+    "author": "Nevit Dilmen",
+    "source": "https://commons.wikimedia.org/wiki/File:Lipoma_ultrasound_110322120428_1206550.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "hero": {
+      "src": "/media/procedure-images/lipoma-area-hero.webp",
+      "alt": "Upper arm with a small raised area circled with an illustrative dashed outline",
+      "caption": "AI-generated treatment-area illustration"
+    }
+  }
+}

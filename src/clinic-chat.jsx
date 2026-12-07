@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { answerClinicChat } from './clinic-chat-answers.js';
+import { answerClinicChat, clinicWhatsApp } from './clinic-chat-answers.js';
 import ConsultationForm from './consultation-form.jsx';
 import catalog from './catalog.json';
 import { procedurePath } from './procedure-routes.js';
@@ -12,7 +12,7 @@ const shortcuts = [
   ['Before & After', '/before-after.php'], ['Doctor profile', '/about-doctor.php'],
   ['Blogs', '/blog.php'], ['Patient guides', '/guides'],
   ['Clinic facilities', '/clinic'], ['Directions', 'https://www.google.com/maps/search/?api=1&query=Curls+and+Curves+Vijayanagar+Bengaluru'],
-  ['Call the clinic', 'tel:+919480281652'], ['WhatsApp', 'https://wa.me/919480281652'],
+  ['Call the clinic', 'tel:+919480281652'],
 ];
 const categories = [...new Set(catalog.procedures.map(item => item.category))];
 const logo = '/reference-site/0b553c914ecf8e4ea752.png';
@@ -94,6 +94,8 @@ export default function ClinicChat() {
         ? <button key={href} type="button" onClick={() => book(href)}>{label}</button>
         : href.startsWith('/')
         ? <Link key={href} to={href} onClick={() => setOpen(false)}>{label}</Link>
+        : href.startsWith('https://wa.me/')
+        ? <a key={href} href={href} target="_blank" rel="noopener noreferrer">{label}</a>
         : <a key={href} href={href}>{label}</a>)}</div>}
     </div>;
   }
@@ -109,6 +111,9 @@ export default function ClinicChat() {
         <img src={logo} alt="" width="34" height="34" />
         <div><h2 id="clinic-chat-title">Curls &amp; Curves Help Desk</h2><p>Clinic information and consultations</p></div>
         <button type="button" aria-label="Close chat" onClick={close}>×</button>
+      </div>
+      <div className="clinic-chat-contact">
+        <a href={clinicWhatsApp.href} target="_blank" rel="noopener noreferrer">{clinicWhatsApp.label}</a>
       </div>
       <details className="clinic-chat-menu" ref={menu}>
         <summary>Explore clinic services</summary>

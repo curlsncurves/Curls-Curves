@@ -1,105 +1,36 @@
-.procedure-education {
-  background: radial-gradient(ellipse at 80% 20%, var(--atelier-sage) 0%, var(--atelier-sand) 56%, var(--atelier-ground) 100%);
-  color: var(--text-dark);
-  padding: clamp(38px, 6vw, 86px) 0;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-}
-.education-wrap { width: min(1160px, calc(100% - 36px)); margin-inline: auto; }
-.education-hero { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: clamp(24px, 5vw, 72px); }
-.education-hero h1 {
-  margin: 0 0 15px;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.4rem, 5.2vw, 4.3rem);
-  line-height: 1.06;
-  letter-spacing: -0.02em;
-  color: var(--atelier-pine);
-  overflow-wrap: break-word;
-}
-.education-category { margin: 0 0 12px; color: var(--atelier-emerald); font-weight: 700; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; }
-.education-hero p:not(.education-category), .education-details p { margin: 0; color: var(--text-gray); line-height: 1.68; }
-.education-action {
-  position: relative;
-  overflow: hidden;
-  display: inline-flex;
-  margin-top: 22px;
-  padding: 12px 24px;
-  border-radius: 999px;
-  background: var(--atelier-emerald);
-  color: var(--atelier-ground);
-  font-weight: 600;
-  text-decoration: none;
-  box-shadow: 0 6px 18px rgba(34, 91, 181, 0.22);
-  transition: background-color .2s ease, transform .2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .2s ease;
-}
-.education-action::after {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -70%;
-  width: 25%;
-  height: 200%;
-  background: linear-gradient(60deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%);
-  transform: rotate(25deg);
-  pointer-events: none;
-  opacity: 0;
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
-}
-.education-action:hover::after { opacity: 1; transform: rotate(25deg) translate(520%, 0); }
-.education-action:hover { background: var(--atelier-emerald-hover); transform: translateY(-2.5px); box-shadow: 0 10px 26px rgba(26, 40, 66, 0.32); }
-.education-action:active { transform: translateY(1px) scale(0.98); box-shadow: 0 2px 8px rgba(26, 40, 66, 0.2); }
-.education-hero figure { margin: 0; min-width: 0; }
-.education-hero img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.55;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 16px;
-  background: var(--atelier-sand-deep);
-  border: 1px solid var(--atelier-border);
-  box-shadow: 0 12px 32px rgba(26, 40, 66, 0.1);
-  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.education-hero figure:hover img { transform: scale(1.02); }
-.education-hero figcaption { text-align: right; font-size: .8rem; margin-top: 6px; color: var(--text-gray); }
-.education-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
-.education-details article {
-  padding: clamp(18px, 2.5vw, 30px);
-  background: var(--atelier-surface);
-  border: 1px solid var(--atelier-border);
-  border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(26, 40, 66, 0.04);
-  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms ease, border-color 300ms ease;
-}
-.education-details article:hover { transform: translateY(-5px); box-shadow: 0 16px 36px rgba(26, 40, 66, 0.1); border-color: var(--atelier-border-strong); }
-.education-details h2, .education-sources h2 {
-  margin: 0 0 12px;
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: var(--atelier-pine);
-  font-size: 1.55rem;
-  line-height: 1.18;
-}
-.education-sources { margin-top: 24px; }
-.education-sources ul { margin: 0; padding-left: 20px; }
-.education-sources a, .education-hero figcaption a { text-underline-offset: 3px; color: var(--atelier-emerald); font-weight: 600; transition: color 180ms ease; }
-.education-sources a:hover, .education-hero figcaption a:hover { color: var(--atelier-emerald); }
+.procedure-guide-section .education-faq-source { grid-column: 1 / -1; }
 .education-faq-source { margin-block: 12px; font-size: .9rem; text-align: center; }
-@media (max-width: 760px) { .education-hero, .education-details { grid-template-columns: minmax(0, 1fr); } }
-
-.education-hero .education-cutout img {
-  height: clamp(280px, 39vw, 535px);
-  aspect-ratio: auto;
+.education-faq-source a { color: var(--atelier-emerald); text-underline-offset: 3px; }
+.education-faq-source a + a { margin-inline-start: 16px; }
+.procedure-guide-section :is(.v-content h3, .r-card h3) { font: 600 .95rem/1.4 var(--font-sans); color: var(--text-dark); margin: 0 0 5px; }
+.procedure-guide-section .v-content h3 { margin-top: 8px; }
+.service-hero :is(.rsh-image-mobile, .rsh-image-desktop):has(.procedure-image-note) { position: relative; }
+.procedure-image-note {
+  position: absolute;
+  inset: auto 8px 8px auto;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--atelier-surface);
+  color: var(--text-gray);
+  font-size: .75rem;
+}
+@media (max-width: 767px) {
+  #root:has(.procedure-guide-section) .clinic-chat-invitation { display: none; }
+}
+.service-hero .rsh-image-desktop:has(.procedure-image-credit) {
+  flex-direction: column;
+  align-items: flex-end;
+}
+.service-hero :is(.rsh-image-mobile, .rsh-image-desktop):has(.procedure-image-credit) img {
+  display: block;
+  height: auto;
   object-fit: contain;
-  object-position: center bottom;
-  border-radius: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
 }
-.education-hero .education-cutout figcaption { text-align: center; }
-@media (max-width: 760px) {
-  .education-hero .education-cutout img { height: clamp(250px, 78vw, 390px); }
+.procedure-image-credit {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-gray);
+  font-size: .75rem;
+  line-height: 1.5;
 }
+.procedure-image-credit a { color: inherit; text-decoration: underline; }

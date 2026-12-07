@@ -19,7 +19,7 @@ const displayPhone = '+91 94802 81652';
 const whatsapp = 'https://wa.me/919480281652';
 const maps = 'https://www.google.com/maps/search/?api=1&query=Curls+and+Curves+Vijayanagar+Bengaluru';
 const address = '#15, 8th Cross Road, MC Layout, Vijayanagar, Bengaluru 560040';
-const navigation = [['/', 'Home'], ['/procedures', 'Procedures'], ['/guides', 'Patient guides'], ['/about', 'Our surgeon'], ['/clinic', 'The clinic'], ['/contact', 'Contact']];
+const navigation = [['/', 'Home'], ['/procedures', 'Procedures'], ['/guides', 'Patient guides'], ['/about', 'Our surgeon'], ['/clinic', 'The clinic'], ['/gallery', 'Gallery'], ['/contact', 'Contact']];
 const popular = [
   ['rhinoplasty', 'Rhinoplasty', 'Face surgery', 'rhinoplasty', 'Explore changes to nasal shape, structure and facial balance.'],
   ['deep-plane-facelift-facial-rejuvenation', 'Facelift', 'Face surgery', 'facelift', 'Discuss facial and neck rejuvenation options with your surgeon.'],

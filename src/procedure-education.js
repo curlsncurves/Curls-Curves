@@ -4,8 +4,15 @@ const intimate = ['ACOG · Elective genital cosmetic surgery', 'https://www.acog
 const body = ['ASPS · Body contouring', asps + 'body-contouring'];
 const fat = ['ASPS · Fat grafting guidance', 'https://www.plasticsurgery.org/documents/medical-professionals/health-policy/guiding-principles/asps-fat-transfer-graft-guiding-principles.pdf'];
 const nose = ['NHS · Nose reshaping', 'https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/nose-reshaping-rhinoplasty/'];
+const lipo = ['ASPS · Liposuction risks and safety', asps + 'liposuction/safety'];
+const facelift = ['ASPS · Facelift surgery', asps + 'facelift'];
+const genital = ['ACOG · Elective genital cosmetic surgery', 'https://doi.org/10.1097/AOG.0000000000003616'];
 
 const images = {
+  "liposuction": ["/reference-site/558da417646f3df1d22e.webp", "Illustration of abdominal contour", "photo"],
+  "chin-augmentation": ["/reference-site/abe5a722251f2f45e76d.webp", "Illustration of chin and lower facial contour", "photo"],
+  "full-facelift": ["/reference-site/792b1c76f46920374f1b.webp", "Illustration of facial and neck contour", "photo"],
+  "mini-facelift": ["/reference-site/bba401e7d6da7393c6fe.webp", "Illustration of the lower face and jawline", "photo"],
   "lip-lift": [
     "/reference-site/85ad3c78891cbf6992dd.webp",
     "Upper lip and surrounding facial anatomy",
@@ -128,6 +135,57 @@ function page(category, image, overview, assessment, recovery, risks, ...sources
 }
 
 export const procedureEducation = {
+  '3d-liposuction': page('Body contouring', 'liposuction',
+    '3D liposuction describes planning the contour of an area from several angles. For example, the abdomen, waist and flanks may be assessed together so the transition between treated and untreated areas can be planned.',
+    'Ask which areas would be treated, what technique the surgeon proposes and how skin elasticity may affect the result. Loose skin may require a different approach. Liposuction removes fat under the skin and is a body-contouring procedure.',
+    'Bruising and swelling can temporarily hide the new contours. Ask whether you will need compression, when you can return to work and whether treating several areas would change your recovery plan.',
+    'Risks include uneven contours, changes in sensation, fluid collections, infection and blood clots. Ask how treating multiple areas affects the risks in your case.', lipo),
+  'hd-liposuction': page('Body contouring', 'liposuction',
+    'High-definition liposuction removes selected pockets of fat to make the contours of existing muscles more apparent. Skin quality, existing muscle shape and the distribution of fat influence the result.',
+    'Ask what degree of muscle definition is realistic and how this approach compares with conventional liposuction. Discuss which areas would be treated and how changes in weight could affect the appearance.',
+    'Early swelling can obscure muscle outlines. Ask when the surgeon will assess the result and what guidance you will receive on compression, activity and returning to training.',
+    'Possible complications include uneven or overly pronounced contours, firm areas under the skin, fluid collections, and changes in skin colour or sensation. Energy-assisted techniques can also cause burns.',
+    lipo, ['Clinical study · High-definition liposculpture complications', 'https://pubmed.ncbi.nlm.nih.gov/31432229/']),
+  'ultrasonic-liposuction': page('Body contouring', 'liposuction',
+    'Ultrasound-assisted liposuction uses ultrasound energy to help break up fat before it is removed by suction. It is one of several techniques for reducing localised fat deposits.',
+    'Ask why ultrasound assistance is being considered, how it compares with other options for your treatment area and whether previous surgery or skin laxity changes the plan.',
+    'Swelling, bruising and temporary numbness can occur. Ask about incision care, compression if recommended and when to return to your usual activities.',
+    'Ultrasound adds a risk of heat injury or skin burns. Other possible complications include fluid collections, infection, changes in sensation and uneven contours.',
+    ['ASPS · How assisted liposuction works', asps + 'liposuction-assisted/procedure'],
+    ['ASPS · Assisted liposuction recovery', asps + 'liposuction-assisted/recovery']),
+  'chin-augmentation': page('Facial procedures', 'chin-augmentation',
+    'Chin augmentation aims to increase chin projection and change the lower facial profile. Depending on the anatomy, options can include a chin implant or repositioning the chin bone.',
+    'Discuss chin projection, symmetry and how the chin relates to the lips, nose and jaw. Mention any bite concerns so the clinician can assess whether a separate jaw evaluation is appropriate.',
+    'Swelling and tightness can make the early profile difficult to judge. Ask how the proposed approach affects eating, oral care, activity and follow-up.',
+    'Potential risks include infection, asymmetry and changes in lip or chin sensation. An implant can shift and may need further surgery.',
+    ['ASPS · Chin surgery', asps + 'chin-surgery']),
+  'full-facelift': page('Facial procedures', 'full-facelift',
+    'A full facelift can address sagging tissue around the cheeks, jowls and lower face. The extent of treatment varies, and a neck lift may be discussed separately or as part of the same plan.',
+    'Identify the areas that bother you most and ask which will be addressed. Discuss expected scar placement and whether a separate treatment would be needed for concerns around the eyes or forehead.',
+    'Expect swelling and bruising to settle gradually. Ask about help at home, incision care and when you may feel ready to return to work or social activities.',
+    'Possible complications include bleeding under the skin, infection, poor wound healing, visible scarring and facial nerve injury.', facelift),
+  'mini-facelift': page('Facial procedures', 'mini-facelift',
+    'A mini facelift generally describes a more limited facelift that focuses on areas such as early jowling and the lower face. The name can refer to different approaches.',
+    'Ask which tissues would be repositioned, where the incisions would sit and how much change you could expect along the jawline. Discuss whether significant neck laxity would need a different approach.',
+    'Even a limited facelift can cause swelling, bruising and tightness. Ask for a recovery plan based on the operation proposed for you.',
+    'Risks include bleeding, infection, visible scars, changes in sensation and facial nerve injury. The contour change may be limited if the area of laxity extends beyond the region treated.', facelift),
+  'hip-dip-correction': page('Body contouring', null,
+    'Hip dips are indentations along the outer hips and are part of normal body variation. Their shape reflects the underlying pelvis and the surrounding muscle and fat. Fat transfer may be discussed as a way to change the contour.',
+    'Ask what change is possible given your anatomy, where donor fat would come from and whether leaving the area untreated is the best choice for you. If fat transfer is proposed, discuss the site-specific safety steps and facility.',
+    'Both the donor and treated areas can swell or bruise. Ask for instructions on sitting, sleeping, exercise and follow-up that match the areas treated.',
+    'Fat transfer can lead to uneven volume, loss of transferred fat, infection or firm lumps. Gluteal fat grafting carries a risk of potentially fatal fat embolism.',
+    fat, ['ASPS and partner societies · Gluteal fat grafting safety', 'https://www.plasticsurgery.org/for-medical-professionals/publications/psn-extra/news/gluteal-fat-grafting-a-joint-safety-statement']),
+  'labia-majora-augmentation': page('Intimate health', null,
+    'Labia majora augmentation aims to change the volume of the outer folds of the vulva. Their size, shape and symmetry vary naturally.',
+    'Discuss any irritation, pain or recent change with a clinician first so an underlying cause can be assessed. If considering elective augmentation, ask what method is proposed and what evidence supports it.',
+    'Aftercare depends on the method chosen. Ask about swelling, wound care and when it is safe to resume exercise or sexual activity.',
+    'Evidence for elective genital cosmetic procedures is limited. Possible complications include pain, bleeding, infection, scarring, altered sensation and pain during sex.', genital),
+  labiaplasty: page('Intimate health', null,
+    'Labiaplasty usually refers to surgery that reduces or reshapes the inner folds of the vulva, called the labia minora. Differences in length and symmetry are common.',
+    'If rubbing, irritation or pain is the concern, ask whether there is a treatable cause before considering surgery. Discuss alternatives, what tissue would be changed and how sensation might be affected.',
+    'Swelling, tenderness and bruising can occur. Ask for a plan for wound care, work, exercise and when to resume sexual activity.',
+    'Risks include bleeding, infection, scarring, altered sensation and pain during sex. Ask what follow-up is available if healing is delayed.',
+    genital, ['NHS · Labiaplasty', 'https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/labiaplasty/']),
   'lip-lift': page('Facial procedures', 'lip-lift',
     'A lip lift changes the position of the upper lip. Some techniques shorten the distance between the nose and upper lip, increasing the amount of visible pink lip.',
     'Discuss your lip proportions, tooth show at rest and when smiling, and how a lift compares with filler or leaving the area untreated.',
@@ -277,19 +335,4 @@ export function educationFor(value) {
   return procedureEducation[aliases[slug] || slug];
 }
 
-export const rhinoplastyFaq = [
-  'Rhinoplasty changes the shape or size of the nose by adjusting its supporting structures. The surgical plan depends on the anatomy and goals.',
-  'Nose reshaping is another term for rhinoplasty. A surgeon may change the bridge, tip, or other structures depending on what is being treated.',
-  'Yes. Nose job is the informal name for rhinoplasty.',
-  'Functional surgery can improve breathing when there is a correctable structural obstruction. An examination helps establish what is causing the symptoms.',
-  'Initial recovery varies. Bruising and swelling can persist for weeks, and some patients need up to two weeks away from work.',
-  'Early changes become more visible as swelling subsides. Subtle refinement can continue for months.',
-  'Closed surgery places cuts inside the nose. Open surgery can leave a small external scar between the nostrils. Scar appearance varies.',
-  'Yes. Septoplasty can be combined with rhinoplasty when the nasal septum needs to be addressed.',
-  'Ask about the surgeon’s training, experience with your specific concerns, safety practices, and follow-up care.',
-  'Surgery changes the structure of the nose, but appearance can continue to evolve with healing, ageing, or injury.',
-  'That depends on your work and recovery. Physically demanding jobs can require longer restrictions than desk work.',
-  'Risks include bleeding, infection, breathing changes, scarring, and a result that may require revision. Ask which risks are most relevant to you.',
-  'Use the contact options below to reach the clinic and ask about consultation availability.',
-];
 export { nose as rhinoplastySource };

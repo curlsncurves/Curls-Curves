@@ -1,8 +1,6 @@
 import React from 'react';
-import catalog from './catalog.json';
+import { procedureDirectory as procedures } from './procedure-services.js';
 import { consultationEndpoint } from './consultation-endpoint.js';
-
-const procedures = [...catalog.procedures].sort((a, b) => a.title.localeCompare(b.title));
 
 export default function ConsultationForm({ procedure, fromChat = false }) {
   const selected = procedures.some(item => item.slug === procedure) ? procedure : 'general';

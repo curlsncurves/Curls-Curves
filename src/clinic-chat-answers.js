@@ -3,12 +3,18 @@ import routes from './reference-routes.json' with { type: 'json' };
 import { educationFor } from './procedure-education.js';
 
 const phone = { label: 'Call +91 94802 81652', href: 'tel:+919480281652' };
-const whatsapp = { label: 'WhatsApp the clinic', href: 'https://wa.me/919480281652' };
+function whatsappLink(message) {
+  return { label: 'Chat on WhatsApp', href: 'https://wa.me/919480281652?text=' + encodeURIComponent(message) };
+}
+
+export const clinicWhatsApp = whatsappLink('Hello Curls & Curves, I have a question for the clinic.');
+const whatsappCallback = whatsappLink('Hello Curls & Curves, I would like to request a callback.');
+const whatsappBooking = whatsappLink('Hello Curls & Curves, I would like to ask about booking a consultation.');
 const booking = { label: 'Request a consultation', href: '/contact' };
 const directory = { label: 'Browse procedures', href: '/procedures' };
 const maps = { label: 'Open directions', href: 'https://www.google.com/maps/search/?api=1&query=Curls+and+Curves+Vijayanagar+Bengaluru' };
 
-export const chatPrompts = ['Book a consultation', 'Explore procedures', 'Clinic address', 'Talk to the clinic'];
+export const chatPrompts = ['Book a consultation', 'Explore procedures', 'Clinic address', 'Talk to the clinic', 'WhatsApp'];
 
 const names = new Map(catalog.procedures.map(item => [item.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), item]));
 const aliases = {
@@ -52,6 +58,12 @@ export function answerClinicChat(message, previousProcedure) {
     if (/\b(?:cannot breathe|can t breathe|difficulty breathing|chest pain|heavy bleeding|uncontrolled bleeding|medical emergency)\b/.test(query)) {
       return { text: 'If you are experiencing these symptoms now, seek urgent medical help. For a possible emergency, contact your local emergency services. The website chat is unmonitored.' };
     }
+    if (/\b(?:whats\s*app|wa me)\b/.test(query)) {
+      const handoff = /\bcall\s*back\b/.test(query) ? whatsappCallback
+        : /\b(?:book|booking|appointment|consultation)\b/.test(query) ? whatsappBooking
+        : clinicWhatsApp;
+      return { text: 'Open WhatsApp to reach the clinic. You can review or edit the message before sending it.', links: [handoff, phone] };
+    }
     if (/\b(?:awards?|affiliations?|accreditations?|iaaps|apsi|isaps)\b/.test(query)) {
       return {
         text: 'The clinic website lists these professional affiliations:',
@@ -66,19 +78,19 @@ export function answerClinicChat(message, previousProcedure) {
       return { text: 'Curls & Curves is at #15, 8th Cross Road, MC Layout, Vijayanagar, Bengaluru 560040.', links: [maps, phone] };
     }
     if (/\b(?:open|closed|hours|timing|timings|weekends|sunday|availability|available|today|tomorrow)\b/.test(query)) {
-      return { text: 'Please confirm opening hours or appointment availability with the clinic directly.', links: [phone, whatsapp] };
+      return { text: 'Please confirm opening hours or appointment availability with the clinic directly.', links: [phone, clinicWhatsApp] };
     }
     if (/\b(?:how much|price|pricing|cost|costs|charge|charges|fee|fees|package|insurance)\b/.test(query)) {
-      return { text: found ? 'Please ask the clinic for an estimate for ' + found.title + ' after discussing your needs.' : 'Please ask the clinic for the current consultation fee or a procedure estimate.', links: [consultation, whatsapp] };
+      return { text: found ? 'Please ask the clinic for an estimate for ' + found.title + ' after discussing your needs.' : 'Please ask the clinic for the current consultation fee or a procedure estimate.', links: [consultation, clinicWhatsApp] };
     }
     if (/\bcall\s*back\b/.test(query)) {
-      return { text: 'Call the clinic or message us on WhatsApp to request a callback.', links: [phone, whatsapp] };
+      return { text: 'Call the clinic or message us on WhatsApp to request a callback.', links: [phone, whatsappCallback] };
     }
     if (/\b(?:book|booking|appointment|consultation|schedule)\b/.test(query) && !/\b(?:cancel|reschedule)\b/.test(query)) {
-      return { text: 'Use the consultation form to request a callback. The clinic can confirm an appointment time.', links: [consultation, whatsapp] };
+      return { text: 'Use the consultation form to request a callback. The clinic can confirm an appointment time.', links: [consultation, whatsappBooking] };
     }
-    if (/\b(?:contact|phone|call|number|whatsapp|human|staff|talk|email|cancel|reschedule)\b/.test(query)) {
-      return { text: 'You can contact the clinic by phone or WhatsApp.', links: [phone, whatsapp] };
+    if (/\b(?:contact|phone|call|number|human|staff|talk|email|cancel|reschedule)\b/.test(query)) {
+      return { text: 'You can contact the clinic by phone or WhatsApp.', links: [phone, clinicWhatsApp] };
     }
     if (/\b(?:doctor|surgeon|girish)\b/.test(query)) {
       return { text: 'Dr. Girish A C leads the Curls & Curves clinic. You can read his profile or request a consultation.', links: [{ label: 'View doctor profile', href: '/about-doctor.php' }, consultation] };
