@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { domToReact, htmlToDOM } from 'html-react-parser';
 import routes from './reference-routes.json';
 import './reference-motion.css';
@@ -387,19 +387,24 @@ export default function ReferenceSite({ source, initialPage }) {
             return React.cloneElement(element, undefined, children);
           }
         }
-        if (gallery.additional.length && classes.includes('transformation-tabs') &&
+        if (classes.includes('transformation-tabs') &&
             node.parent?.parent?.attribs?.id === 'featured-transformations') {
           return React.cloneElement(element, undefined, element.props.children,
             gallery.additional.map(({ id, name }) =>
               <button type="button" className={activeTransformation === id ? 'tab-btn active' : 'tab-btn'} key={id} aria-pressed={activeTransformation === id}
                 aria-controls={id} data-original-action={`showTransTab('${id}', this)`}>{name}</button>));
         }
-        if (gallery.additional.length && classes.includes('container') &&
+        if (classes.includes('container') &&
             node.parent?.attribs?.id === 'featured-transformations') {
           return React.cloneElement(element, undefined, element.props.children,
             gallery.additional.map(({ id, name, cases }) =>
               <div className="trans-content" key={id} id={id} style={{ display: activeTransformation === id ? 'block' : 'none' }}>
-                {activeTransformation === id && <LocalCaseStage name={name} cases={cases} />}
+                {activeTransformation === id && (cases?.length ? <LocalCaseStage name={name} cases={cases} /> :
+                  <div className="local-case-stage">
+                    <h3>{name}</h3>
+                    <p>Contact the clinic to ask about before-and-after photos for this procedure.</p>
+                    <Link className="clinic-page-action" to="/contact">Contact the clinic</Link>
+                  </div>)}
               </div>));
         }
         if (classes.includes('trans-content') && node.parent?.parent?.attribs?.id === 'featured-transformations') {

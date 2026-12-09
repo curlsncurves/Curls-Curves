@@ -10,6 +10,18 @@ const featuredProcedures = new Map([
   ['Axillary Breast Tissue Removal', 'axillary'], ['Post-Bariatric Surgery', 'bariatric'],
 ]);
 
+// These are procedure names only. Case records and image paths live in the private archive.
+const additionalProcedureNames = [
+  'Arm Lift', 'Asian Blepharoplasty', 'Augmentation Mastopexy',
+  'Breast Augmentation by Fat Grafting', 'Breast Lift with Auto-Augmentation',
+  'Brow Lift', 'Buttock Fat Grafting', 'Buttock Lift', 'Chestplasty',
+  'Chin Augmentation', 'Deep Plane Facelift', 'Double Chin Liposuction',
+  'Hip Dip Correction', 'Inverted Nipples', 'Labia Majora Augmentation', 'Labiaplasty',
+  'Lip Lift', 'Lower Body Lift', 'Lower Eyelid Surgery', 'Neck Lift',
+  'Saddlebag Liposuction', 'Thigh Lift', 'Thigh Liposuction',
+  'Upper Body Lift', 'Upper Eyelid Surgery',
+];
+
 export function useLocalCaseGroups(enabled) {
   const [cases, setCases] = useState([]);
 
@@ -30,7 +42,7 @@ export function useLocalCaseGroups(enabled) {
       groups.get(name).push(item);
     }
   }
-  const additional = [...groups.keys()].sort()
+  const additional = [...new Set([...additionalProcedureNames, ...groups.keys()])].sort()
     .filter(name => !featuredProcedures.has(name))
     .map((name, index) => ({ name, id: 'local-procedure-' + index, cases: groups.get(name) }));
   const featured = new Map([...featuredProcedures]
