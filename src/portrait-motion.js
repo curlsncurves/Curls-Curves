@@ -21,30 +21,35 @@ const fragmentShader = `
   void main() {
     vec2 point = vec2(coordinates.x, 1.0 - coordinates.y);
     vec2 source = point;
-    // Trace the visible locks independently so the waves stop inside the hair.
-    float rightCenter = mix(0.711, 0.803, smoothstep(0.26, 0.67, point.y))
-      - 0.033 * smoothstep(0.75, 0.94, point.y);
-    float rightWidth = 0.029 + 0.033 * smoothstep(0.43, 0.65, point.y)
-      - 0.034 * smoothstep(0.78, 0.96, point.y);
-    float right = lockMask(point, rightCenter, rightWidth, vec4(0.27, 0.44, 0.89, 0.97));
+    // The front lock clears the cheek and widens over the viewer's left shoulder.
+    float leftCenter = 0.252 - 0.013 * smoothstep(0.52, 0.71, point.y)
+      + 0.045 * smoothstep(0.76, 0.94, point.y);
+    float leftWidth = mix(0.028, 0.077, smoothstep(0.48, 0.72, point.y))
+      - 0.022 * smoothstep(0.88, 0.99, point.y);
+    float left = lockMask(point, leftCenter, leftWidth, vec4(0.26, 0.46, 0.91, 0.998));
 
-    float leftCenter = mix(0.291, 0.315, smoothstep(0.40, 0.52, point.y))
-      - 0.022 * smoothstep(0.53, 0.60, point.y);
-    float leftWidth = mix(0.017, 0.030, smoothstep(0.42, 0.53, point.y));
-    float left = lockMask(point, leftCenter, leftWidth, vec4(0.24, 0.36, 0.56, 0.603));
+    // The back lock follows the outside of the ear and stops above the saree.
+    float rightCenter = 0.746 + 0.022 * smoothstep(0.42, 0.61, point.y)
+      - 0.016 * smoothstep(0.61, 0.75, point.y);
+    float rightWidth = mix(0.022, 0.056, smoothstep(0.46, 0.58, point.y));
+    float right = lockMask(point, rightCenter, rightWidth, vec4(0.31, 0.49, 0.71, 0.782));
+    float outerCurl = lockMask(point, 0.187, 0.030, vec4(0.56, 0.64, 0.70, 0.75));
 
-    float rightWave = 0.012 * sin(elapsed * 1.65 - point.y * 19.0)
-      + 0.005 * sin(elapsed * 1.06 - point.y * 7.0);
-    float leftWave = 0.008 * sin(elapsed * 1.58 - point.y * 22.0 + 1.2)
-      + 0.003 * sin(elapsed * 1.01 - point.y * 8.0);
-    source.x += rightWave * right + leftWave * left;
+    float leftWave = 0.014 * sin(elapsed * 1.72 - point.y * 15.0)
+      + 0.005 * sin(elapsed * 1.09 - point.y * 24.0 + 0.7);
+    float rightWave = 0.012 * sin(elapsed * 1.55 - point.y * 17.0 + 1.2)
+      + 0.004 * sin(elapsed * 0.94 - point.y * 11.0);
+    source.x += leftWave * left + rightWave * right + 0.007 * outerCurl * sin(elapsed * 1.6 - point.y * 14.0);
+    source.y += 0.003 * (left * cos(elapsed * 1.72 - point.y * 15.0)
+      + right * cos(elapsed * 1.55 - point.y * 17.0 + 1.2));
 
-    // Follow the swept fringe above the forehead. Fade out before the hairline.
-    float sweepY = 0.095 + 0.108 * smoothstep(0.49, 0.74, point.x);
-    float sweep = (1.0 - smoothstep(0.010, 0.037, abs(point.y - sweepY)))
-      * smoothstep(0.33, 0.44, point.x) * (1.0 - smoothstep(0.67, 0.77, point.x));
-    float frontWave = sin(elapsed * 1.44 - point.x * 15.0)
-      + 0.32 * sin(elapsed * 0.87 - point.x * 6.0);
+    // The swept front section moves gently within the hairline.
+    float sweepX = (point.x - 0.46) / 0.24;
+    float sweepY = 0.080 + 0.12 * sweepX * sweepX;
+    float sweep = (1.0 - smoothstep(0.007, 0.024, abs(point.y - sweepY)))
+      * smoothstep(0.34, 0.39, point.x) * (1.0 - smoothstep(0.60, 0.68, point.x));
+    float frontWave = sin(elapsed * 1.52 - point.x * 12.0)
+      + 0.35 * sin(elapsed * 0.94 - point.x * 19.0);
     source += vec2(0.004, 0.006) * frontWave * sweep;
 
     gl_FragColor = samplePortrait(source);
@@ -52,7 +57,7 @@ const fragmentShader = `
 `;
 
 export function mountPortraitMotion(host) {
-  const image = host.querySelector('img[src$="/home-hero-portrait.webp"]');
+  const image = host.querySelector('img[src$="/eb54961537eac86910d1.webp"]');
   if (!image) return;
 
   let disposed = false;

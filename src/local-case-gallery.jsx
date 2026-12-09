@@ -2,77 +2,77 @@ import React, { useEffect, useState } from 'react';
 import './local-case-gallery.css';
 
 const base = '/local-case-gallery/';
-const additionalProcedures = new Set([
-  'Breast Augmentation by Fat Grafting', 'Brow Lift', 'Buttock Fat Grafting',
-  'Chin Augmentation', 'Hip Dip Correction', 'Inverted Nipples',
-  'Labia Majora Augmentation', 'Labiaplasty', 'Thigh Liposuction',
+const featuredProcedures = new Map([
+  ['Rhinoplasty', 'rhino'], ['Combined Face and Neck Rejuvenation', 'face'],
+  ['Breast Augmentation', 'breast'], ['Dimple Creation', 'dimple'],
+  ['3D, HD and Ultrasonic Liposuction', 'lipo'], ['Blepharoplasty', 'eyelid'],
+  ['Gynecomastia', 'gyno'], ['Breast Reduction', 'reduction'], ['Breast Lift', 'lift'],
+  ['Axillary Breast Tissue Removal', 'axillary'], ['Post-Bariatric Surgery', 'bariatric'],
 ]);
 
-export default function LocalCaseGallery() {
+export function useLocalCaseGroups(enabled) {
   const [cases, setCases] = useState([]);
-  const [procedure, setProcedure] = useState('Rhinoplasty');
-  const [index, setIndex] = useState(0);
-  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (window.location.hostname !== '127.0.0.1') return;
+    if (!enabled || window.location.hostname !== '127.0.0.1') return;
     const controller = new AbortController();
     fetch(base + 'manifest.json', { signal: controller.signal })
-      .then(response => response.ok ? response.json() : [])
-      .then(setCases).catch(() => {});
+      .then(response => response.ok ? response.json() : null)
+      .then(data => { if (!controller.signal.aborted && Array.isArray(data)) setCases(data); })
+      .catch(() => {});
     return () => controller.abort();
-  }, []);
-  useEffect(() => {
-    if (cases.length && window.location.hash === '#case-comparisons') {
-      document.getElementById('case-comparisons')?.scrollIntoView();
-    }
-  }, [cases]);
+  }, [enabled]);
 
-  if (!cases.length) return null;
-  const categories = [...new Set(cases.flatMap(item => item.procedures))].sort();
-  const additional = categories.filter(name => additionalProcedures.has(name));
-  const active = categories.includes(procedure) ? procedure : categories[0];
-  const matches = cases.filter(item => item.procedures.includes(active));
+  const groups = new Map();
+  for (const item of cases) {
+    for (const name of item.procedures) {
+      if (!groups.has(name)) groups.set(name, []);
+      groups.get(name).push(item);
+    }
+  }
+  const additional = [...groups.keys()].sort()
+    .filter(name => !featuredProcedures.has(name))
+    .map((name, index) => ({ name, id: 'local-procedure-' + index, cases: groups.get(name) }));
+  const featured = new Map([...featuredProcedures]
+    .filter(([name]) => groups.has(name))
+    .map(([name, id]) => [id, { name, cases: groups.get(name) }]));
+  return { featured, additional };
+}
+
+export function LocalCaseStage({ name, cases: matches }) {
+  const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(false);
   const selected = matches[index];
   const move = direction => setIndex(current => (current + direction + matches.length) % matches.length);
 
-  return <section id="case-comparisons" className="local-case-gallery" aria-labelledby="local-case-title">
-    <div className="container">
-      <div className="local-case-heading">
-        <div><h2 id="local-case-title">Before &amp; After Case Gallery</h2>
-          <p>{cases.length} comparisons across {categories.length} procedures · Local clinic review</p>
-          {additional.length > 0 && <p>Choose <strong>Additional procedures</strong> in the menu to see galleries beyond the featured tabs.</p>}</div>
-        <label>Procedure<select value={active} onChange={event => {
-          setProcedure(event.target.value);
-          setIndex(0);
-          setVisible(false);
-        }}>
-          <optgroup label="Featured procedure categories">
-            {categories.filter(name => !additionalProcedures.has(name)).map(name => <option key={name}>{name}</option>)}
-          </optgroup>
-          {additional.length > 0 && <optgroup label="Additional procedures">
-            {additional.map(name => <option key={name}>{name}</option>)}
-          </optgroup>}
-        </select></label>
-      </div>
-      <div className="local-case-stage">
-        <h3>{active}</h3>
-        {visible ? <div className="local-case-photos" key={selected.id}>
-          {selected.photos.map(photo => <figure key={photo.file}>
-            <img src={base + photo.file} alt={photo.label} width={photo.width} height={photo.height} />
-            <figcaption>{photo.label}</figcaption>
-          </figure>)}
-        </div> : <div className="local-case-gate">
-          <p>Some comparisons contain clinical nudity.</p>
-          <button type="button" className="clinic-page-action" onClick={() => setVisible(true)}>Show clinical photos</button>
-        </div>}
-        <div className="local-case-controls">
-          <button type="button" aria-label="Previous comparison" onClick={() => move(-1)} disabled={matches.length < 2}>‹</button>
-          <p role="status">Comparison {index + 1} of {matches.length}</p>
-          <button type="button" aria-label="Next comparison" onClick={() => move(1)} disabled={matches.length < 2}>›</button>
-        </div>
-      </div>
-      <p className="local-case-disclaimer">Results vary by individual.</p>
+  return <div className="local-case-stage">
+    <h3>{name}</h3>
+    <div className="local-case-frame">
+      {visible ? <div className="local-case-photos" key={selected.id}>
+        {selected.photos.map(photo => <figure key={photo.file}>
+          <img src={base + photo.file} alt={photo.label} width={photo.width} height={photo.height} />
+          <figcaption>{photo.label}</figcaption>
+        </figure>)}
+      </div> : <div className="local-case-gate">
+        <p>Some comparisons contain clinical nudity.</p>
+        <button type="button" className="clinic-page-action" onClick={() => setVisible(true)}>Show clinical photos</button>
+      </div>}
     </div>
-  </section>;
+    <div className="local-case-controls">
+      <button type="button" aria-label="Previous comparison" onClick={() => move(-1)} disabled={matches.length < 2}>‹</button>
+      <p role="status">Comparison {index + 1} of {matches.length}</p>
+      <button type="button" aria-label="Next comparison" onClick={() => move(1)} disabled={matches.length < 2}>›</button>
+    </div>
+    <p className="local-case-disclaimer">
+      {selected.procedures.length > 1 && `This comparison is listed under ${selected.procedures.join(', ')}.`}
+    </p>
+  </div>;
+}
+
+export function AdditionalLocalCases({ name, cases }) {
+  const [expanded, setExpanded] = useState(false);
+  return <details className="local-case-more" onToggle={event => setExpanded(event.currentTarget.open)}>
+    <summary>More comparisons for local clinic review</summary>
+    {expanded && <LocalCaseStage name={name} cases={cases} />}
+  </details>;
 }

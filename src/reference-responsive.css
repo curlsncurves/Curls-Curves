@@ -41,7 +41,6 @@
   .reference-surface .transformation-tabs { flex-wrap: wrap; gap: 8px; }
   .reference-surface .transformation-tabs .tab-btn { min-height: 44px; white-space: normal; }
   .reference-surface .fixed-bottom-bar { padding-bottom: env(safe-area-inset-bottom); background: #fff; }
-  #root:has(.fixed-bottom-bar) .clinic-chat { --chat-bottom-bar: 58px; }
 }
 @media (max-width: 460px) {
   .reference-surface .s-why-grid { grid-template-columns: minmax(0, 1fr); }

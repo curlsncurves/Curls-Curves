@@ -9,9 +9,9 @@ import { prepareReferencePage } from './reference-loading.js';
 import missingImages from './missing-reference-images.json';
 import ClinicPage, { brandedPage } from './clinic-pages.jsx';
 import ConsultationForm from './consultation-form.jsx';
-import LocalCaseGallery from './local-case-gallery.jsx';
+import { AdditionalLocalCases, LocalCaseStage, useLocalCaseGroups } from './local-case-gallery.jsx';
 import { catalogProcedure, procedureForPublishedPath, procedurePath } from './procedure-routes.js';
-import { findLocalPage, localPages } from './local-seo.js';
+import { findLocalPage } from './local-seo.js';
 import { canonicalPath, normalizeSeoPath } from './seo-routes.js';
 import { ProcedureSection, ProcedureFaq, ProcedureImageCredit } from './procedure-education.jsx';
 import { educationFor, rhinoplastySource } from './procedure-education.js';
@@ -56,6 +56,23 @@ function moveSlide(container, selector, direction, display = false, absolute = f
   });
 }
 
+function moveComparison(panel, direction) {
+  const slides = [...(panel?.querySelectorAll('.trans-slides > img.t-slide') || [])];
+  if (slides.length < 2) return;
+  const current = slides.findIndex(slide => slide.classList.contains('active'));
+  const next = current === -1 ? 0 : (current + direction + slides.length) % slides.length;
+  slides[current]?.classList.remove('active');
+  const incoming = slides[next];
+  incoming.classList.add('active');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    incoming.getAnimations().forEach(animation => animation.cancel());
+    incoming.animate([
+      { opacity: 0, transform: `translateX(${direction * 7}%)` },
+      { opacity: 1, transform: 'translateX(0)' },
+    ], { duration: 360, easing: 'cubic-bezier(.2,.65,.3,1)' });
+  }
+}
+
 const galleryAnchors = {
   'rhinoplasty-results': 'rhino', 'facelift-results': 'face', 'breast-results': 'breast',
   'liposuction-results': 'lipo', 'tummy-results': 'tummy', 'eyelid-results': 'eyelid',
@@ -82,9 +99,24 @@ export default function ReferenceSite({ source, initialPage }) {
   const trigger = useRef(null);
   const [content, setContent] = useState(initialPage || null);
   const [failed, setFailed] = useState(false);
+  const [activeTransformation, setActiveTransformation] = useState('rhino');
+  const gallery = useLocalCaseGroups(canonicalPath(location.pathname) === '/before-after.php');
 
   const home = ['/', '/index.php', '/index'].includes(location.pathname);
   useSiteMotion(surface, Boolean(content), home);
+  useEffect(() => {
+    const bar = surface.current?.querySelector('.fixed-bottom-bar');
+    const root = bar?.closest('#root');
+    if (!root) return;
+    const update = () => root.style.setProperty('--chat-bottom-bar', `${bar.getBoundingClientRect().height}px`);
+    const observer = new ResizeObserver(update);
+    update();
+    observer.observe(bar);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--chat-bottom-bar');
+    };
+  }, [content]);
   useEffect(() => {
     if (initialPage) return;
     let live = true;
@@ -109,8 +141,12 @@ export default function ReferenceSite({ source, initialPage }) {
     if (id) {
       const tab = Object.hasOwn(galleryAnchors, id) ? galleryAnchors[id] : null;
       const featured = surface.current?.querySelector('#featured-transformations');
-      if (tab && featured) selectTransformation(featured, tab);
-      const target = document.getElementById(id) ?? (tab || id === 'procedure-galleries' || id === 'results' ? featured : null);
+      if (tab && featured) {
+        setActiveTransformation(tab);
+        selectTransformation(featured, tab);
+      }
+      const target = document.getElementById(id) ??
+        (tab || ['procedure-galleries', 'case-comparisons', 'results'].includes(id) ? featured : null);
       target?.scrollIntoView();
     }
     else window.scrollTo({ top: 0, behavior: 'instant' });
@@ -166,15 +202,17 @@ export default function ReferenceSite({ source, initialPage }) {
       return;
     }
     const action = target.dataset.originalAction || '';
-    const tab = action.match(/^showTransTab\('([a-z]+)', this\)$/);
+    const tab = action.match(/^showTransTab\('([a-z0-9-]+)', this\)$/);
     const arrows = action.match(/^move(Trans|Ba)Slide\('([a-z]+)', (-?1)\)$/);
     const review = action.match(/^changeReview\((-?1)\)$/);
     const service = action.match(/^(move|goTo)ServiceSlide\((-?\d+)\)$/);
     if (tab) {
       selectTransformation(target.closest('.transformations-section'), tab[1]);
+      if (target.closest('#featured-transformations')) setActiveTransformation(tab[1]);
     } else if (arrows) {
       const gallery = arrows[1] === 'Ba';
-      moveSlide(root.querySelector('#' + arrows[2] + (gallery ? '-slider' : '')), gallery ? '.t-slide-wrapper' : '.t-slide', Number(arrows[3]), gallery);
+      if (gallery) moveSlide(root.querySelector('#' + arrows[2] + '-slider'), '.t-slide-wrapper', Number(arrows[3]), true);
+      else moveComparison(root.querySelector('#' + arrows[2]), Number(arrows[3]));
     } else if (review) {
       moveSlide(root, '.review-slide', Number(review[1]));
     } else if (service) {
@@ -200,8 +238,9 @@ export default function ReferenceSite({ source, initialPage }) {
 
   if (failed) return <p>Could not load this page. <a href="/">Return home</a></p>;
   if (!content) return null;
-  const supplied = procedureServiceFor(location.pathname) || procedureServiceFor(contentPath);
-  const listing = procedureListingFor(location.pathname) || catalogItem || procedureForPublishedPath(contentPath);
+  const canUseProcedureLayout = !branded || branded.kind === 'procedure';
+  const supplied = canUseProcedureLayout ? procedureServiceFor(location.pathname) || procedureServiceFor(contentPath) : undefined;
+  const listing = canUseProcedureLayout ? procedureListingFor(location.pathname) || catalogItem || procedureForPublishedPath(contentPath) : undefined;
   const fatGrafting = ['facial-fat-grafting', 'fat-grafting-surgery'].includes(listing?.slug);
   const title = (fatGrafting && listing.title) || supplied?.title || content.title.split(' | ')[0];
   const education = listing && (educationFor(listing.slug) || educationFor(contentPath));
@@ -223,7 +262,7 @@ export default function ReferenceSite({ source, initialPage }) {
         if (!node.attribs) return;
         if (layout && node.name === 'procedure-slot') {
           const section = node.attribs.name;
-          if (section === 'faq') return <ProcedureFaq key={index} entry={entry} />;
+          if (section === 'faq') return <ProcedureFaq key={index} entry={entry} title={title} />;
           return <ProcedureSection key={index} section={section} entry={entry} title={title} slug={listing?.slug}
             typeCards={section === 'types-section' && layout.typeCards && domToReact([layout.typeCards], {
               replace(cardNode) {
@@ -262,6 +301,10 @@ export default function ReferenceSite({ source, initialPage }) {
           node.attribs['aria-expanded'] ??= 'false';
         }
         if (node.name === 'a') {
+          if (node.attribs.class?.split(/\s+/).includes('map-card-link')) {
+            node.attribs.href = 'https://www.google.com/maps/place/Curls+%26+Curves+Cosmetic+Surgery/@12.9758571,77.5395515,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae3ded40e2a839:0x8d8cc754a3239446!8m2!3d12.9758519!4d77.5421264!16s%2Fg%2F1ptw9jsvw';
+            node.attribs.rel = 'noopener noreferrer';
+          }
           let href = node.attribs.href;
           const fragment = href?.startsWith('#') ? href.slice(1) : '';
           if (fragment && sectionLinks[fragment] && !content.html.includes('id="' + fragment + '"')) {
@@ -344,19 +387,26 @@ export default function ReferenceSite({ source, initialPage }) {
             return React.cloneElement(element, undefined, children);
           }
         }
-        if (node.attribs?.id === 'featured-transformations') {
-          return <React.Fragment key={index}><LocalCaseGallery />{element}</React.Fragment>;
+        if (gallery.additional.length && classes.includes('transformation-tabs') &&
+            node.parent?.parent?.attribs?.id === 'featured-transformations') {
+          return React.cloneElement(element, undefined, element.props.children,
+            gallery.additional.map(({ id, name }) =>
+              <button type="button" className={activeTransformation === id ? 'tab-btn active' : 'tab-btn'} key={id} aria-pressed={activeTransformation === id}
+                aria-controls={id} data-original-action={`showTransTab('${id}', this)`}>{name}</button>));
         }
-        if (localPage?.path === '/' && node.name === 'footer' && node.attribs?.class?.split(' ').includes('site-footer')) {
-          return <React.Fragment key={index}>
-            <section className="container clinic-local-links" aria-labelledby="clinic-local-title">
-              <h2 id="clinic-local-title">Plastic &amp; Cosmetic Surgery in Bangalore</h2>
-              <ul>{localPages.filter(page => page.path !== '/').map(page =>
-                <li key={page.path}><a href={page.path} data-route={page.path}>{page.topics.length === 1 ? page.topics[0] : 'Plastic & Cosmetic Surgeon in Bangalore'}</a></li>
-              )}</ul>
-            </section>
-            {element}
-          </React.Fragment>;
+        if (gallery.additional.length && classes.includes('container') &&
+            node.parent?.attribs?.id === 'featured-transformations') {
+          return React.cloneElement(element, undefined, element.props.children,
+            gallery.additional.map(({ id, name, cases }) =>
+              <div className="trans-content" key={id} id={id} style={{ display: activeTransformation === id ? 'block' : 'none' }}>
+                {activeTransformation === id && <LocalCaseStage name={name} cases={cases} />}
+              </div>));
+        }
+        if (classes.includes('trans-content') && node.parent?.parent?.attribs?.id === 'featured-transformations') {
+          const id = node.attribs.id;
+          const local = id === activeTransformation && gallery.featured.get(id);
+          if (local) return React.cloneElement(element, undefined, element.props.children,
+            <AdditionalLocalCases key={id} name={local.name} cases={local.cases} />);
         }
         if (!layout && branded && node.name === 'footer' && node.attribs?.class?.split(' ').includes('site-footer')) {
           return <React.Fragment key={index}><ClinicPage page={branded} />{element}</React.Fragment>;

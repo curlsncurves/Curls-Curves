@@ -1,13 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import catalog from './catalog.json';
 import './procedure-education.css';
-
-function Reading({ sources }) {
-  return sources?.length > 0 && <p className="education-faq-source">
-    {sources.map(([label, href]) => <a href={href} key={href}>{label}</a>)}
-  </p>;
-}
 
 export function ProcedureImageCredit({ asset }) {
   return <small className="procedure-image-credit">
@@ -18,6 +11,11 @@ export function ProcedureImageCredit({ asset }) {
 }
 
 export function ProcedureSection({ section, entry, title, id, slug, typeCards }) {
+  const steps = [
+    ['Consultation and planning', entry.process || entry.assessment],
+    ['Confirm the treatment plan', 'If you decide to proceed, confirm the agreed approach, what to expect on the day and who to contact with questions before your appointment.'],
+    ['Plan follow-up', 'Confirm the follow-up schedule and how to reach the clinic if questions arise during recovery.'],
+  ];
   return <section className={section + ' procedure-guide-section'} id={id}>
     {section === 'what-is-section' && <div className="container">
       <h2 className="section-title">{'What Is ' + title + '?'}</h2>
@@ -44,10 +42,12 @@ export function ProcedureSection({ section, entry, title, id, slug, typeCards })
     {section === 'process-recovery-section' && <div className="container process-recovery-grid">
       <div className="process-column">
         <h2 className="section-title">Our Process</h2>
-        <div className="vertical-timeline"><div className="v-timeline-item">
-          <span className="v-number" aria-hidden="true">1</span>
-          <div className="v-content"><h3>Consultation and Planning</h3><p>{entry.process || entry.assessment}</p></div>
-        </div></div>
+        <ol className="vertical-timeline procedure-process">
+          {steps.map(([label, description], index) => <li className="v-timeline-item" key={label}>
+            <span className="v-number" aria-hidden="true">{index + 1}</span>
+            <div className="v-content"><h3>{label}</h3><p>{description}</p></div>
+          </li>)}
+        </ol>
       </div>
       <div className="recovery-column">
         <h2 className="section-title">Recovery Timeline</h2>
@@ -57,19 +57,17 @@ export function ProcedureSection({ section, entry, title, id, slug, typeCards })
           ) : <article className="r-card"><p>{entry.recovery}</p></article>}
         </div>
       </div>
-      <Reading sources={entry.source ? [entry.source] : entry.sources} />
-      {catalog.guides.some(guide => guide.slug === slug) &&
-        <p className="education-faq-source"><Link to={'/guide/' + slug}>Read the patient guide</Link></p>}
     </div>}
   </section>;
 }
 
-export function ProcedureFaq({ entry }) {
+export function ProcedureFaq({ entry, title }) {
   const questions = [
-    ['What should I discuss at my consultation?', entry.candidate || entry.assessment],
-    ['What happens after the procedure?', Array.isArray(entry.recovery) ? entry.recovery[0][1] : entry.recovery],
+    [`Who might be suitable for ${title.toLowerCase()}?`, entry.candidate || entry.assessment],
+    ['What options can I discuss with the surgeon?', entry.types || entry.assessment],
+    ['What is the first stage of recovery like?', Array.isArray(entry.recovery) ? entry.recovery[0]?.[1] : entry.recovery],
     ['What can change the cost?', 'The clinic can explain how the treatment plan and follow-up needs affect the cost during your consultation.'],
-  ];
+  ].filter(([, answer]) => answer);
   return <section className="faq-section" id="faqs">
     <div className="container">
       <h2 className="section-title">Frequently Asked Questions</h2>

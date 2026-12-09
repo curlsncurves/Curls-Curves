@@ -31,6 +31,48 @@ GROUPS = {
 LIPO = {'3D Liposuction', 'HD liposuction', 'Ultrasonic liposuction'}
 PHASE = re.compile(r'^(before|after|pre[- ]?op(?:erative)?|post[- ]?op(?:erative)?)\s*[:.]?$', re.I)
 
+# Use only procedures explicitly named in slide captions. Keep the deck category
+# as well, since an individual comparison can document a combined treatment.
+CAPTION_PROCEDURES = {
+    'Blepharoplasty': (
+        ('Upper Eyelid Surgery', r'\bupper (?:blepharoplasty|& lower blepharoplasty)\b'),
+        ('Lower Eyelid Surgery', r'\blower blepharoplasty\b'),
+        ('Asian Blepharoplasty', r'\basian blepharoplasty\b'),
+    ),
+    'Breast Lift': (
+        ('Augmentation Mastopexy', r'\baugmentation mastopexy\b'),
+        ('Breast Lift with Auto-Augmentation', r'\bbreast lift with auto[- ]augmentation\b'),
+    ),
+    'Combined Face and Neck Rejuvenation': (
+        ('Deep Plane Facelift', r'\bdeep plane face[- ]?lift\b'),
+        ('Neck Lift', r'\bneck lift\b'),
+        ('Lip Lift', r'\blip lift\b'),
+        ('Double Chin Liposuction', r'\bdouble chin liposuction\b'),
+    ),
+    'Post-Bariatric Surgery': (
+        ('Augmentation Mastopexy', r'\baugmentation mastopexy\b'),
+        ('Arm Lift', r'\b(?:arm lift|brachioplasty)\b'),
+        ('Thigh Lift', r'\bthigh (?:lift|plasty)\b'),
+        ('Buttock Lift', r'\bbuttock lift\b'),
+        ('Upper Body Lift', r'\bupper body lift\b'),
+        ('Lower Body Lift', r'\blower body lift\b'),
+        ('Chestplasty', r'\bchestplasty\b'),
+    ),
+    'Thigh Liposuction': (
+        ('Saddlebag Liposuction', r'\bsaddle bags\b'),
+    ),
+}
+
+
+def procedure_labels(deck_title, tree):
+    captions = [
+        ''.join(node.text or '' for node in paragraph.findall('.//a:t', NS))
+        for paragraph in tree.findall('p:sp/p:txBody/a:p', NS)
+    ]
+    text = ' '.join(' '.join(captions).split()).lower()
+    return [deck_title, *(title for title, pattern in CAPTION_PROCEDURES.get(deck_title, ())
+                          if re.search(pattern, text))]
+
 
 def position(element):
     transform = element.find('p:spPr/a:xfrm', NS)
@@ -168,10 +210,10 @@ def import_decks(source, output):
                     skips['slides repeating the same photo'] += 1
                     continue
                 identity = tuple(sorted(hashes))
+                procedures = procedure_labels(title, tree)
                 if identity in seen:
                     existing = seen[identity]
-                    if title not in existing['procedures']:
-                        existing['procedures'].append(title)
+                    existing['procedures'] = list(dict.fromkeys(existing['procedures'] + procedures))
                     skips['duplicate comparisons'] += 1
                     continue
                 images = []
@@ -182,7 +224,7 @@ def import_decks(source, output):
                         local.write_bytes(data)
                     default = ('Left photo', 'Right photo')[index] if len(photos) == 2 else f'Photo {index+1}'
                     images.append(dict(file=file, width=size[0], height=size[1], label=tags.get(index, default)))
-                case = dict(id=sha256(''.join(identity).encode()).hexdigest()[:16], procedures=[title], photos=images)
+                case = dict(id=sha256(''.join(identity).encode()).hexdigest()[:16], procedures=procedures, photos=images)
                 cases.append(case)
                 masked += bool(bounds)
                 seen[identity] = case

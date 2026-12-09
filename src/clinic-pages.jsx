@@ -52,6 +52,41 @@ function ProcedureDirectory({ title }) {
   </main>;
 }
 
+function ArticleText({ entry }) {
+  let offset = 0;
+  const content = [];
+  for (const { label, url } of entry.links ?? []) {
+    const index = entry.text.indexOf(label, offset);
+    if (index === -1) continue;
+    content.push(entry.text.slice(offset, index), <a key={index} href={url}>{label}</a>);
+    offset = index + label.length;
+  }
+  content.push(entry.text.slice(offset));
+  return <>{content}</>;
+}
+
+function ArticleBody({ article }) {
+  if (article.blocks) return <div className="clinic-article-body">
+    {article.blocks.map((block, index) => {
+      if (block.type === 'heading') return <h2 key={index}><ArticleText entry={block} /></h2>;
+      if (block.type === 'list') {
+        const List = block.ordered ? 'ol' : 'ul';
+        return <List key={index}>
+          {block.items.map((item, itemIndex) => <li key={itemIndex}><ArticleText entry={item} /></li>)}
+        </List>;
+      }
+      return <p key={index}><ArticleText entry={block} /></p>;
+    })}
+  </div>;
+
+  return <>
+    <p className="clinic-article-intro">{article.intro}</p>
+    {article.sections.map(({ heading, paragraphs }) => <section key={heading}>
+      <h2>{heading}</h2>{paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+    </section>)}
+  </>;
+}
+
 export default function ClinicPage({ page }) {
   const { search } = useLocation();
   const topic = new URLSearchParams(search).get('procedure');
@@ -85,10 +120,7 @@ export default function ClinicPage({ page }) {
         <p className="clinic-article-status">Editorial draft for clinical review</p>
         <figure><img src={article.image} alt={article.alt} width="768" height="512" />
           <figcaption>AI-generated illustration</figcaption></figure>
-        <p className="clinic-article-intro">{article.intro}</p>
-        {article.sections.map(({ heading, paragraphs }) => <section key={heading}>
-          <h2>{heading}</h2>{paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-        </section>)}
+        <ArticleBody article={article} />
         <Link className="clinic-page-action" to="/contact">Request a consultation</Link>
       </article>
     </main>;

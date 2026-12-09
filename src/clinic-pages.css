@@ -163,6 +163,11 @@
 .clinic-article p { line-height: 1.75; color: var(--text-dark); }
 .clinic-article section { margin: 24px 0; }
 .clinic-article section h2 { margin-bottom: 8px; }
+.clinic-article-body { margin-block: 24px; overflow-wrap: anywhere; }
+.clinic-article-body > h2 { margin-block: 26px 10px; }
+.clinic-article-body > p { margin-block: 0 14px; }
+.clinic-article-body :is(ol, ul) { margin-block: 0 16px; padding-inline-start: 1.5rem; }
+.clinic-article-body li { margin-block: 6px; line-height: 1.65; }
 @media(max-width: 780px) { .clinic-new-page .clinic-blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media(max-width: 540px) { .clinic-new-page :is(.clinic-blog-grid, .clinic-contact-grid) { grid-template-columns: minmax(0, 1fr); } }
 .container.clinic-local-links { padding-block: 2.5rem; background: var(--atelier-sand); border-top: 1px solid var(--atelier-border); }

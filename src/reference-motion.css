@@ -116,7 +116,6 @@
   }
 
   /* Transformation & review slides + staggered quote text */
-  .reference-surface .t-slide.active,
   .reference-surface .t-slide-wrapper.active,
   .reference-surface .review-slide.active {
     animation: slide-crossfade 420ms var(--motion-ease) both;
@@ -430,6 +429,27 @@
   align-content: center;
   font-size: .85rem;
 }
+#root .reference-surface .trans-content .trans-slides {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  overflow-anchor: none;
+  background: #fff;
+}
+
+#root .reference-surface .trans-content .trans-slides > .t-slide {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#root .reference-surface .trans-content .trans-slides > .t-slide.active {
+  display: block;
+}
+
 .reference-image-missing:not(.t-slide) {
   display: block;
 }
