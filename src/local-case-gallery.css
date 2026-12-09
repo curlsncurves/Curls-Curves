@@ -38,6 +38,13 @@
   border-radius: 12px;
 }
 .local-case-photos figcaption { margin-top: 6px; }
+@media (prefers-reduced-motion: no-preference) {
+  .local-case-photos img { animation: comparison-photo-in 200ms ease-out both; }
+  @keyframes comparison-photo-in {
+    from { opacity: .62; }
+    to { opacity: 1; }
+  }
+}
 .local-case-photos figcaption, .local-case-disclaimer { font-size: .85rem; color: var(--text-gray); }
 .local-case-stage .local-case-disclaimer {
   inline-size: 100%;

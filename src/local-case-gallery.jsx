@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './local-case-gallery.css';
 
 const publicGallery = '/case-gallery/';
@@ -62,18 +62,71 @@ export function useLocalCaseGroups(enabled) {
   return { featured, additional };
 }
 
+function photoSource(comparison, photo) {
+  const src = comparison.imageBase + photo.file;
+  if (!photo.variants?.length) return { src };
+
+  const count = comparison.photos.length;
+  const srcSet = [...photo.variants, photo]
+    .map(variant => `${comparison.imageBase}${variant.file} ${variant.width}w`).join(', ');
+  const sizes = `(max-width: 1200px) calc(${100 / count}vw - 32px), ${Math.ceil(1096 / count)}px`;
+  return { sizes, srcSet, src };
+}
+
+function decodeComparison(comparison, priority) {
+  return Promise.allSettled(comparison.photos.map(photo => {
+    const { sizes, srcSet, src } = photoSource(comparison, photo);
+    const image = new Image();
+    image.fetchPriority = priority;
+    if (srcSet) {
+      image.sizes = sizes;
+      image.srcset = srcSet;
+    }
+    image.src = src;
+    return image.decode();
+  }));
+}
+
 export function LocalCaseStage({ name, cases: matches }) {
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const requested = useRef(null);
   const selected = matches[index];
-  const move = direction => setIndex(current => (current + direction + matches.length) % matches.length);
+
+  useEffect(() => {
+    if (!visible || matches.length < 2 ||
+        navigator.connection?.saveData || navigator.connection?.effectiveType?.endsWith('2g')) return;
+    const timer = setTimeout(() => decodeComparison(matches[(index + 1) % matches.length], 'low'), 300);
+    return () => clearTimeout(timer);
+  }, [index, matches, visible]);
+
+  useEffect(() => () => { requested.current = null; }, []);
+
+  function move(direction) {
+    const next = ((requested.current?.index ?? index) + direction + matches.length) % matches.length;
+    if (!visible) {
+      setIndex(next);
+      return;
+    }
+    const request = { index: next };
+    requested.current = request;
+    setLoading(true);
+    decodeComparison(matches[next], 'high').then(() => {
+      if (requested.current !== request) return;
+      requested.current = null;
+      setIndex(next);
+      setLoading(false);
+    });
+  }
 
   return <div className="local-case-stage">
     <h3>{name}</h3>
     <div className="local-case-frame">
       {visible ? <div className="local-case-photos" key={selected.id}>
         {selected.photos.map(photo => <figure key={photo.file}>
-          <img src={selected.imageBase + photo.file} alt={photo.label} width={photo.width} height={photo.height} />
+          <img alt={photo.label} width={photo.width} height={photo.height} decoding="async"
+            fetchPriority="high" {...photoSource(selected, photo)} />
           <figcaption>{photo.label}</figcaption>
         </figure>)}
       </div> : <div className="local-case-gate">
@@ -83,7 +136,7 @@ export function LocalCaseStage({ name, cases: matches }) {
     </div>
     <div className="local-case-controls">
       <button type="button" aria-label="Previous comparison" onClick={() => move(-1)} disabled={matches.length < 2}>‹</button>
-      <p role="status">Comparison {index + 1} of {matches.length}</p>
+      <p role="status">{loading ? 'Loading comparison…' : `Comparison ${index + 1} of ${matches.length}`}</p>
       <button type="button" aria-label="Next comparison" onClick={() => move(1)} disabled={matches.length < 2}>›</button>
     </div>
     <p className="local-case-disclaimer">
