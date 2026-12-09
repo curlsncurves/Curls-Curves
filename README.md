@@ -35,7 +35,7 @@ The chatbot runs in the browser without a subscription or external chatbot servi
 
 ## Private before-and-after review
 
-Private clinical images stay under `data/case-gallery` and are excluded from GitHub and Vercel. The website uses its existing public before-and-after pages. For offline review preparation, install Python and Pillow, then run:
+Approved before-and-after photos for the additional public galleries are under `public/case-gallery`. Keep the full clinical archive under `data/case-gallery`, which is excluded from GitHub and Vercel. For offline review preparation, install Python and Pillow, then run:
 
 ```powershell
 python tools/import-case-gallery.py "path/to/approved-local-review-images"

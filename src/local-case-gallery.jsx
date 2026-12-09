@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import './local-case-gallery.css';
 
-const base = '/local-case-gallery/';
+const publicGallery = '/case-gallery/';
+const privateGallery = '/local-case-gallery/';
 const featuredProcedures = new Map([
   ['Rhinoplasty', 'rhino'], ['Combined Face and Neck Rejuvenation', 'face'],
   ['Breast Augmentation', 'breast'], ['Dimple Creation', 'dimple'],
@@ -10,7 +11,7 @@ const featuredProcedures = new Map([
   ['Axillary Breast Tissue Removal', 'axillary'], ['Post-Bariatric Surgery', 'bariatric'],
 ]);
 
-// These are procedure names only. Case records and image paths live in the private archive.
+// Keep the procedure tabs available while the gallery loads.
 const additionalProcedureNames = [
   'Arm Lift', 'Asian Blepharoplasty', 'Augmentation Mastopexy',
   'Breast Augmentation by Fat Grafting', 'Breast Lift with Auto-Augmentation',
@@ -26,12 +27,22 @@ export function useLocalCaseGroups(enabled) {
   const [cases, setCases] = useState([]);
 
   useEffect(() => {
-    if (!enabled || window.location.hostname !== '127.0.0.1') return;
+    if (!enabled) return;
     const controller = new AbortController();
-    fetch(base + 'manifest.json', { signal: controller.signal })
-      .then(response => response.ok ? response.json() : null)
-      .then(data => { if (!controller.signal.aborted && Array.isArray(data)) setCases(data); })
-      .catch(() => {});
+    const { signal } = controller;
+    async function loadGallery(base) {
+      const response = await fetch(base + 'manifest.json', { signal });
+      if (!response.ok) return null;
+      const data = await response.json();
+      return Array.isArray(data) ? data.map(item => ({ ...item, imageBase: base })) : null;
+    }
+    async function loadCases() {
+      const local = window.location.hostname === '127.0.0.1'
+        ? await loadGallery(privateGallery).catch(() => null) : null;
+      const data = local ?? (signal.aborted ? null : await loadGallery(publicGallery));
+      if (data && !signal.aborted) setCases(data);
+    }
+    loadCases().catch(() => {});
     return () => controller.abort();
   }, [enabled]);
 
@@ -62,7 +73,7 @@ export function LocalCaseStage({ name, cases: matches }) {
     <div className="local-case-frame">
       {visible ? <div className="local-case-photos" key={selected.id}>
         {selected.photos.map(photo => <figure key={photo.file}>
-          <img src={base + photo.file} alt={photo.label} width={photo.width} height={photo.height} />
+          <img src={selected.imageBase + photo.file} alt={photo.label} width={photo.width} height={photo.height} />
           <figcaption>{photo.label}</figcaption>
         </figure>)}
       </div> : <div className="local-case-gate">
