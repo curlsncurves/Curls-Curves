@@ -12,6 +12,12 @@ html.lenis.lenis-smooth {
   pointer-events: none;
 }
 
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 767px), (pointer: coarse) and (max-width: 950px) {
+    .hero-image.portrait-motion-active > .hero-portrait-motion-overlay { display: none; }
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-image.portrait-motion-active > img { opacity: 0 !important; }
   .hero-image.portrait-motion-active:has(> .hero-portrait-motion-overlay) > img { opacity: 1 !important; }

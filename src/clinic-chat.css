@@ -1,4 +1,4 @@
-.clinic-chat { --chat-inset: max(12px, env(safe-area-inset-bottom), calc(12px + var(--chat-bottom-bar, 0px))); position: fixed; left: max(12px, env(safe-area-inset-left)); pointer-events: none; right: max(12px, env(safe-area-inset-right)); bottom: var(--chat-inset); z-index: 950; display: grid; justify-items: end; gap: 9px; color: var(--text-dark); font: 14px/1.45 "Plus Jakarta Sans", Inter, system-ui, sans-serif; }
+.clinic-chat { --chat-inset: max(12px, env(safe-area-inset-bottom), calc(12px + max(var(--chat-bottom-bar, 0px), var(--chat-toolbar-floor, 0px)))); position: fixed; left: max(12px, env(safe-area-inset-left)); pointer-events: none; right: max(12px, env(safe-area-inset-right)); bottom: var(--chat-inset); z-index: 950; display: grid; justify-items: end; gap: 9px; color: var(--text-dark); font: 14px/1.45 "Plus Jakarta Sans", Inter, system-ui, sans-serif; }
 .clinic-chat-toggle, .clinic-chat-form button { background: var(--atelier-emerald); border: 1px solid var(--atelier-emerald); color: var(--atelier-ground); font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 999px; cursor: pointer; }
 .clinic-chat-toggle { border-radius: 50%; box-shadow: 0 8px 24px rgba(26, 40, 66, 0.30); min-height: 54px; width: 54px; height: 54px; display: grid; place-items: center; font-size: 25px; background: var(--atelier-pine); border: 1.5px solid var(--atelier-border-strong); padding: 0; }
 .clinic-chat > * { pointer-events: auto; }
@@ -144,6 +144,18 @@
     font: 700 11px/1.4 "Plus Jakarta Sans", Inter, system-ui, sans-serif;
   }
   .clinic-chat:not([data-open="true"]) .clinic-chat-toggle { animation: none; }
+}
+
+@media (max-width: 767px) {
+  #root:has(.fixed-bottom-bar) .clinic-chat {
+    --chat-toolbar-floor: calc(60px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 345px) {
+  #root:has(.fixed-bottom-bar) .clinic-chat {
+    --chat-toolbar-floor: calc(80px + env(safe-area-inset-bottom));
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) and (max-width: 767px),

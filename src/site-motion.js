@@ -46,6 +46,7 @@ export function useSiteMotion(rootRef, ready, showScene = false) {
     let active = true;
     const hero = showScene && root.querySelector('.hero .hero-image');
     const compact = window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-width: 950px)').matches;
+    const mobileWebKit = compact && CSS.supports('-webkit-touch-callout', 'none');
     function startHeroMotion() {
       import('./hero-scene.js').then(({ mountHeroScene, mountPortraitMotion }) => {
         if (!active || reduced.matches) return;
@@ -54,7 +55,7 @@ export function useSiteMotion(rootRef, ready, showScene = false) {
       }).catch(() => { /* Keep the original hero if the scene cannot load. */ });
     }
     const connection = navigator.connection;
-    if (hero && !(compact && (connection?.saveData || connection?.effectiveType?.endsWith('2g')))) {
+    if (hero && !mobileWebKit && !(compact && (connection?.saveData || connection?.effectiveType?.endsWith('2g')))) {
       if (compact && document.readyState !== 'complete') window.addEventListener('load', startHeroMotion, { once: true });
       else startHeroMotion();
     }

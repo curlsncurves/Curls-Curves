@@ -119,12 +119,14 @@ export default function ReferenceSite({ source, initialPage }) {
     const bar = surface.current?.querySelector('.fixed-bottom-bar');
     const root = bar?.closest('#root');
     if (!root) return;
-    const update = () => root.style.setProperty('--chat-bottom-bar', `${bar.getBoundingClientRect().height}px`);
+    const update = () => root.style.setProperty('--chat-bottom-bar', `${bar.offsetHeight}px`);
     const observer = new ResizeObserver(update);
     update();
     observer.observe(bar);
+    window.visualViewport?.addEventListener('resize', update);
     return () => {
       observer.disconnect();
+      window.visualViewport?.removeEventListener('resize', update);
       root.style.removeProperty('--chat-bottom-bar');
     };
   }, [content]);

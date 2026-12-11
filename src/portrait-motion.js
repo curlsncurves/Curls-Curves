@@ -59,6 +59,7 @@ const fragmentShader = `
       float movement = max(max(left, right), max(outerCurl, sweep));
       float interior = min(color.a, samplePortrait(point).a);
       color.a = smoothstep(0.02, 0.42, movement) * smoothstep(0.94, 1.0, interior);
+      color.rgb *= color.a;
     }
     gl_FragColor = color;
   }
@@ -92,7 +93,7 @@ function animatePortrait(host, image, source, compact) {
   let renderer;
   try {
     renderer = new WebGLRenderer({
-      alpha: true, premultipliedAlpha: false, powerPreference: 'low-power'
+      alpha: true, premultipliedAlpha: compact, powerPreference: 'low-power'
     });
   } catch {
     return;
