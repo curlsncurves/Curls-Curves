@@ -34,7 +34,7 @@ const iconSelector = [
   ':is(.icon, [class$="-icon"], [class*="-icon "]):not(svg, img, :has(svg, img))'
 ].join(', ');
 
-export function useSiteMotion(rootRef, ready, showScene = false) {
+export function useSiteMotion(rootRef, ready, showScene = false, animateHero = true) {
   useEffect(() => {
     const root = rootRef?.current || document.getElementById('root');
     if (!ready || !root) return;
@@ -118,7 +118,7 @@ export function useSiteMotion(rootRef, ready, showScene = false) {
       walk(heading);
     }
 
-    root.querySelectorAll(heroSelector).forEach(hero => {
+    if (animateHero) root.querySelectorAll(heroSelector).forEach(hero => {
       hero.querySelectorAll('h1').forEach(splitHeadlineWords);
       hero.querySelectorAll('.eyebrow, .kicker, .education-category').forEach(eyebrow => {
         eyebrow.classList.add('motion-hero-eyebrow');
@@ -195,5 +195,5 @@ export function useSiteMotion(rootRef, ready, showScene = false) {
       window.removeEventListener('resize', onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [rootRef, ready, showScene]);
+  }, [rootRef, ready, showScene, animateHero]);
 }

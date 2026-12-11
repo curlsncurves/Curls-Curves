@@ -98,7 +98,7 @@ function selectTransformation(section, id) {
   });
 }
 
-export default function ReferenceSite({ source, initialPage }) {
+export default function ReferenceSite({ source, initialPage, preserveScroll }) {
   const location = useLocation();
   const navigate = useNavigate();
   const branded = brandedPage(location.pathname);
@@ -114,7 +114,7 @@ export default function ReferenceSite({ source, initialPage }) {
   const gallery = useLocalCaseGroups(canonicalPath(location.pathname) === '/before-after.php');
 
   const home = ['/', '/index.php', '/index'].includes(location.pathname);
-  useSiteMotion(surface, Boolean(content), home);
+  useSiteMotion(surface, Boolean(content), home, !preserveScroll);
   useEffect(() => {
     const bar = surface.current?.querySelector('.fixed-bottom-bar');
     const root = bar?.closest('#root');
@@ -160,10 +160,10 @@ export default function ReferenceSite({ source, initialPage }) {
       }
       const target = document.getElementById(id) ??
         (tab || ['procedure-galleries', 'case-comparisons', 'results'].includes(id) ? featured : null);
-      target?.scrollIntoView();
+      if (!preserveScroll || !document.getElementById(id) && window.scrollY === 0) target?.scrollIntoView();
     }
-    else window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [content, location.pathname, location.hash, location.key]);
+    else if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [content, location.pathname, location.hash, location.key, preserveScroll]);
 
   function close() {
     const root = surface.current;

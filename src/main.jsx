@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import ClinicChat from './clinic-chat.jsx';
 import { flushSync } from 'react-dom';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
@@ -171,9 +171,9 @@ function Clinic() {
     <ConsultationBand />
   </>;
 }
-function App() {
+function App({ preserveScroll }) {
   const motionLocation = useLocation();
-  useSiteMotion(null, motionLocation.key);
+  useSiteMotion(null, motionLocation.key, false, !preserveScroll);
   const { pathname, key } = useLocation();
   const path = pathname.replace(/\/$/, '').replace(/\.html$/, '') || '/';
   const guideSlug = path.match(/^\/guide\/([^/]+)$/)?.[1];
@@ -183,8 +183,10 @@ function App() {
     if (document.head.querySelector('meta[name="seo-route"]')?.content !== normalizeSeoPath(pathname)) {
       document.title = (item?.title || titles[path] || 'Cosmetic Surgery Centre, Bengaluru') + ' | Curls & Curves';
     }
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    if (key !== 'default' && !window.location.hash) document.getElementById('main')?.focus({ preventScroll: true });
+    if (!preserveScroll) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (key !== 'default' && !window.location.hash) document.getElementById('main')?.focus({ preventScroll: true });
+    }
     if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const observer = new IntersectionObserver(records => records.forEach(record => {
       if (!record.isIntersecting) return;
@@ -193,7 +195,7 @@ function App() {
     }), { threshold: 0.06 });
     document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
     return () => observer.disconnect();
-  }, [key, path, pathname]);
+  }, [key, path, pathname, preserveScroll]);
   let page;
   if (item) page = <GuideDetail item={item} />;
   else if (path === '/' || path === '/index') page = <Home />;
@@ -204,16 +206,17 @@ function App() {
   return <><Header /><main key={key} id="main" tabIndex={-1}>{page}</main><Footer /></>;
 }
 
-export function RoutedSite({ initialPage }) {
+export function RoutedSite({ initialPage, preserveScroll = false }) {
   const { pathname } = useLocation();
   useEffect(() => updatePageHead(pathname), [pathname]);
   const source = referencePage(pathname);
-  return source ? <ReferenceSite key={pathname} source={source} initialPage={initialPage} /> : <><link rel="stylesheet" href={fallbackStyle} /><App /></>;
+  return source ? <ReferenceSite key={pathname} source={source} initialPage={initialPage} preserveScroll={preserveScroll} />
+    : <><link rel="stylesheet" href={fallbackStyle} /><App preserveScroll={preserveScroll} /></>;
 }
 
-function PreparedRoutes({ initialPage }) {
+function PreparedRoutes({ initialPage, preserveScroll }) {
   const location = useLocation();
-  const [displayed, setDisplayed] = useState({ location, page: initialPage });
+  const [displayed, setDisplayed] = useState({ location, page: initialPage, preserveScroll });
   useEffect(() => {
     const source = referencePage(location.pathname);
     if (location.pathname === displayed.location.pathname) {
@@ -242,15 +245,73 @@ function PreparedRoutes({ initialPage }) {
   }, [location, displayed]);
 
   return <Routes location={displayed.location}>
-    <Route path="*" element={<RoutedSite initialPage={displayed.page} />} />
+    <Route path="*" element={<RoutedSite initialPage={displayed.page} preserveScroll={displayed.preserveScroll} />} />
   </Routes>;
+}
+
+function scrollStorageKey() {
+  return 'clinic-scroll:' + window.location.pathname + window.location.search + window.location.hash;
+}
+
+function ClientControls({ refreshPosition }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => {
+    const rememberPosition = () => {
+      try {
+        window.sessionStorage.setItem(scrollStorageKey(), String(window.scrollY));
+      } catch { /* The browser can restore scroll when storage is unavailable. */ }
+    };
+    window.addEventListener('pagehide', rememberPosition);
+    return () => window.removeEventListener('pagehide', rememberPosition);
+  }, []);
+  useEffect(() => {
+    if (!Number.isFinite(refreshPosition)) return;
+    const page = window.location.href;
+    let cancelled = false;
+    let frame;
+    const input = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+    const cancel = () => { cancelled = true; };
+    for (const event of input) window.addEventListener(event, cancel, { passive: true });
+    const restore = () => {
+      frame = requestAnimationFrame(() => {
+        if (!cancelled && window.location.href === page) {
+          window.scrollTo({ top: refreshPosition, behavior: 'instant' });
+        }
+      });
+    };
+    const ready = document.readyState === 'complete'
+      ? Promise.resolve() : new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
+    Promise.all([ready, document.fonts?.ready]).then(restore);
+    return () => {
+      cancel();
+      if (frame) cancelAnimationFrame(frame);
+      for (const event of input) window.removeEventListener(event, cancel);
+    };
+  }, [refreshPosition]);
+  return mounted ? <><ClinicChat /><SmoothScrolling /></> : null;
 }
 
 async function mount() {
   const root = document.getElementById('root');
   const source = referencePage(window.location.pathname);
-  const initialPage = root.hasChildNodes() && source ? await prepareReferencePage(source).catch(() => null) : null;
-  createRoot(root).render(<BrowserRouter><PreparedRoutes initialPage={initialPage} /><ClinicChat /><SmoothScrolling /></BrowserRouter>);
+  const prerendered = root.hasChildNodes() && document.head.querySelector('meta[name="seo-route"]');
+  const preserveScroll = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  let refreshPosition = null;
+  if (preserveScroll) {
+    try { refreshPosition = Number.parseFloat(window.sessionStorage.getItem(scrollStorageKey())); }
+    catch { /* Keep the browser's default restoration. */ }
+  }
+  const initialPage = prerendered && source ? await prepareReferencePage(source).catch(() => null) : null;
+  // A failed data fetch should leave the rendered page available to read and navigate.
+  if (prerendered && source && !initialPage) return;
+
+  const app = <BrowserRouter><PreparedRoutes initialPage={initialPage} preserveScroll={preserveScroll} />
+    <ClientControls refreshPosition={refreshPosition} /></BrowserRouter>;
+  const hasProcedureQuery = normalizeSeoPath(window.location.pathname) === '/contact'
+    && new URLSearchParams(window.location.search).has('procedure');
+  if (prerendered && !hasProcedureQuery) hydrateRoot(root, app);
+  else createRoot(root).render(app);
 }
 
 if (typeof document !== 'undefined') mount();
