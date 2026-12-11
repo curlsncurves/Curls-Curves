@@ -34,5 +34,6 @@ for (const path of seoPaths) {
   }
 }
 const home = load(read(seoHtml('/')));
+assert.equal(read('index.html'), read(seoHtml('/')), 'The hosted homepage must serve prerendered content.');
 assert.equal(JSON.parse(home('script[type="application/ld+json"]').first().text())['@type'], 'MedicalClinic');
 console.log('Verified ' + seoPaths.length + ' prerendered pages and ' + locations.length + ' canonical sitemap URLs.');

@@ -104,6 +104,7 @@ export default defineConfig({
             .replace(/<title>[^<]*<\/title>/, () => '<title>' + escapeHtml(title) + '</title>')
             .replace('<body>', () => '<body class="' + escapeHtml(initialPage?.bodyClass || '') + '">')
             .replace('<div id="root"></div>', () => '<div id="root">' + markup + '</div>');
+          if (path === '/') bundle['index.html'].source = html;
           this.emitFile({ type: 'asset', fileName: seoHtml(path), source: html });
         }
         const canonicalUrls = [...new Set(seoPaths.map(canonicalPath))];
