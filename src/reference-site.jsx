@@ -16,7 +16,7 @@ import { canonicalPath, normalizeSeoPath } from './seo-routes.js';
 import { ProcedureSection, ProcedureFaq, ProcedureImageCredit } from './procedure-education.jsx';
 import { educationFor, rhinoplastySource } from './procedure-education.js';
 import { faqAnswer } from './procedure-faq.js';
-import { procedureListingFor, procedureServiceFor } from './procedure-services.js';
+import { procedureGuideKey, procedureListingFor, procedureServiceFor } from './procedure-services.js';
 import { buildProcedureLayout } from './procedure-layout.js';
 
 const unavailableImages = new Set(missingImages);
@@ -56,27 +56,12 @@ function moveSlide(container, selector, direction, display = false, absolute = f
   });
 }
 
-function moveComparison(panel, direction) {
-  const slides = [...(panel?.querySelectorAll('.trans-slides > img.t-slide') || [])];
-  if (slides.length < 2) return;
-  const current = slides.findIndex(slide => slide.classList.contains('active'));
-  const next = current === -1 ? 0 : (current + direction + slides.length) % slides.length;
-  slides[current]?.classList.remove('active');
-  const incoming = slides[next];
-  incoming.classList.add('active');
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    incoming.getAnimations().forEach(animation => animation.cancel());
-    incoming.animate([
-      { opacity: 0, transform: `translateX(${direction * 7}%)` },
-      { opacity: 1, transform: 'translateX(0)' },
-    ], { duration: 360, easing: 'cubic-bezier(.2,.65,.3,1)' });
-  }
-}
-
 const galleryAnchors = {
   'rhinoplasty-results': 'rhino', 'facelift-results': 'face', 'breast-results': 'breast',
   'liposuction-results': 'lipo', 'tummy-results': 'tummy', 'eyelid-results': 'eyelid',
 };
+
+const comparisonTab = /^showTransTab\('([a-z0-9-]+)', this\)$/;
 
 function publishedComparisons(node, name) {
   if (node.name === 'img' && node.attribs.class?.split(/\s+/).includes('t-slide')) {
@@ -156,7 +141,6 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
       const featured = surface.current?.querySelector('#featured-transformations');
       if (tab && featured) {
         setActiveTransformation(tab);
-        selectTransformation(featured, tab);
       }
       const target = document.getElementById(id) ??
         (tab || ['procedure-galleries', 'case-comparisons', 'results'].includes(id) ? featured : null);
@@ -215,17 +199,15 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
       return;
     }
     const action = target.dataset.originalAction || '';
-    const tab = action.match(/^showTransTab\('([a-z0-9-]+)', this\)$/);
-    const arrows = action.match(/^move(Trans|Ba)Slide\('([a-z]+)', (-?1)\)$/);
+    const tab = action.match(comparisonTab);
+    const arrows = action.match(/^moveBaSlide\('([a-z]+)', (-?1)\)$/);
     const review = action.match(/^changeReview\((-?1)\)$/);
     const service = action.match(/^(move|goTo)ServiceSlide\((-?\d+)\)$/);
     if (tab) {
-      selectTransformation(target.closest('.transformations-section'), tab[1]);
-      if (target.closest('#featured-transformations')) setActiveTransformation(tab[1]);
+      if (target.closest('#featured-transformations, #results.transformations-section')) setActiveTransformation(tab[1]);
+      else selectTransformation(target.closest('.transformations-section'), tab[1]);
     } else if (arrows) {
-      const gallery = arrows[1] === 'Ba';
-      if (gallery) moveSlide(root.querySelector('#' + arrows[2] + '-slider'), '.t-slide-wrapper', Number(arrows[3]), true);
-      else moveComparison(root.querySelector('#' + arrows[2]), Number(arrows[3]));
+      moveSlide(root.querySelector('#' + arrows[1] + '-slider'), '.t-slide-wrapper', Number(arrows[2]), true);
     } else if (review) {
       moveSlide(root, '.review-slide', Number(review[1]));
     } else if (service) {
@@ -276,6 +258,7 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
           const section = node.attribs.name;
           if (section === 'faq') return <ProcedureFaq key={index} entry={entry} title={title} />;
           return <ProcedureSection key={index} section={section} entry={entry} title={title} slug={listing?.slug}
+            guideKey={listing && procedureGuideKey(listing.slug)}
             typeCards={section === 'types-section' && layout.typeCards && domToReact([layout.typeCards], {
               replace(cardNode) {
                 if (cardNode.name === 'img' && unavailableImages.has(cardNode.attribs.src)) return <></>;
@@ -404,6 +387,19 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
             return React.cloneElement(element, undefined, children);
           }
         }
+        if (classes.includes('tab-btn') &&
+            (node.parent?.parent?.parent?.attribs?.id === 'featured-transformations' ||
+              (home && node.parent?.parent?.parent?.attribs?.id === 'results'))) {
+          const id = node.attribs['data-original-action']?.match(comparisonTab)?.[1];
+          if (id) {
+            const active = id === activeTransformation;
+            return React.cloneElement(element, {
+              className: active ? 'tab-btn active' : 'tab-btn',
+              'aria-pressed': active,
+              'aria-controls': id,
+            });
+          }
+        }
         if (classes.includes('transformation-tabs') &&
             node.parent?.parent?.attribs?.id === 'featured-transformations') {
           return React.cloneElement(element, undefined, element.props.children,
@@ -424,16 +420,19 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
                   </div>)}
               </div>));
         }
-        if (classes.includes('trans-content') && node.parent?.parent?.attribs?.id === 'featured-transformations') {
+        if (classes.includes('trans-content') &&
+            (node.parent?.parent?.attribs?.id === 'featured-transformations' ||
+              (home && node.parent?.parent?.attribs?.id === 'results'))) {
           const id = node.attribs.id;
           const tabs = node.parent.children.find(child => child.attribs?.class === 'transformation-tabs');
           const tab = tabs?.children.find(child => child.attribs?.['data-original-action'] === `showTransTab('${id}', this)`);
           const name = tab ? nodeText(tab).trim() : 'Before and after';
-          const local = gallery.featured.get(id);
-          const comparisons = local?.cases ?? publishedComparisons(node, name);
-          return React.cloneElement(element, { style: { ...element.props.style, display: id === activeTransformation ? 'block' : 'none' } },
-            id === activeTransformation && comparisons.length > 0 &&
-              <LocalCaseStage key={comparisons[0].imageBase} name={name} cases={comparisons} />);
+          const active = id === activeTransformation;
+          const comparisons = active ? gallery.featured.get(id)?.cases ?? publishedComparisons(node, name) : [];
+          return React.cloneElement(element, { style: { ...element.props.style, display: active ? 'block' : 'none' } },
+            active && (comparisons.length > 0
+              ? <LocalCaseStage key={comparisons[0].imageBase} name={name} cases={comparisons} />
+              : <p className="local-case-stage">No published comparisons are available for this procedure.</p>));
         }
         if (!layout && branded && node.name === 'footer' && node.attribs?.class?.split(' ').includes('site-footer')) {
           return <React.Fragment key={index}><ClinicPage page={branded} />{element}</React.Fragment>;

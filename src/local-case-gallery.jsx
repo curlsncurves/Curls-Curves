@@ -89,26 +89,21 @@ function decodeComparison(comparison, priority) {
 
 export function LocalCaseStage({ name, cases: matches }) {
   const [index, setIndex] = useState(0);
-  const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
   const requested = useRef(null);
   const selected = matches[index];
 
   useEffect(() => {
-    if (!visible || matches.length < 2 ||
+    if (matches.length < 2 ||
         navigator.connection?.saveData || navigator.connection?.effectiveType?.endsWith('2g')) return;
     const timer = setTimeout(() => decodeComparison(matches[(index + 1) % matches.length], 'low'), 300);
     return () => clearTimeout(timer);
-  }, [index, matches, visible]);
+  }, [index, matches]);
 
   useEffect(() => () => { requested.current = null; }, []);
 
   function move(direction) {
     const next = ((requested.current?.index ?? index) + direction + matches.length) % matches.length;
-    if (!visible) {
-      setIndex(next);
-      return;
-    }
     const request = { index: next };
     requested.current = request;
     setLoading(true);
@@ -122,25 +117,22 @@ export function LocalCaseStage({ name, cases: matches }) {
 
   return <div className="local-case-stage">
     <h3>{name}</h3>
-    <div className="local-case-frame">
-      {visible ? <div className="local-case-photos" key={selected.id}>
+    <div className={'local-case-frame' + (selected.photos.length === 1 ? ' local-case-composite' : '')}>
+      <div className="local-case-photos" key={selected.id}>
         {selected.photos.map(photo => <figure key={photo.file}>
           <img alt={photo.label} width={photo.width} height={photo.height} decoding="async"
-            fetchPriority="high" {...photoSource(selected, photo)} />
+            {...photoSource(selected, photo)} />
           <figcaption>{photo.label}</figcaption>
         </figure>)}
-      </div> : <div className="local-case-gate">
-        <p>Some comparisons contain clinical nudity.</p>
-        <button type="button" className="clinic-page-action" onClick={() => setVisible(true)}>Show clinical photos</button>
-      </div>}
+      </div>
     </div>
     <div className="local-case-controls">
       <button type="button" aria-label="Previous comparison" onClick={() => move(-1)} disabled={matches.length < 2}>‹</button>
       <p role="status">{loading ? 'Loading comparison…' : `Comparison ${index + 1} of ${matches.length}`}</p>
       <button type="button" aria-label="Next comparison" onClick={() => move(1)} disabled={matches.length < 2}>›</button>
     </div>
-    <p className="local-case-disclaimer">
-      {selected.procedures.length > 1 && `This comparison is listed under ${selected.procedures.join(', ')}.`}
-    </p>
+    {selected.procedures.length > 1 && <p className="local-case-disclaimer">
+      {`This comparison is listed under ${selected.procedures.join(', ')}.`}
+    </p>}
   </div>;
 }

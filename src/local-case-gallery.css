@@ -9,8 +9,8 @@
   min-inline-size: 0;
   overflow-anchor: none;
 }
-.local-case-gate { padding-inline: 12px; }
-.local-case-gate p { margin-bottom: 10px; }
+.local-case-composite { --case-photo-height: clamp(165px, 49vw, 580px); }
+.local-case-composite .local-case-photos img { background: #fff; }
 .local-case-photos {
   display: grid;
   grid-auto-flow: column;

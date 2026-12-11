@@ -34,3 +34,61 @@
   line-height: 1.5;
 }
 .procedure-image-credit a { color: inherit; text-decoration: underline; }
+
+.procedure-illustrations {
+  margin-top: 24px;
+}
+
+#root .procedure-illustrations h3 {
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  margin-bottom: 4px;
+}
+
+.procedure-illustrations > p {
+  margin: 0 0 16px;
+  color: var(--text-gray);
+}
+
+.procedure-illustration-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.procedure-illustration-grid a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: #fff;
+  border: 1px solid var(--atelier-border);
+  border-radius: 8px;
+  cursor: zoom-in;
+}
+
+.procedure-illustration-grid a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.procedure-illustration-grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (min-width: 600px) {
+  .procedure-illustration-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 900px) {
+  .procedure-illustration-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+  }
+}

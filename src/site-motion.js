@@ -80,50 +80,11 @@ export function useSiteMotion(rootRef, ready, showScene = false, animateHero = t
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
 
-    // Hero kinetic headline word-split & staggered entrances
-    function splitHeadlineWords(heading) {
-      if (!heading || heading.dataset.textSplit) return;
-      const fullText = heading.textContent.replace(/\s+/g, ' ').trim();
-      if (!fullText) return;
-      heading.dataset.textSplit = '1';
-      if (!heading.getAttribute('aria-label')) heading.setAttribute('aria-label', fullText);
-      let wordIndex = 0;
-      const walk = node => {
-        for (const child of [...node.childNodes]) {
-          if (child.nodeType === 3) {
-            const parts = child.textContent.split(/(\s+)/);
-            const frag = document.createDocumentFragment();
-            for (const part of parts) {
-              if (!part) continue;
-              if (/^\s+$/.test(part)) {
-                frag.append(document.createTextNode(part));
-              } else {
-                const mask = document.createElement('span');
-                mask.className = 'motion-word-mask';
-                mask.setAttribute('aria-hidden', 'true');
-                const word = document.createElement('span');
-                word.className = 'motion-word';
-                word.style.setProperty('--word-delay', Math.min(wordIndex++, 14) * 42 + 'ms');
-                word.textContent = part;
-                mask.append(word);
-                frag.append(mask);
-              }
-            }
-            child.replaceWith(frag);
-          } else if (child.nodeType === 1) {
-            walk(child);
-          }
-        }
-      };
-      walk(heading);
-    }
-
     if (animateHero) root.querySelectorAll(heroSelector).forEach(hero => {
-      hero.querySelectorAll('h1').forEach(splitHeadlineWords);
       hero.querySelectorAll('.eyebrow, .kicker, .education-category').forEach(eyebrow => {
         eyebrow.classList.add('motion-hero-eyebrow');
       });
-      const elements = [...hero.querySelectorAll('h1 + p, h2, h3, .kicker, .hero-subtitle, .hero-desc, .service-subtitle, .service-desc, .hero-buttons, .hero-cta, .hero-actions, .actions, .cta-dual-buttons, .education-action, img, .hero-note, .hero-arch')];
+      const elements = [...hero.querySelectorAll('h1, h1 + p, h2, h3, .kicker, .hero-subtitle, .hero-desc, .service-subtitle, .service-desc, .hero-buttons, .hero-cta, .hero-actions, .actions, .cta-dual-buttons, .education-action, img, .hero-note, .hero-arch')];
       elements.forEach((element, index) => {
         if (element.closest('.hero-doctor-badge, .logo')) return;
         element.style.setProperty('--motion-delay', (index + 1) * 60 + 'ms');

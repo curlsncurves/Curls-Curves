@@ -28,33 +28,6 @@
     transition: transform 60ms linear;
   }
 
-  /* Kinetic Hero Word-by-Word Masked Reveal */
-  .motion-word-mask {
-    display: inline-block;
-    overflow: hidden;
-    vertical-align: bottom;
-    padding-top: 0.06em;
-    margin-top: -0.06em;
-    padding-bottom: 0.14em;
-    margin-bottom: -0.14em;
-  }
-  .motion-word {
-    display: inline-block;
-    animation: word-rise 680ms var(--motion-ease) var(--word-delay, 0ms) both;
-  }
-  @keyframes word-rise {
-    from {
-      opacity: 0;
-      transform: translateY(112%);
-      filter: blur(3px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-      filter: blur(0);
-    }
-  }
-
   /* Entrance animations */
   .motion-hero-text, .motion-hero-image, [data-motion].motion-revealed {
     animation: motion-arrive var(--motion-enter) var(--motion-ease) var(--motion-delay, 0ms) both;
@@ -66,7 +39,6 @@
   @keyframes eyebrow-reveal {
     from {
       opacity: 0;
-      letter-spacing: 0.30em;
       clip-path: inset(0 100% 0 0);
       transform: translateX(-6px);
     }

@@ -1,0 +1,1272 @@
+{
+  "rhinoplasty": [
+    {
+      "file": "rhinoplasty-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "rhinoplasty-02.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "rhinoplasty-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "primary-rhinoplasty": [
+    {
+      "file": "primary-rhinoplasty-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "primary-rhinoplasty-02.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "primary-rhinoplasty-03.webp",
+      "width": 1920,
+      "height": 819
+    },
+    {
+      "file": "primary-rhinoplasty-alternative-01.webp",
+      "width": 1920,
+      "height": 819
+    }
+  ],
+  "revision-rhinoplasty": [
+    {
+      "file": "revision-rhinoplasty-01.webp",
+      "width": 1312,
+      "height": 1199
+    },
+    {
+      "file": "revision-rhinoplasty-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "revision-rhinoplasty-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "male-rhinoplasty": [
+    {
+      "file": "male-rhinoplasty-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "male-rhinoplasty-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "male-rhinoplasty-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "female-rhinoplasty": [
+    {
+      "file": "female-rhinoplasty-01.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "female-rhinoplasty-02.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "female-rhinoplasty-03.webp",
+      "width": 1774,
+      "height": 887
+    }
+  ],
+  "functional-rhinoplasty": [
+    {
+      "file": "functional-rhinoplasty-01.webp",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "file": "functional-rhinoplasty-02.webp",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "file": "functional-rhinoplasty-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "septoplasty": [
+    {
+      "file": "septoplasty-01.webp",
+      "width": 1752,
+      "height": 897
+    },
+    {
+      "file": "septoplasty-02.webp",
+      "width": 1752,
+      "height": 897
+    },
+    {
+      "file": "septoplasty-03.webp",
+      "width": 1672,
+      "height": 941
+    }
+  ],
+  "deviated-septum": [
+    {
+      "file": "deviated-septum-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "deviated-septum-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "deviated-septum-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "functional-nasal-surgery": [
+    {
+      "file": "functional-nasal-surgery-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "functional-nasal-surgery-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "functional-nasal-surgery-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "deep-plane-facelift": [
+    {
+      "file": "deep-plane-facelift-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "deep-plane-facelift-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "deep-plane-facelift-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "full-facelift": [
+    {
+      "file": "full-face-lift-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "full-face-lift-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "full-face-lift-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "mini-facelift": [
+    {
+      "file": "mini-facelift-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "mini-facelift-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "mini-facelift-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "neck-face-lift": [
+    {
+      "file": "neck-and-face-lift-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "neck-and-face-lift-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "neck-and-face-lift-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "neck-lift": [
+    {
+      "file": "neck-lift-01.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "neck-lift-02.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "neck-lift-03.webp",
+      "width": 1774,
+      "height": 887
+    }
+  ],
+  "neck-contouring": [
+    {
+      "file": "neck-contouring-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "neck-contouring-02.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "neck-contouring-03.webp",
+      "width": 1774,
+      "height": 887
+    }
+  ],
+  "neck-jawline-lift": [
+    {
+      "file": "neck-and-jawline-lift-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "neck-and-jawline-lift-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "neck-and-jawline-lift-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "brow-lift": [
+    {
+      "file": "brow-lift-and-forehead-lift-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "brow-lift-and-forehead-lift-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "brow-lift-and-forehead-lift-03.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "brow-lift-and-forehead-lift-alternative-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "brow-lift-and-forehead-lift-alternative-02.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "blepharoplasty": [
+    {
+      "file": "blepharoplasty-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "blepharoplasty-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "blepharoplasty-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "upper-blepharoplasty": [
+    {
+      "file": "upper-blepharoplasty-01.webp",
+      "width": 1881,
+      "height": 836
+    },
+    {
+      "file": "upper-blepharoplasty-02.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "upper-blepharoplasty-03.webp",
+      "width": 1774,
+      "height": 887
+    }
+  ],
+  "lower-blepharoplasty": [
+    {
+      "file": "lower-blepharoplasty-01.webp",
+      "width": 1882,
+      "height": 836
+    },
+    {
+      "file": "lower-blepharoplasty-02.webp",
+      "width": 1881,
+      "height": 836
+    },
+    {
+      "file": "lower-blepharoplasty-03.webp",
+      "width": 1881,
+      "height": 836
+    }
+  ],
+  "asian-blepharoplasty-double-eyelid-surgery": [
+    {
+      "file": "asian-blepharoplasty-01.webp",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "file": "asian-blepharoplasty-02.webp",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "file": "asian-blepharoplasty-03.webp",
+      "width": 1882,
+      "height": 836
+    }
+  ],
+  "lip-lift": [
+    {
+      "file": "lip-lift-01.webp",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "file": "lip-lift-02.webp",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "file": "lip-lift-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "upper-lip-lift": [
+    {
+      "file": "upper-lip-lift-01.webp",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "file": "upper-lip-lift-02.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "upper-lip-lift-03.webp",
+      "width": 1774,
+      "height": 887
+    }
+  ],
+  "corner-lip-lift": [
+    {
+      "file": "corner-lip-lift-01.webp",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "file": "corner-lip-lift-02.webp",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "file": "corner-lip-lift-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "lip-reduction": [
+    {
+      "file": "lip-reduction-01.webp",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "file": "lip-reduction-02.webp",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "file": "lip-reduction-03.webp",
+      "width": 1774,
+      "height": 887
+    }
+  ],
+  "lip-augmentation": [
+    {
+      "file": "lip-augmentation-01.webp",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "file": "lip-augmentation-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "lip-augmentation-03.webp",
+      "width": 2172,
+      "height": 724
+    }
+  ],
+  "surgical-lip-augmentation": [
+    {
+      "file": "surgical-lip-augmentation-01.webp",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "file": "surgical-lip-augmentation-02.webp",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "file": "surgical-lip-augmentation-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "otoplasty": [
+    {
+      "file": "otoplasty-01.webp",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "file": "otoplasty-02.webp",
+      "width": 2172,
+      "height": 724
+    }
+  ],
+  "chin-augmentation": [
+    {
+      "file": "chin-implant-surgery-01.webp",
+      "width": 2171,
+      "height": 724
+    },
+    {
+      "file": "chin-implant-surgery-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "chin-implant-surgery-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "dimple-creation": [
+    {
+      "file": "dimple-creation-surgery-01.webp",
+      "width": 1942,
+      "height": 809
+    },
+    {
+      "file": "dimple-creation-surgery-02.webp",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "file": "dimple-creation-surgery-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "face-liposuction": [
+    {
+      "file": "face-liposuction-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "face-liposuction-02.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "face-liposuction-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "double-chin-liposuction": [
+    {
+      "file": "double-chin-liposuction-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "double-chin-liposuction-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "double-chin-liposuction-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "cheek-liposuction": [
+    {
+      "file": "cheek-liposuction-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "cheek-liposuction-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "cheek-liposuction-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "jawline-contouring": [
+    {
+      "file": "jawline-contouring-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "jawline-contouring-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "jawline-contouring-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "facial-fat-grafting": [
+    {
+      "file": "fat-grafting-surgery-facial-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "fat-grafting-surgery-facial-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "fat-grafting-surgery-facial-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "breast-augmentation": [
+    {
+      "file": "breast-augmentation-surgery-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "breast-augmentation-surgery-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "breast-augmentation-surgery-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "silicone-breast-implants": [
+    {
+      "file": "breast-augmentation-surgery-03.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "silicone-breast-implants-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "breast-augmentation-surgery-02.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "breast-augmentation-by-fat-grafting": [
+    {
+      "file": "breast-augmentation-with-fat-transfer-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "breast-augmentation-with-fat-transfer-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "breast-augmentation-with-fat-transfer-03.webp",
+      "width": 1774,
+      "height": 887
+    }
+  ],
+  "breast-lift": [
+    {
+      "file": "breast-lift-surgery-mastopexy-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "breast-lift-surgery-mastopexy-02.webp",
+      "width": 1752,
+      "height": 897
+    },
+    {
+      "file": "breast-lift-surgery-mastopexy-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "breast-lift-without-implants": [
+    {
+      "file": "breast-lift-surgery-mastopexy-01.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "breast-lift-with-implants": [
+    {
+      "file": "breast-lift-surgery-mastopexy-02.webp",
+      "width": 1752,
+      "height": 897
+    },
+    {
+      "file": "breast-lift-surgery-mastopexy-03.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "breast-lift-with-implants-03.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "breast-lift-with-implants-alternative-01.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "breast-reduction": [
+    {
+      "file": "breast-reduction-surgery-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "breast-reduction-surgery-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "breast-reduction-surgery-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "reduction-mammoplasty": [
+    {
+      "file": "breast-reduction-surgery-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "breast-reduction-surgery-03.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "breast-reduction-surgery-01.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "gynecomastia": [
+    {
+      "file": "gynecomastia-surgery-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "gynecomastia-surgery-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "gynecomastia-surgery-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "axillary-breast-tissue-removal": [
+    {
+      "file": "axillary-breast-tissue-removal-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "axillary-breast-tissue-removal-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "axillary-breast-tissue-removal-03.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "axillary-breast-tissue-removal-alternative-01.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "inverted-nipple-surgery": [
+    {
+      "file": "inverted-nipple-surgery-01.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "liposuction": [
+    {
+      "file": "liposuction-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "liposuction-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "liposuction-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "abdomen-liposuction": [
+    {
+      "file": "abdomen-liposuction-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "abdomen-liposuction-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "abdomen-liposuction-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "arm-liposuction": [
+    {
+      "file": "arm-liposuction-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "arm-liposuction-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "arm-liposuction-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "thigh-liposuction": [
+    {
+      "file": "thigh-liposuction-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "thigh-liposuction-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "thigh-liposuction-03.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "thigh-liposuction-alternative-01.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "back-liposuction": [
+    {
+      "file": "back-liposuction-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "back-liposuction-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "back-liposuction-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "flank-love-handle-liposuction": [
+    {
+      "file": "flank-liposuction-01.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "flank-liposuction-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "flank-liposuction-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "full-body-liposuction": [
+    {
+      "file": "liposuction-03.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "full-body-liposuction-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "full-body-liposuction-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "tummy-tuck": [
+    {
+      "file": "tummy-tuck-01.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "tummy-tuck-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "tummy-tuck-03.webp",
+      "width": 1774,
+      "height": 887
+    }
+  ],
+  "mommy-makeover": [
+    {
+      "file": "mommy-makeover-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "mommy-makeover-02.webp",
+      "width": 1752,
+      "height": 897
+    },
+    {
+      "file": "mommy-makeover-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "post-bariatric-surgery": [
+    {
+      "file": "post-bariatric-body-contouring-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "post-bariatric-body-contouring-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "post-bariatric-body-contouring-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "abdominoplasty": [
+    {
+      "file": "abdominoplasty-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "abdominoplasty-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "abdominoplasty-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "thighplasty": [
+    {
+      "file": "thighplasty-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "thighplasty-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "thighplasty-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "arm-lift": [
+    {
+      "file": "brachioplasty-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "brachioplasty-02.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "brachioplasty-03.webp",
+      "width": 1774,
+      "height": 887
+    }
+  ],
+  "lower-body-lift": [
+    {
+      "file": "lower-body-lift-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "lower-body-lift-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "lower-body-lift-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "upper-body-lift": [
+    {
+      "file": "upper-body-contouring-01.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "upper-body-contouring-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "upper-body-contouring-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "fat-grafting-surgery": [
+    {
+      "file": "fat-grafting-surgery-01.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "fat-grafting-surgery-02.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "fat-grafting-surgery-03.webp",
+      "width": 1672,
+      "height": 941
+    }
+  ],
+  "body-fat-transfer": [
+    {
+      "file": "fat-grafting-01.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "fat-grafting-02.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "fat-grafting-surgery-01.webp",
+      "width": 1774,
+      "height": 887
+    }
+  ],
+  "breast-fat-transfer": [
+    {
+      "file": "fat-transfer-breast-augmentation-01.webp",
+      "width": 1752,
+      "height": 897
+    },
+    {
+      "file": "breast-augmentation-with-fat-transfer-03.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "breast-augmentation-with-fat-transfer-01.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "buttock-fat-grafting": [
+    {
+      "file": "buttock-fat-grafting-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "buttock-fat-grafting-02.webp",
+      "width": 1752,
+      "height": 897
+    },
+    {
+      "file": "buttock-fat-grafting-03.webp",
+      "width": 1752,
+      "height": 897
+    }
+  ],
+  "hair-transplantation": [
+    {
+      "file": "hair-transplant-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "hair-transplant-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "hair-transplant-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "fue-hair-transplant": [
+    {
+      "file": "follicular-unit-extraction-fue-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "follicular-unit-extraction-fue-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "follicular-unit-extraction-fue-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "male-hair-transplant": [
+    {
+      "file": "male-hair-transplantation-01.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "male-hair-transplantation-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "male-hair-transplantation-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "female-hair-transplant": [
+    {
+      "file": "female-hair-transplantation-01.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "female-hair-transplantation-02.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "eyebrow-hair-transplant": [
+    {
+      "file": "eyebrow-transplant-01.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "eyebrow-transplant-02.webp",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "file": "eyebrow-transplant-03.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "eyebrow-transplant-alternative-01.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "beard-transplantation": [
+    {
+      "file": "beard-transplant-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "beard-transplant-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "beard-transplant-03.webp",
+      "width": 1752,
+      "height": 897
+    }
+  ],
+  "moustache-transplantation": [
+    {
+      "file": "moustache-transplant-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "moustache-transplant-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "moustache-transplant-03.webp",
+      "width": 1774,
+      "height": 887
+    }
+  ],
+  "hymenoplasty-surgery": [
+    {
+      "file": "hymenoplasty-surgery-01.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "vagina-tightening-surgery": [
+    {
+      "file": "vaginal-tightening-surgery-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "vaginal-tightening-surgery-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "vaginal-tightening-surgery-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "lipoma-surgery": [
+    {
+      "file": "lipoma-surgery-01.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "lipoma-surgery-02.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "file": "lipoma-surgery-03.webp",
+      "width": 1536,
+      "height": 1024
+    }
+  ]
+}

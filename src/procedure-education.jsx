@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import procedureIllustrations from './procedure-illustrations.json';
 import './procedure-education.css';
 
 export function ProcedureImageCredit({ asset }) {
@@ -10,7 +11,26 @@ export function ProcedureImageCredit({ asset }) {
   </small>;
 }
 
-export function ProcedureSection({ section, entry, title, id, slug, typeCards }) {
+function ProcedureIllustrations({ title, images }) {
+  return <div className="procedure-illustrations">
+    <h3>Procedure illustrations</h3>
+    <p>AI-generated educational illustrations. Any before-and-after views are simulated. Select an image to open it at full size.</p>
+    <ul className="procedure-illustration-grid">
+      {images.map(({ file, width, height }, index) => {
+        const src = '/media/procedure-illustrations/' + file;
+        const label = `${title} illustration ${index + 1}`;
+        return <li key={file}>
+          <a href={src} target="_blank" rel="noopener" aria-label={`Open ${label} in a new tab`}>
+            <img src={src} width={width} height={height} alt={label} loading="lazy" decoding="async" />
+          </a>
+        </li>;
+      })}
+    </ul>
+  </div>;
+}
+
+export function ProcedureSection({ section, entry, title, id, slug, guideKey, typeCards }) {
+  const illustrations = procedureIllustrations[guideKey];
   const steps = [
     ['Consultation and planning', entry.process || entry.assessment],
     ['Confirm the treatment plan', 'If you decide to proceed, confirm the agreed approach, what to expect on the day and who to contact with questions before your appointment.'],
@@ -38,6 +58,7 @@ export function ProcedureSection({ section, entry, title, id, slug, typeCards })
       <h2 className="section-title">Types of Procedures</h2>
       <p className="section-desc what-desc">{entry.types || entry.assessment}</p>
       {typeCards}
+      {illustrations && <ProcedureIllustrations title={title} images={illustrations} />}
     </div>}
     {section === 'process-recovery-section' && <div className="container process-recovery-grid">
       <div className="process-column">
