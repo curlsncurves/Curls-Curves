@@ -4,7 +4,7 @@
     "title": "Meet Dr Girish A C: Plastic and Cosmetic Surgery Care in Bengaluru",
     "category": "DOCTOR PROFILE",
     "intro": "Choosing a plastic or cosmetic surgeon is an important medical decision. Patients often want to understand a doctor’s qualifications, areas of practice and approach to consultation before considering a procedure. Dr Girish A C is associated with Curls & Curves Cosmetic Surgery Centre in Bengaluru, where people explore options for cosmetic and reconstructive concerns.",
-    "alt": "Two chairs beside a clipboard in a sunlit consultation room.",
+    "alt": "Dr Girish A C seated in his office.",
     "sections": [
       {
         "heading": "A background in surgical training",
@@ -46,7 +46,10 @@
     "previousSlug": "meet-dr-girish",
     "seoTitle": "Dr Girish A C | Plastic & Cosmetic Surgeon in Bengaluru",
     "description": "Learn about Dr Girish A C, his surgical training, professional associations and approach to informed plastic and cosmetic surgery consultations in Bengaluru.",
-    "image": "/images/dr-girish-ac-plastic-cosmetic-surgeon-bengaluru.webp"
+    "image": "/media/doctor.webp",
+    "imageWidth": 502,
+    "imageHeight": 348,
+    "imageCaption": "Clinic photograph"
   },
   {
     "slug": "dr-girish-ac-qualifications-professional-journey",
@@ -927,7 +930,7 @@
     "slug": "gynecomastia-and-male-breast-cancer",
     "title": "Male Gynecomastia and Risk of Breast Cancer in Men",
     "category": "GYNECOMASTIA",
-    "alt": "A desk and examination couch in a clinic consultation room.",
+    "alt": "A man and a clinician review a chest anatomy model during a consultation.",
     "blocks": [
       {
         "type": "paragraph",
@@ -976,11 +979,10 @@
     ],
     "seoTitle": "Male Gynecomastia and Risk of Breast Cancer in Men | Curls & Curves",
     "description": "Patient education from Curls & Curves on gynecomastia. Read Male Gynecomastia and Risk of Breast Cancer in Men.",
-    "image": "/media/consultation-room-new.webp",
-    "imageWidth": 1071,
-    "imageHeight": 1428,
-    "portraitCover": true,
-    "imageCaption": "Clinic photograph"
+    "image": "/media/blog/gynecomastia-and-male-breast-cancer.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "liposuction-misconceptions",
@@ -1112,7 +1114,7 @@
     "slug": "long-term-benefits-of-breast-reduction",
     "title": "Long Term Benefits of Breast Reduction Surgery and Why do Women Choose to have their Breasts Reduced?",
     "category": "BREAST SURGERY",
-    "alt": "Close-up illustration of the upper torso in a white top.",
+    "alt": "A woman in a light shirt sits at home with an open notebook.",
     "blocks": [
       {
         "type": "paragraph",
@@ -1239,10 +1241,10 @@
     ],
     "seoTitle": "Long Term Benefits of Breast Reduction Surgery and Why do Women Choose to have their Breasts Reduced? | Curls & Curves",
     "description": "Patient education from Curls & Curves on breast surgery. Read Long Term Benefits of Breast Reduction Surgery and Why do Women Choose to have their Breasts Reduced.",
-    "image": "/media/breast-augmentation.webp",
-    "imageWidth": 1738,
-    "imageHeight": 811,
-    "imageCaption": "Illustrative image"
+    "image": "/media/blog/long-term-benefits-of-breast-reduction.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "tummy-tuck-for-sagging-skin",
@@ -1446,7 +1448,7 @@
     "slug": "gynecomastia-surgery-recovery",
     "title": "Gynaecomastia Surgery Recovery – Ultimate Guide",
     "category": "GYNECOMASTIA",
-    "alt": "An examination table and equipment in a clinic treatment room.",
+    "alt": "A man at home reviews written follow-up instructions.",
     "blocks": [
       {
         "type": "paragraph",
@@ -1524,17 +1526,16 @@
     ],
     "seoTitle": "Gynaecomastia Surgery Recovery – Ultimate Guide | Curls & Curves",
     "description": "Patient education from Curls & Curves on gynecomastia. Read Gynaecomastia Surgery Recovery – Ultimate Guide.",
-    "image": "/media/clinic-gallery/treatment-room.webp",
-    "imageWidth": 224,
-    "imageHeight": 298,
-    "portraitCover": true,
-    "imageCaption": "Clinic photograph"
+    "image": "/media/blog/gynecomastia-surgery-recovery.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "questions-to-ask-about-liposuction",
     "title": "Questions you should be asking about Liposuction",
     "category": "BODY CONTOURING",
-    "alt": "A desk and examination couch viewed from the consultation-room doorway.",
+    "alt": "A woman talks through her questions with a clinician beside a torso model.",
     "blocks": [
       {
         "type": "paragraph",
@@ -1683,10 +1684,10 @@
     ],
     "seoTitle": "Questions you should be asking about Liposuction | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Questions you should be asking about Liposuction.",
-    "image": "/media/consultation-room-second.webp",
-    "imageWidth": 1428,
-    "imageHeight": 1071,
-    "imageCaption": "Clinic photograph"
+    "image": "/media/blog/questions-to-ask-about-liposuction.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "what-to-expect-after-liposuction",
@@ -1846,7 +1847,7 @@
     "slug": "right-age-for-gynecomastia-surgery",
     "title": "What is the right age for Gynecomastia Surgery?",
     "category": "GYNECOMASTIA",
-    "alt": "A seating area in the clinic corridor.",
+    "alt": "A young man discusses his concerns with a clinician during a consultation.",
     "blocks": [
       {
         "type": "paragraph",
@@ -1961,10 +1962,10 @@
     ],
     "seoTitle": "What is the right age for Gynecomastia Surgery? | Curls & Curves",
     "description": "Patient education from Curls & Curves on gynecomastia. Read What is the right age for Gynecomastia Surgery.",
-    "image": "/media/clinic-06.webp",
-    "imageWidth": 1600,
-    "imageHeight": 1066,
-    "imageCaption": "Clinic photograph"
+    "image": "/media/blog/right-age-for-gynecomastia-surgery.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "what-to-consider-before-liposuction",
@@ -2203,7 +2204,7 @@
     "slug": "anaesthesia-for-liposuction",
     "title": "Liposuction under which Anaesthesia is Safe",
     "category": "BODY CONTOURING",
-    "alt": "A procedure table and monitoring equipment in a clinic treatment room.",
+    "alt": "A patient rests beside monitoring equipment with a blood pressure cuff on her arm.",
     "blocks": [
       {
         "type": "paragraph",
@@ -2288,10 +2289,10 @@
     ],
     "seoTitle": "Liposuction under which Anaesthesia is Safe | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Liposuction under which Anaesthesia is Safe.",
-    "image": "/media/clinic-08.webp",
-    "imageWidth": 1428,
-    "imageHeight": 1071,
-    "imageCaption": "Clinic photograph"
+    "image": "/media/blog/anaesthesia-for-liposuction.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "choosing-a-liposuction-surgeon",
@@ -2387,16 +2388,16 @@
     ],
     "seoTitle": "5 Tips to Choose the Best Surgeon for Liposuction | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read 5 Tips to Choose the Best Surgeon for Liposuction.",
-    "image": "/media/clinic-gallery/dr-girish-a-c.webp",
-    "imageWidth": 244,
-    "imageHeight": 174,
+    "image": "/media/doctor.webp",
+    "imageWidth": 502,
+    "imageHeight": 348,
     "imageCaption": "Clinic photograph"
   },
   {
     "slug": "silicone-breast-implants-guide",
     "title": "What is Silicone Implant and its Advantages and Treatment Process",
     "category": "BREAST SURGERY",
-    "alt": "Side profile illustrating the contour of the chest.",
+    "alt": "Two clear silicone implant samples rest on a tabletop.",
     "blocks": [
       {
         "type": "heading",
@@ -2517,11 +2518,10 @@
     ],
     "seoTitle": "What is Silicone Implant and its Advantages and Treatment Process | Curls & Curves",
     "description": "Patient education from Curls & Curves on breast surgery. Read What is Silicone Implant and its Advantages and Treatment Process.",
-    "image": "/reference-site/5e319ba1efd7977efccc.webp",
-    "imageWidth": 1610,
-    "imageHeight": 2400,
-    "portraitCover": true,
-    "imageCaption": "Illustrative image"
+    "image": "/media/blog/silicone-breast-implants-guide.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "liposuction-overview",
@@ -3135,7 +3135,7 @@
     "slug": "cosmetic-surgery-misconceptions",
     "title": "Top 5 Misconceptions about Cosmetic Surgeries",
     "category": "PATIENT EDUCATION",
-    "alt": "Seating and a reception desk in the clinic lounge.",
+    "alt": "A woman watches an online health education presentation on a laptop.",
     "blocks": [
       {
         "type": "paragraph",
@@ -3249,10 +3249,10 @@
     ],
     "seoTitle": "Top 5 Misconceptions about Cosmetic Surgeries | Curls & Curves",
     "description": "Patient education from Curls & Curves on patient education. Read Top 5 Misconceptions about Cosmetic Surgeries.",
-    "image": "/media/reception-lounge-new.webp",
-    "imageWidth": 1428,
-    "imageHeight": 1071,
-    "imageCaption": "Clinic photograph"
+    "image": "/media/blog/cosmetic-surgery-misconceptions.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "cosmetic-procedures-after-pregnancy",
@@ -3415,7 +3415,7 @@
     "slug": "tummy-tuck-after-delivery",
     "title": "Benefits of Tummy Tuck After Deliveries",
     "category": "BODY CONTOURING",
-    "alt": "Chairs in the clinic waiting room.",
+    "alt": "A woman discusses postpartum abdominal recovery with a clinician beside a torso model.",
     "blocks": [
       {
         "type": "paragraph",
@@ -3556,10 +3556,10 @@
     ],
     "seoTitle": "Benefits of Tummy Tuck After Deliveries | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Benefits of Tummy Tuck After Deliveries.",
-    "image": "/media/clinic-07.webp",
-    "imageWidth": 1600,
-    "imageHeight": 1066,
-    "imageCaption": "Clinic photograph"
+    "image": "/media/blog/tummy-tuck-after-delivery.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "liposuction-after-pregnancy",

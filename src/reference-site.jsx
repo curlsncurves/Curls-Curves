@@ -114,7 +114,7 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
   const gallery = useLocalCaseGroups(canonicalPath(location.pathname) === '/before-after.php');
 
   const home = ['/', '/index.php', '/index'].includes(location.pathname);
-  useSiteMotion(surface, Boolean(content), home, !preserveScroll);
+  useSiteMotion(surface, Boolean(content), home, !home && !preserveScroll);
   useEffect(() => {
     const bar = surface.current?.querySelector('.fixed-bottom-bar');
     const root = bar?.closest('#root');
@@ -262,7 +262,6 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
   const fillNoseFaq = contentPath === '/service-rhinoplasty.php';
   return <>
     <link rel="stylesheet" href={layout?.style || content.style} />
-    {(layout?.fonts || content.fonts).map(font => <link rel="stylesheet" key={font} href={font} />)}
     <div className="reference-surface" style={{ display: 'contents' }} ref={surface} onClick={click} onFocus={warmRoute} onPointerDown={warmRoute}
       onKeyDown={event => {
         if (event.key === 'Escape') close();
