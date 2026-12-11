@@ -56,7 +56,6 @@ export function buildProcedureLayout(content, entry, unavailableImages, slug) {
       slot('types-section'),
       ...shared('.cost-banner-section'),
       slot('process-recovery-section'),
-      isolateSection(originalSection('service-transformations-section')),
       isolateSection(originalSection('testimonials-section')),
       ...shared('.service-why-choose'),
       isolateSection(faq) || slot('faq'),
