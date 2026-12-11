@@ -165,5 +165,45 @@
       "alt": "Upper arm with a small raised area circled with an illustrative dashed outline",
       "caption": "AI-generated treatment-area illustration"
     }
+  },
+  "rhinoplasty": {
+    "src": "/media/procedure-images/rhinoplasty-profile-hero.webp",
+    "alt": "Side profile of a woman showing the bridge and tip of her nose",
+    "caption": "AI-generated treatment-area illustration"
+  },
+  "hip-dip-correction": {
+    "src": "/media/procedure-images/outer-hip-contour-hero.webp",
+    "alt": "Three-quarter view of the outer hip in opaque athletic clothing",
+    "caption": "AI-generated treatment-area illustration"
+  },
+  "thigh-liposuction": {
+    "src": "/media/procedure-images/thigh-contour-hero.webp",
+    "alt": "Standing view of the thighs and knees of a woman wearing athletic shorts",
+    "caption": "AI-generated treatment-area illustration"
+  },
+  "thighplasty": {
+    "src": "/media/procedure-images/thigh-contour-hero.webp",
+    "alt": "Standing view of the thighs and knees of a woman wearing athletic shorts",
+    "caption": "AI-generated treatment-area illustration"
+  },
+  "fat-grafting-surgery": {
+    "src": "/reference-site/558da417646f3df1d22e.webp",
+    "alt": "Side view of the waist, abdomen and upper hip",
+    "caption": "Illustrative view of the body contour"
+  },
+  "body-fat-transfer": {
+    "src": "/reference-site/558da417646f3df1d22e.webp",
+    "alt": "Side view of the waist, abdomen and upper hip",
+    "caption": "Illustrative view of the body contour"
+  },
+  "reduction-mammoplasty": {
+    "src": "/reference-site/6ba4879095012ea7d568.webp",
+    "alt": "Illustrative upper-body portrait of a woman wearing a pink top",
+    "caption": "Illustrative view of the upper body"
+  },
+  "silicone-breast-implants": {
+    "src": "/media/blog/silicone-breast-implants-guide.webp",
+    "alt": "Two translucent silicone implant samples on a tabletop",
+    "caption": "AI-generated illustration of implant samples"
   }
 }
