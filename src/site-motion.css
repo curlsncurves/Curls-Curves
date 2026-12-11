@@ -14,6 +14,7 @@ html.lenis.lenis-smooth {
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-image.portrait-motion-active > img { opacity: 0 !important; }
+  .hero-image.portrait-motion-active:has(> .hero-portrait-motion-overlay) > img { opacity: 1 !important; }
   .portrait-motion-active > .hero-portrait-motion { display: block; }
 
   #root [data-motion="icon"].motion-revealed {

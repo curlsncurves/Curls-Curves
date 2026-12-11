@@ -224,8 +224,8 @@ function PreparedRoutes({ initialPage }) {
     const prepared = source ? prepareReferencePage(source) : Promise.resolve(null);
     prepared.then(page => {
       if (!live) return;
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!document.startViewTransition || reduced) {
+      const prefersSimpleNavigation = window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches;
+      if (!document.startViewTransition || prefersSimpleNavigation) {
         setDisplayed({ location, page });
         return;
       }

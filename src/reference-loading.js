@@ -26,6 +26,8 @@ export async function prepareReferencePage(url) {
 }
 
 function prepareStyle(url) {
+  const href = new URL(url, document.baseURI).href;
+  if (Array.from(document.styleSheets).some(sheet => sheet.href === href)) return Promise.resolve();
   if (styles.has(url)) return styles.get(url);
   const link = document.createElement('link');
   link.rel = 'preload';

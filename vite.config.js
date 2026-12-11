@@ -93,6 +93,9 @@ export default defineConfig({
             const html = Object.entries(attributes).map(([key, value]) => key + '="' + escapeHtml(value) + '"').join(' ');
             return '<' + tag + ' data-page-head ' + html + '>';
           }).join('\n');
+          if (reference) {
+            head += '\n<link rel="preload" as="fetch" crossorigin="anonymous" href="' + escapeHtml(reference) + '">';
+          }
           if (canonical === '/' || canonical === '/contact') {
             head += '\n<script data-page-head type="application/ld+json">' + JSON.stringify(clinic).replace(/</g, '\\u003c') + '</script>';
           }

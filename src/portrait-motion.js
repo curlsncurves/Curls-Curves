@@ -6,6 +6,7 @@ import {
 const fragmentShader = `
   uniform sampler2D portrait;
   uniform float elapsed;
+  uniform bool compact;
   varying vec2 coordinates;
 
   float lockMask(vec2 point, float center, float width, vec4 vertical) {
@@ -52,18 +53,25 @@ const fragmentShader = `
       + 0.35 * sin(elapsed * 0.94 - point.x * 19.0);
     source += vec2(0.004, 0.006) * frontWave * sweep;
 
-    gl_FragColor = samplePortrait(source);
+    vec4 color = samplePortrait(source);
+    if (compact) {
+      // Blend only opaque hair over the browser-rendered portrait.
+      float movement = max(max(left, right), max(outerCurl, sweep));
+      float interior = min(color.a, samplePortrait(point).a);
+      color.a = smoothstep(0.02, 0.42, movement) * smoothstep(0.94, 1.0, interior);
+    }
+    gl_FragColor = color;
   }
 `;
 
-export function mountPortraitMotion(host) {
+export function mountPortraitMotion(host, compact = false) {
   const image = host.querySelector('img[src$="/eb54961537eac86910d1.webp"]');
   if (!image) return;
 
   let disposed = false;
   let cleanup;
-  image.decode().then(() => {
-    if (!disposed) cleanup = animatePortrait(host, image);
+  image.decode().then(() => readTextureImage(image)).then(source => {
+    if (!disposed) cleanup = animatePortrait(host, image, source, compact);
   }).catch(() => { /* The static portrait remains visible. */ });
   return () => {
     disposed = true;
@@ -71,7 +79,16 @@ export function mountPortraitMotion(host) {
   };
 }
 
-function animatePortrait(host, image) {
+async function readTextureImage(image) {
+  // A srcset element can report density-corrected dimensions, while WebGL
+  // uploads the full selected bitmap. An image with a single URL reports both correctly.
+  const source = new Image();
+  source.src = image.currentSrc || image.src;
+  await source.decode();
+  return source;
+}
+
+function animatePortrait(host, image, source, compact) {
   let renderer;
   try {
     renderer = new WebGLRenderer({
@@ -82,13 +99,15 @@ function animatePortrait(host, image) {
   }
   const canvas = renderer.domElement;
   canvas.className = 'hero-portrait-motion';
+  if (compact) canvas.classList.add('hero-portrait-motion-overlay');
   canvas.setAttribute('aria-hidden', 'true');
-  const texture = new Texture(image);
+  const texture = new Texture(source);
   texture.needsUpdate = true;
   const geometry = new PlaneGeometry(2, 2);
   const uniforms = {
     portrait: { value: texture },
-    elapsed: { value: 0 }
+    elapsed: { value: 0 },
+    compact: { value: compact }
   };
   const material = new ShaderMaterial({
     uniforms,
@@ -109,6 +128,7 @@ function animatePortrait(host, image) {
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
   let contextLost = false;
+  let active = true;
   let start = 0;
   let lastFrame = 0;
   const render = () => renderer.render(scene, camera);
@@ -122,8 +142,12 @@ function animatePortrait(host, image) {
     canvas.style.top = image.offsetTop + 'px';
     canvas.style.transform = style.transform;
     canvas.style.transformOrigin = style.transformOrigin;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, compact ? 1.25 : 1.5));
     renderer.setSize(width, height);
+    if (compact) {
+      canvas.style.width = style.width;
+      canvas.style.height = style.height;
+    }
     render();
   }
 
@@ -148,6 +172,16 @@ function animatePortrait(host, image) {
     contextLost = true;
     sync();
   }
+  function refreshTexture() {
+    const url = image.currentSrc;
+    if (texture.image.src === url) return;
+    readTextureImage(image).then(bitmap => {
+      if (!active || image.currentSrc !== url) return;
+      texture.image = bitmap;
+      texture.needsUpdate = true;
+      resize();
+    }).catch(() => {});
+  }
 
   const visibility = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -156,13 +190,16 @@ function animatePortrait(host, image) {
   const size = new ResizeObserver(resize);
   visibility.observe(image);
   size.observe(image);
+  image.addEventListener('load', refreshTexture);
   preference.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
   canvas.addEventListener('webglcontextlost', loseContext);
 
   return () => {
+    active = false;
     visibility.disconnect();
     size.disconnect();
+    image.removeEventListener('load', refreshTexture);
     preference.removeEventListener('change', sync);
     document.removeEventListener('visibilitychange', sync);
     canvas.removeEventListener('webglcontextlost', loseContext);

@@ -303,6 +303,11 @@ export default function ReferenceSite({ source, initialPage }) {
             role="img" aria-label={alt ? alt + ' unavailable' : 'Image unavailable'}>Image unavailable</span>;
         }
         if (node.name === 'img') {
+          if (home && node.attribs.src === '/reference-site/eb54961537eac86910d1.webp') {
+            node.attribs.srcset = '/media/home-portrait-640.webp 640w, /reference-site/eb54961537eac86910d1.webp 1200w';
+            node.attribs.sizes = '(max-width: 767px) min(86vw, 340px), 1200px';
+            node.attribs.fetchpriority = 'high';
+          }
           const prominent = isProminentImage(node);
           node.attribs.decoding ??= 'async';
           if (!prominent) node.attribs.loading ??= 'lazy';

@@ -45,12 +45,18 @@ export function useSiteMotion(rootRef, ready, showScene = false) {
     let disposePortrait;
     let active = true;
     const hero = showScene && root.querySelector('.hero .hero-image');
-    if (hero) {
+    const compact = window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-width: 950px)').matches;
+    function startHeroMotion() {
       import('./hero-scene.js').then(({ mountHeroScene, mountPortraitMotion }) => {
         if (!active || reduced.matches) return;
-        disposeScene = mountHeroScene(hero, ScrollTrigger);
-        disposePortrait = mountPortraitMotion(hero);
+        if (!compact) disposeScene = mountHeroScene(hero, ScrollTrigger);
+        disposePortrait = mountPortraitMotion(hero, compact);
       }).catch(() => { /* Keep the original hero if the scene cannot load. */ });
+    }
+    const connection = navigator.connection;
+    if (hero && !(compact && (connection?.saveData || connection?.effectiveType?.endsWith('2g')))) {
+      if (compact && document.readyState !== 'complete') window.addEventListener('load', startHeroMotion, { once: true });
+      else startHeroMotion();
     }
 
     // Scroll progress & sticky header
@@ -180,6 +186,7 @@ export function useSiteMotion(rootRef, ready, showScene = false) {
 
     return () => {
       active = false;
+      window.removeEventListener('load', startHeroMotion);
       disposeScene?.();
       disposePortrait?.();
       triggers.forEach(trigger => trigger.kill());
