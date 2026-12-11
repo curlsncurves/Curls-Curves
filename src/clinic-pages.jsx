@@ -118,7 +118,7 @@ export default function ClinicPage({ page }) {
         <Link to="/blog.php">All articles</Link>
         <p className="clinic-page-category">{article.category}</p><h1>{article.title}</h1>
         <p className="clinic-article-status">Editorial draft for clinical review</p>
-        <figure className={article.portraitCover ? 'clinic-blog-portrait' : undefined}>
+        <figure>
           <img src={article.image} alt={article.alt} width={article.imageWidth ?? 768} height={article.imageHeight ?? 512} />
           <figcaption>{article.imageCaption ?? 'AI-generated illustration'}</figcaption>
         </figure>
@@ -132,7 +132,7 @@ export default function ClinicPage({ page }) {
     <section className="container clinic-blog-grid" aria-label="Clinic articles">
       {articles.map(article => <article key={article.slug} className="clinic-blog-card">
         <Link to={blogPath(article)}>
-          <span className={article.portraitCover ? 'clinic-blog-image clinic-blog-portrait' : 'clinic-blog-image'}>
+          <span className="clinic-blog-image">
             <img src={article.image} alt={article.alt} width={article.imageWidth ?? 768} height={article.imageHeight ?? 512} loading="lazy" decoding="async" />
           </span>
           <div><p className="clinic-page-category">{article.category}</p><h2>{article.title}</h2>

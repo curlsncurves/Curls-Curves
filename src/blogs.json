@@ -398,7 +398,7 @@
     "slug": "rhinoplasty-surgery-guide",
     "title": "Rhinoplasty Surgery helps patients achieve a more Attractive Look",
     "category": "NOSE SURGERY",
-    "alt": "Side profile of a woman with her hand near her chin.",
+    "alt": "Side profile of a woman in a cream blouse.",
     "blocks": [
       {
         "type": "paragraph",
@@ -485,17 +485,16 @@
     ],
     "seoTitle": "Rhinoplasty Surgery helps patients achieve a more Attractive Look | Curls & Curves",
     "description": "Patient education from Curls & Curves on nose surgery. Read Rhinoplasty Surgery helps patients achieve a more Attractive Look.",
-    "image": "/reference-site/fd7c06353bf95ad1e960.webp",
-    "imageWidth": 896,
-    "imageHeight": 1200,
-    "portraitCover": true,
-    "imageCaption": "Illustrative image"
+    "image": "/media/blog/rhinoplasty-surgery-guide-cover.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "enlarged-breasts-in-men",
     "title": "Everything you need to know about Enlarged Breasts in Men",
     "category": "GYNECOMASTIA",
-    "alt": "An illustrative portrait of a man showing the chest and upper torso.",
+    "alt": "A man in a green T-shirt speaks with a clinician.",
     "blocks": [
       {
         "type": "paragraph",
@@ -563,17 +562,16 @@
     ],
     "seoTitle": "Everything you need to know about Enlarged Breasts in Men | Curls & Curves",
     "description": "Patient education from Curls & Curves on gynecomastia. Read Everything you need to know about Enlarged Breasts in Men.",
-    "image": "/reference-site/0313f11df8e3985fe993.webp",
-    "imageWidth": 1610,
-    "imageHeight": 2400,
-    "portraitCover": true,
-    "imageCaption": "Illustrative image"
+    "image": "/media/blog/enlarged-breasts-in-men-cover.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "liposuction-benefits-risks-complications",
     "title": "Benefits, Risks and Complications of Liposuction Surgery",
     "category": "BODY CONTOURING",
-    "alt": "Illustrative side view of the waist and upper thigh with surgical planning marks.",
+    "alt": "A clinician and patient discuss body contouring beside an anatomical model.",
     "blocks": [
       {
         "type": "paragraph",
@@ -677,17 +675,16 @@
     ],
     "seoTitle": "Benefits, Risks and Complications of Liposuction Surgery | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Benefits, Risks and Complications of Liposuction Surgery.",
-    "image": "/reference-site/5c4ff409d2b7e1924c7a.webp",
-    "imageWidth": 1792,
-    "imageHeight": 2400,
-    "portraitCover": true,
-    "imageCaption": "Illustrative image"
+    "image": "/media/blog/liposuction-benefits-risks-complications-cover.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "breast-reduction-pros-and-cons",
     "title": "Pros and Cons of Breast Reduction Surgery",
     "category": "BREAST SURGERY",
-    "alt": "Illustrative portrait of a woman wearing a pink top.",
+    "alt": "A woman in a mauve blouse reviews options with a clinician.",
     "blocks": [
       {
         "type": "paragraph",
@@ -789,17 +786,16 @@
     ],
     "seoTitle": "Pros and Cons of Breast Reduction Surgery | Curls & Curves",
     "description": "Patient education from Curls & Curves on breast surgery. Read Pros and Cons of Breast Reduction Surgery.",
-    "image": "/reference-site/6ba4879095012ea7d568.webp",
-    "imageWidth": 1792,
-    "imageHeight": 2400,
-    "portraitCover": true,
-    "imageCaption": "Illustrative image"
+    "image": "/media/blog/breast-reduction-pros-and-cons-cover.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "rhinoplasty-complications",
     "title": "Complications of Rhinoplasty and how to avoid Them",
     "category": "NOSE SURGERY",
-    "alt": "A man looking to the side, showing the line of his nose.",
+    "alt": "A man in a slate shirt speaks with a clinician during a follow-up.",
     "blocks": [
       {
         "type": "paragraph",
@@ -920,11 +916,10 @@
     ],
     "seoTitle": "Complications of Rhinoplasty and how to avoid Them | Curls & Curves",
     "description": "Patient education from Curls & Curves on nose surgery. Read Complications of Rhinoplasty and how to avoid Them.",
-    "image": "/reference-site/9b873cb21cadcfc1fc43.webp",
-    "imageWidth": 1610,
-    "imageHeight": 2400,
-    "portraitCover": true,
-    "imageCaption": "Illustrative image"
+    "image": "/media/blog/rhinoplasty-complications-cover.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "gynecomastia-and-male-breast-cancer",
@@ -988,7 +983,7 @@
     "slug": "liposuction-misconceptions",
     "title": "Top Misconceptions about Liposuction",
     "category": "BODY CONTOURING",
-    "alt": "Illustration of the abdomen and upper thighs with markings.",
+    "alt": "A sculpted torso and measuring tape on a table.",
     "blocks": [
       {
         "type": "paragraph",
@@ -1104,11 +1099,10 @@
     ],
     "seoTitle": "Top Misconceptions about Liposuction | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Top Misconceptions about Liposuction.",
-    "image": "/reference-site/dcc66c8bf32d0b4c7cc6.webp",
-    "imageWidth": 896,
-    "imageHeight": 1200,
-    "portraitCover": true,
-    "imageCaption": "Illustrative image"
+    "image": "/images/liposuction-bengaluru-body-contouring-not-weight-loss.webp",
+    "imageWidth": 768,
+    "imageHeight": 512,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "long-term-benefits-of-breast-reduction",
@@ -1250,7 +1244,7 @@
     "slug": "tummy-tuck-for-sagging-skin",
     "title": "How does Tummy Tuck fix a Sagging Skin",
     "category": "BODY CONTOURING",
-    "alt": "Illustration of the abdomen with tummy tuck planning marks.",
+    "alt": "A clinician uses an abdominal model during a consultation.",
     "blocks": [
       {
         "type": "paragraph",
@@ -1351,17 +1345,16 @@
     ],
     "seoTitle": "How does Tummy Tuck fix a Sagging Skin | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read How does Tummy Tuck fix a Sagging Skin.",
-    "image": "/reference-site/d72f358bae3b2af90faf.webp",
-    "imageWidth": 1610,
-    "imageHeight": 2400,
-    "portraitCover": true,
-    "imageCaption": "Illustrative image"
+    "image": "/media/blog/tummy-tuck-for-sagging-skin-cover.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "breast-enlargement-and-augmentation",
     "title": "What is the best way to enlarge the Breast – Breast Augmentation",
     "category": "BREAST SURGERY",
-    "alt": "Illustrative upper-body portrait of a woman in a pink top.",
+    "alt": "A clinician shows an implant sample to a woman during a consultation.",
     "blocks": [
       {
         "type": "paragraph",
@@ -1438,11 +1431,10 @@
     ],
     "seoTitle": "What is the best way to enlarge the Breast – Breast Augmentation | Curls & Curves",
     "description": "Patient education from Curls & Curves on breast surgery. Read What is the best way to enlarge the Breast – Breast Augmentation.",
-    "image": "/reference-site/99c643a884c1cd2b8f16.webp",
-    "imageWidth": 1610,
-    "imageHeight": 2400,
-    "portraitCover": true,
-    "imageCaption": "Illustrative image"
+    "image": "/media/blog/breast-enlargement-and-augmentation-cover.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "gynecomastia-surgery-recovery",
@@ -1693,7 +1685,7 @@
     "slug": "what-to-expect-after-liposuction",
     "title": "7 Things to expect after Liposuction Surgery",
     "category": "BODY CONTOURING",
-    "alt": "Illustration of the back and waist with surgical planning lines.",
+    "alt": "A woman at home reviews follow-up instructions.",
     "blocks": [
       {
         "type": "paragraph",
@@ -1837,11 +1829,10 @@
     ],
     "seoTitle": "7 Things to expect after Liposuction Surgery | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read 7 Things to expect after Liposuction Surgery.",
-    "image": "/reference-site/78b472cdba5974234fee.webp",
-    "imageWidth": 1610,
-    "imageHeight": 2400,
-    "portraitCover": true,
-    "imageCaption": "Illustrative image"
+    "image": "/media/blog/what-to-expect-after-liposuction-cover.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "right-age-for-gynecomastia-surgery",
@@ -1971,7 +1962,7 @@
     "slug": "what-to-consider-before-liposuction",
     "title": "What is Liposuction? Things to consider before getting a Liposuction Treatment",
     "category": "BODY CONTOURING",
-    "alt": "Illustration of the side of the abdomen and waist.",
+    "alt": "A patient and clinician review an intake checklist beside a torso model.",
     "blocks": [
       {
         "type": "paragraph",
@@ -2095,17 +2086,16 @@
     ],
     "seoTitle": "What is Liposuction? Things to consider before getting a Liposuction Treatment | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read What is Liposuction? Things to consider before getting a Liposuction Treatment.",
-    "image": "/reference-site/2ecc17b16f3fe2aef8f2.webp",
-    "imageWidth": 1610,
-    "imageHeight": 2400,
-    "portraitCover": true,
-    "imageCaption": "Illustrative image"
+    "image": "/media/blog/what-to-consider-before-liposuction-cover.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "arm-liposuction-reasons-and-suitability",
     "title": "Top 5 reasons to get Arm Liposuction",
     "category": "BODY CONTOURING",
-    "alt": "A raised upper arm with illustrative surgical planning marks.",
+    "alt": "A woman indicates her upper arm during a consultation.",
     "blocks": [
       {
         "type": "paragraph",
@@ -2194,11 +2184,10 @@
     ],
     "seoTitle": "Top 5 reasons to get Arm Liposuction | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Top 5 reasons to get Arm Liposuction.",
-    "image": "/reference-site/42af61b49fda09de38b7.webp",
-    "imageWidth": 1610,
-    "imageHeight": 2400,
-    "portraitCover": true,
-    "imageCaption": "Illustrative image"
+    "image": "/media/blog/arm-liposuction-reasons-and-suitability-cover.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "anaesthesia-for-liposuction",
@@ -2527,7 +2516,7 @@
     "slug": "liposuction-overview",
     "title": "Liposuction",
     "category": "BODY CONTOURING",
-    "alt": "Illustration of the waist and hip with liposuction planning marks.",
+    "alt": "An educational torso model and clipboard in a consultation room.",
     "blocks": [
       {
         "type": "paragraph",
@@ -2710,17 +2699,16 @@
     ],
     "seoTitle": "Liposuction | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Liposuction.",
-    "image": "/reference-site/558da417646f3df1d22e.webp",
-    "imageWidth": 1610,
-    "imageHeight": 2400,
-    "portraitCover": true,
-    "imageCaption": "Illustrative image"
+    "image": "/media/blog/liposuction-overview-cover.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "reasons-for-hair-thinning",
     "title": "5 Reasons Your Hair is Thinning",
     "category": "HAIR RESTORATION",
-    "alt": "Close view of a man’s front hairline and temples.",
+    "alt": "A clinician examines a man’s front hairline.",
     "blocks": [
       {
         "type": "paragraph",
@@ -2900,17 +2888,16 @@
     ],
     "seoTitle": "5 Reasons Your Hair is Thinning | Curls & Curves",
     "description": "Patient education from Curls & Curves on hair restoration. Read 5 Reasons Your Hair is Thinning.",
-    "image": "/media/procedure-images/male-hairline-hero.webp",
+    "image": "/media/blog/reasons-for-hair-thinning-cover.webp",
     "imageWidth": 960,
-    "imageHeight": 1280,
-    "portraitCover": true,
-    "imageCaption": "Illustrative image"
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "female-hair-transplant",
     "title": "Female Hair Transplant",
     "category": "HAIR RESTORATION",
-    "alt": "Close view of a woman’s central hair part.",
+    "alt": "A clinician examines the central part of a woman’s hair.",
     "blocks": [
       {
         "type": "paragraph",
@@ -3125,11 +3112,10 @@
     ],
     "seoTitle": "Female Hair Transplant | Curls & Curves",
     "description": "Patient education from Curls & Curves on hair restoration. Read Female Hair Transplant.",
-    "image": "/media/procedure-images/female-part-hero.webp",
+    "image": "/media/blog/female-hair-transplant-cover.webp",
     "imageWidth": 960,
-    "imageHeight": 1280,
-    "portraitCover": true,
-    "imageCaption": "Illustrative image"
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "cosmetic-surgery-misconceptions",
@@ -3258,7 +3244,7 @@
     "slug": "cosmetic-procedures-after-pregnancy",
     "title": "Body after Baby- 5 Cosmetic Procedures",
     "category": "BODY CONTOURING",
-    "alt": "Illustration of the abdomen with body-contouring planning marks.",
+    "alt": "A woman speaks with a clinician in a private consultation room.",
     "blocks": [
       {
         "type": "paragraph",
@@ -3405,11 +3391,10 @@
     ],
     "seoTitle": "Body after Baby- 5 Cosmetic Procedures | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Body after Baby- 5 Cosmetic Procedures.",
-    "image": "/reference-site/e83d3698b242aac5f174.webp",
-    "imageWidth": 1610,
-    "imageHeight": 2400,
-    "portraitCover": true,
-    "imageCaption": "Illustrative image"
+    "image": "/media/blog/cosmetic-procedures-after-pregnancy-cover.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "tummy-tuck-after-delivery",
@@ -3565,7 +3550,7 @@
     "slug": "liposuction-after-pregnancy",
     "title": "Liposuction After Pregnancy. Everything a New Mom Needs to Know",
     "category": "BODY CONTOURING",
-    "alt": "Illustration of the waist and upper thigh seen from the side.",
+    "alt": "A woman discusses body contouring with a clinician beside an abdominal model.",
     "blocks": [
       {
         "type": "paragraph",
@@ -3633,10 +3618,9 @@
     ],
     "seoTitle": "Liposuction After Pregnancy. Everything a New Mom Needs to Know | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Liposuction After Pregnancy. Everything a New Mom Needs to Know.",
-    "image": "/reference-site/1df7dd977f2704a51590.webp",
-    "imageWidth": 1610,
-    "imageHeight": 2400,
-    "portraitCover": true,
-    "imageCaption": "Illustrative image"
+    "image": "/media/blog/liposuction-after-pregnancy-cover.webp",
+    "imageWidth": 960,
+    "imageHeight": 640,
+    "imageCaption": "AI-generated illustration"
   }
 ]
