@@ -9,7 +9,7 @@ import { prepareReferencePage } from './reference-loading.js';
 import missingImages from './missing-reference-images.json';
 import ClinicPage, { brandedPage } from './clinic-pages.jsx';
 import ConsultationForm from './consultation-form.jsx';
-import { AdditionalLocalCases, LocalCaseStage, useLocalCaseGroups } from './local-case-gallery.jsx';
+import { LocalCaseStage, useLocalCaseGroups } from './local-case-gallery.jsx';
 import { catalogProcedure, procedureForPublishedPath, procedurePath } from './procedure-routes.js';
 import { findLocalPage } from './local-seo.js';
 import { canonicalPath, normalizeSeoPath } from './seo-routes.js';
@@ -77,6 +77,17 @@ const galleryAnchors = {
   'rhinoplasty-results': 'rhino', 'facelift-results': 'face', 'breast-results': 'breast',
   'liposuction-results': 'lipo', 'tummy-results': 'tummy', 'eyelid-results': 'eyelid',
 };
+
+function publishedComparisons(node, name) {
+  if (node.name === 'img' && node.attribs.class?.split(/\s+/).includes('t-slide')) {
+    const file = node.attribs.src;
+    return file && !unavailableImages.has(file) ? [{
+      id: file, imageBase: '', procedures: [name],
+      photos: [{ file, label: 'Before and after' }],
+    }] : [];
+  }
+  return node.children?.flatMap(child => publishedComparisons(child, name)) ?? [];
+}
 
 function selectTransformation(section, id) {
   section?.querySelectorAll('.trans-content').forEach(panel => { panel.style.display = panel.id === id ? 'block' : 'none'; });
@@ -409,9 +420,14 @@ export default function ReferenceSite({ source, initialPage }) {
         }
         if (classes.includes('trans-content') && node.parent?.parent?.attribs?.id === 'featured-transformations') {
           const id = node.attribs.id;
-          const local = id === activeTransformation && gallery.featured.get(id);
-          if (local) return React.cloneElement(element, undefined, element.props.children,
-            <AdditionalLocalCases key={id} name={local.name} cases={local.cases} />);
+          const tabs = node.parent.children.find(child => child.attribs?.class === 'transformation-tabs');
+          const tab = tabs?.children.find(child => child.attribs?.['data-original-action'] === `showTransTab('${id}', this)`);
+          const name = tab ? nodeText(tab).trim() : 'Before and after';
+          const local = gallery.featured.get(id);
+          const comparisons = local?.cases ?? publishedComparisons(node, name);
+          return React.cloneElement(element, { style: { ...element.props.style, display: id === activeTransformation ? 'block' : 'none' } },
+            id === activeTransformation && comparisons.length > 0 &&
+              <LocalCaseStage key={comparisons[0].imageBase} name={name} cases={comparisons} />);
         }
         if (!layout && branded && node.name === 'footer' && node.attribs?.class?.split(' ').includes('site-footer')) {
           return <React.Fragment key={index}><ClinicPage page={branded} />{element}</React.Fragment>;

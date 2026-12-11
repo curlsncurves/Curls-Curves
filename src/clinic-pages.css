@@ -159,6 +159,12 @@
 .clinic-article-status, .clinic-article figcaption { color: var(--text-gray); font-size: .87rem; margin-top: 8px; }
 .clinic-article figure { margin: 22px 0; }
 .clinic-article figure img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 8px 24px rgba(26, 40, 66, 0.08); transition: transform 400ms ease; }
+.clinic-blog-card .clinic-blog-portrait img,
+.clinic-article figure.clinic-blog-portrait img {
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: var(--atelier-sand);
+}
 .clinic-article figure:hover img { transform: scale(1.015); }
 .clinic-article p { line-height: 1.75; color: var(--text-dark); }
 .clinic-article section { margin: 24px 0; }

@@ -395,7 +395,7 @@
     "slug": "rhinoplasty-surgery-guide",
     "title": "Rhinoplasty Surgery helps patients achieve a more Attractive Look",
     "category": "NOSE SURGERY",
-    "alt": "Side profile of a woman’s face showing the bridge and tip of her nose.",
+    "alt": "Side profile of a woman with her hand near her chin.",
     "blocks": [
       {
         "type": "paragraph",
@@ -482,13 +482,17 @@
     ],
     "seoTitle": "Rhinoplasty Surgery helps patients achieve a more Attractive Look | Curls & Curves",
     "description": "Patient education from Curls & Curves on nose surgery. Read Rhinoplasty Surgery helps patients achieve a more Attractive Look.",
-    "image": "/images/rhinoplasty-vs-septoplasty-bengaluru.webp"
+    "image": "/reference-site/fd7c06353bf95ad1e960.webp",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "portraitCover": true,
+    "imageCaption": "Illustrative image"
   },
   {
     "slug": "enlarged-breasts-in-men",
     "title": "Everything you need to know about Enlarged Breasts in Men",
     "category": "GYNECOMASTIA",
-    "alt": "A seated man gestures toward his chest while speaking with a clinician.",
+    "alt": "An illustrative portrait of a man showing the chest and upper torso.",
     "blocks": [
       {
         "type": "paragraph",
@@ -556,13 +560,17 @@
     ],
     "seoTitle": "Everything you need to know about Enlarged Breasts in Men | Curls & Curves",
     "description": "Patient education from Curls & Curves on gynecomastia. Read Everything you need to know about Enlarged Breasts in Men.",
-    "image": "/images/gynecomastia-surgery-bengaluru-causes-recovery.webp"
+    "image": "/reference-site/0313f11df8e3985fe993.webp",
+    "imageWidth": 1610,
+    "imageHeight": 2400,
+    "portraitCover": true,
+    "imageCaption": "Illustrative image"
   },
   {
     "slug": "liposuction-benefits-risks-complications",
     "title": "Benefits, Risks and Complications of Liposuction Surgery",
     "category": "BODY CONTOURING",
-    "alt": "A sculpted torso and measuring tape on a table.",
+    "alt": "Illustrative side view of the waist and upper thigh with surgical planning marks.",
     "blocks": [
       {
         "type": "paragraph",
@@ -666,13 +674,17 @@
     ],
     "seoTitle": "Benefits, Risks and Complications of Liposuction Surgery | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Benefits, Risks and Complications of Liposuction Surgery.",
-    "image": "/images/liposuction-bengaluru-body-contouring-not-weight-loss.webp"
+    "image": "/reference-site/5c4ff409d2b7e1924c7a.webp",
+    "imageWidth": 1792,
+    "imageHeight": 2400,
+    "portraitCover": true,
+    "imageCaption": "Illustrative image"
   },
   {
     "slug": "breast-reduction-pros-and-cons",
     "title": "Pros and Cons of Breast Reduction Surgery",
     "category": "BREAST SURGERY",
-    "alt": "A woman talks with a clinician beside a breast implant sample.",
+    "alt": "Illustrative portrait of a woman wearing a pink top.",
     "blocks": [
       {
         "type": "paragraph",
@@ -774,13 +786,17 @@
     ],
     "seoTitle": "Pros and Cons of Breast Reduction Surgery | Curls & Curves",
     "description": "Patient education from Curls & Curves on breast surgery. Read Pros and Cons of Breast Reduction Surgery.",
-    "image": "/images/breast-augmentation-reduction-bengaluru-guide.webp"
+    "image": "/reference-site/6ba4879095012ea7d568.webp",
+    "imageWidth": 1792,
+    "imageHeight": 2400,
+    "portraitCover": true,
+    "imageCaption": "Illustrative image"
   },
   {
     "slug": "rhinoplasty-complications",
     "title": "Complications of Rhinoplasty and how to avoid Them",
     "category": "NOSE SURGERY",
-    "alt": "Side profile of a woman’s face showing the bridge and tip of her nose.",
+    "alt": "A man looking to the side, showing the line of his nose.",
     "blocks": [
       {
         "type": "paragraph",
@@ -901,13 +917,17 @@
     ],
     "seoTitle": "Complications of Rhinoplasty and how to avoid Them | Curls & Curves",
     "description": "Patient education from Curls & Curves on nose surgery. Read Complications of Rhinoplasty and how to avoid Them.",
-    "image": "/images/rhinoplasty-vs-septoplasty-bengaluru.webp"
+    "image": "/reference-site/9b873cb21cadcfc1fc43.webp",
+    "imageWidth": 1610,
+    "imageHeight": 2400,
+    "portraitCover": true,
+    "imageCaption": "Illustrative image"
   },
   {
     "slug": "gynecomastia-and-male-breast-cancer",
     "title": "Male Gynecomastia and Risk of Breast Cancer in Men",
     "category": "GYNECOMASTIA",
-    "alt": "A seated man gestures toward his chest while speaking with a clinician.",
+    "alt": "A desk and examination couch in a clinic consultation room.",
     "blocks": [
       {
         "type": "paragraph",
@@ -956,13 +976,17 @@
     ],
     "seoTitle": "Male Gynecomastia and Risk of Breast Cancer in Men | Curls & Curves",
     "description": "Patient education from Curls & Curves on gynecomastia. Read Male Gynecomastia and Risk of Breast Cancer in Men.",
-    "image": "/images/gynecomastia-surgery-bengaluru-causes-recovery.webp"
+    "image": "/media/consultation-room-new.webp",
+    "imageWidth": 1071,
+    "imageHeight": 1428,
+    "portraitCover": true,
+    "imageCaption": "Clinic photograph"
   },
   {
     "slug": "liposuction-misconceptions",
     "title": "Top Misconceptions about Liposuction",
     "category": "BODY CONTOURING",
-    "alt": "A sculpted torso and measuring tape on a table.",
+    "alt": "Illustration of the abdomen and upper thighs with markings.",
     "blocks": [
       {
         "type": "paragraph",
@@ -1078,13 +1102,17 @@
     ],
     "seoTitle": "Top Misconceptions about Liposuction | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Top Misconceptions about Liposuction.",
-    "image": "/images/liposuction-bengaluru-body-contouring-not-weight-loss.webp"
+    "image": "/reference-site/dcc66c8bf32d0b4c7cc6.webp",
+    "imageWidth": 896,
+    "imageHeight": 1200,
+    "portraitCover": true,
+    "imageCaption": "Illustrative image"
   },
   {
     "slug": "long-term-benefits-of-breast-reduction",
     "title": "Long Term Benefits of Breast Reduction Surgery and Why do Women Choose to have their Breasts Reduced?",
     "category": "BREAST SURGERY",
-    "alt": "A woman talks with a clinician beside a breast implant sample.",
+    "alt": "Close-up illustration of the upper torso in a white top.",
     "blocks": [
       {
         "type": "paragraph",
@@ -1211,13 +1239,16 @@
     ],
     "seoTitle": "Long Term Benefits of Breast Reduction Surgery and Why do Women Choose to have their Breasts Reduced? | Curls & Curves",
     "description": "Patient education from Curls & Curves on breast surgery. Read Long Term Benefits of Breast Reduction Surgery and Why do Women Choose to have their Breasts Reduced.",
-    "image": "/images/breast-augmentation-reduction-bengaluru-guide.webp"
+    "image": "/media/breast-augmentation.webp",
+    "imageWidth": 1738,
+    "imageHeight": 811,
+    "imageCaption": "Illustrative image"
   },
   {
     "slug": "tummy-tuck-for-sagging-skin",
     "title": "How does Tummy Tuck fix a Sagging Skin",
     "category": "BODY CONTOURING",
-    "alt": "A sculpted torso and measuring tape on a table.",
+    "alt": "Illustration of the abdomen with tummy tuck planning marks.",
     "blocks": [
       {
         "type": "paragraph",
@@ -1318,13 +1349,17 @@
     ],
     "seoTitle": "How does Tummy Tuck fix a Sagging Skin | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read How does Tummy Tuck fix a Sagging Skin.",
-    "image": "/images/liposuction-bengaluru-body-contouring-not-weight-loss.webp"
+    "image": "/reference-site/d72f358bae3b2af90faf.webp",
+    "imageWidth": 1610,
+    "imageHeight": 2400,
+    "portraitCover": true,
+    "imageCaption": "Illustrative image"
   },
   {
     "slug": "breast-enlargement-and-augmentation",
     "title": "What is the best way to enlarge the Breast – Breast Augmentation",
     "category": "BREAST SURGERY",
-    "alt": "A woman talks with a clinician beside a breast implant sample.",
+    "alt": "Illustrative upper-body portrait of a woman in a pink top.",
     "blocks": [
       {
         "type": "paragraph",
@@ -1401,13 +1436,17 @@
     ],
     "seoTitle": "What is the best way to enlarge the Breast – Breast Augmentation | Curls & Curves",
     "description": "Patient education from Curls & Curves on breast surgery. Read What is the best way to enlarge the Breast – Breast Augmentation.",
-    "image": "/images/breast-augmentation-reduction-bengaluru-guide.webp"
+    "image": "/reference-site/99c643a884c1cd2b8f16.webp",
+    "imageWidth": 1610,
+    "imageHeight": 2400,
+    "portraitCover": true,
+    "imageCaption": "Illustrative image"
   },
   {
     "slug": "gynecomastia-surgery-recovery",
     "title": "Gynaecomastia Surgery Recovery – Ultimate Guide",
     "category": "GYNECOMASTIA",
-    "alt": "A seated man gestures toward his chest while speaking with a clinician.",
+    "alt": "An examination table and equipment in a clinic treatment room.",
     "blocks": [
       {
         "type": "paragraph",
@@ -1485,13 +1524,17 @@
     ],
     "seoTitle": "Gynaecomastia Surgery Recovery – Ultimate Guide | Curls & Curves",
     "description": "Patient education from Curls & Curves on gynecomastia. Read Gynaecomastia Surgery Recovery – Ultimate Guide.",
-    "image": "/images/gynecomastia-surgery-bengaluru-causes-recovery.webp"
+    "image": "/media/clinic-gallery/treatment-room.webp",
+    "imageWidth": 224,
+    "imageHeight": 298,
+    "portraitCover": true,
+    "imageCaption": "Clinic photograph"
   },
   {
     "slug": "questions-to-ask-about-liposuction",
     "title": "Questions you should be asking about Liposuction",
     "category": "BODY CONTOURING",
-    "alt": "A sculpted torso and measuring tape on a table.",
+    "alt": "A desk and examination couch viewed from the consultation-room doorway.",
     "blocks": [
       {
         "type": "paragraph",
@@ -1640,13 +1683,16 @@
     ],
     "seoTitle": "Questions you should be asking about Liposuction | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Questions you should be asking about Liposuction.",
-    "image": "/images/liposuction-bengaluru-body-contouring-not-weight-loss.webp"
+    "image": "/media/consultation-room-second.webp",
+    "imageWidth": 1428,
+    "imageHeight": 1071,
+    "imageCaption": "Clinic photograph"
   },
   {
     "slug": "what-to-expect-after-liposuction",
     "title": "7 Things to expect after Liposuction Surgery",
     "category": "BODY CONTOURING",
-    "alt": "A sculpted torso and measuring tape on a table.",
+    "alt": "Illustration of the back and waist with surgical planning lines.",
     "blocks": [
       {
         "type": "paragraph",
@@ -1790,13 +1836,17 @@
     ],
     "seoTitle": "7 Things to expect after Liposuction Surgery | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read 7 Things to expect after Liposuction Surgery.",
-    "image": "/images/liposuction-bengaluru-body-contouring-not-weight-loss.webp"
+    "image": "/reference-site/78b472cdba5974234fee.webp",
+    "imageWidth": 1610,
+    "imageHeight": 2400,
+    "portraitCover": true,
+    "imageCaption": "Illustrative image"
   },
   {
     "slug": "right-age-for-gynecomastia-surgery",
     "title": "What is the right age for Gynecomastia Surgery?",
     "category": "GYNECOMASTIA",
-    "alt": "A seated man gestures toward his chest while speaking with a clinician.",
+    "alt": "A seating area in the clinic corridor.",
     "blocks": [
       {
         "type": "paragraph",
@@ -1911,13 +1961,16 @@
     ],
     "seoTitle": "What is the right age for Gynecomastia Surgery? | Curls & Curves",
     "description": "Patient education from Curls & Curves on gynecomastia. Read What is the right age for Gynecomastia Surgery.",
-    "image": "/images/gynecomastia-surgery-bengaluru-causes-recovery.webp"
+    "image": "/media/clinic-06.webp",
+    "imageWidth": 1600,
+    "imageHeight": 1066,
+    "imageCaption": "Clinic photograph"
   },
   {
     "slug": "what-to-consider-before-liposuction",
     "title": "What is Liposuction? Things to consider before getting a Liposuction Treatment",
     "category": "BODY CONTOURING",
-    "alt": "A sculpted torso and measuring tape on a table.",
+    "alt": "Illustration of the side of the abdomen and waist.",
     "blocks": [
       {
         "type": "paragraph",
@@ -2041,13 +2094,17 @@
     ],
     "seoTitle": "What is Liposuction? Things to consider before getting a Liposuction Treatment | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read What is Liposuction? Things to consider before getting a Liposuction Treatment.",
-    "image": "/images/liposuction-bengaluru-body-contouring-not-weight-loss.webp"
+    "image": "/reference-site/2ecc17b16f3fe2aef8f2.webp",
+    "imageWidth": 1610,
+    "imageHeight": 2400,
+    "portraitCover": true,
+    "imageCaption": "Illustrative image"
   },
   {
     "slug": "arm-liposuction-reasons-and-suitability",
     "title": "Top 5 reasons to get Arm Liposuction",
     "category": "BODY CONTOURING",
-    "alt": "A sculpted torso and measuring tape on a table.",
+    "alt": "A raised upper arm with illustrative surgical planning marks.",
     "blocks": [
       {
         "type": "paragraph",
@@ -2136,13 +2193,17 @@
     ],
     "seoTitle": "Top 5 reasons to get Arm Liposuction | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Top 5 reasons to get Arm Liposuction.",
-    "image": "/images/liposuction-bengaluru-body-contouring-not-weight-loss.webp"
+    "image": "/reference-site/42af61b49fda09de38b7.webp",
+    "imageWidth": 1610,
+    "imageHeight": 2400,
+    "portraitCover": true,
+    "imageCaption": "Illustrative image"
   },
   {
     "slug": "anaesthesia-for-liposuction",
     "title": "Liposuction under which Anaesthesia is Safe",
     "category": "BODY CONTOURING",
-    "alt": "A sculpted torso and measuring tape on a table.",
+    "alt": "A procedure table and monitoring equipment in a clinic treatment room.",
     "blocks": [
       {
         "type": "paragraph",
@@ -2227,13 +2288,16 @@
     ],
     "seoTitle": "Liposuction under which Anaesthesia is Safe | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Liposuction under which Anaesthesia is Safe.",
-    "image": "/images/liposuction-bengaluru-body-contouring-not-weight-loss.webp"
+    "image": "/media/clinic-08.webp",
+    "imageWidth": 1428,
+    "imageHeight": 1071,
+    "imageCaption": "Clinic photograph"
   },
   {
     "slug": "choosing-a-liposuction-surgeon",
     "title": "5 Tips to Choose the Best Surgeon for Liposuction",
     "category": "BODY CONTOURING",
-    "alt": "A sculpted torso and measuring tape on a table.",
+    "alt": "Dr Girish A C seated in his office.",
     "blocks": [
       {
         "type": "paragraph",
@@ -2323,13 +2387,16 @@
     ],
     "seoTitle": "5 Tips to Choose the Best Surgeon for Liposuction | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read 5 Tips to Choose the Best Surgeon for Liposuction.",
-    "image": "/images/liposuction-bengaluru-body-contouring-not-weight-loss.webp"
+    "image": "/media/clinic-gallery/dr-girish-a-c.webp",
+    "imageWidth": 244,
+    "imageHeight": 174,
+    "imageCaption": "Clinic photograph"
   },
   {
     "slug": "silicone-breast-implants-guide",
     "title": "What is Silicone Implant and its Advantages and Treatment Process",
     "category": "BREAST SURGERY",
-    "alt": "A woman talks with a clinician beside a breast implant sample.",
+    "alt": "Side profile illustrating the contour of the chest.",
     "blocks": [
       {
         "type": "heading",
@@ -2450,13 +2517,17 @@
     ],
     "seoTitle": "What is Silicone Implant and its Advantages and Treatment Process | Curls & Curves",
     "description": "Patient education from Curls & Curves on breast surgery. Read What is Silicone Implant and its Advantages and Treatment Process.",
-    "image": "/images/breast-augmentation-reduction-bengaluru-guide.webp"
+    "image": "/reference-site/5e319ba1efd7977efccc.webp",
+    "imageWidth": 1610,
+    "imageHeight": 2400,
+    "portraitCover": true,
+    "imageCaption": "Illustrative image"
   },
   {
     "slug": "liposuction-overview",
     "title": "Liposuction",
     "category": "BODY CONTOURING",
-    "alt": "A sculpted torso and measuring tape on a table.",
+    "alt": "Illustration of the waist and hip with liposuction planning marks.",
     "blocks": [
       {
         "type": "paragraph",
@@ -2639,13 +2710,17 @@
     ],
     "seoTitle": "Liposuction | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Liposuction.",
-    "image": "/images/liposuction-bengaluru-body-contouring-not-weight-loss.webp"
+    "image": "/reference-site/558da417646f3df1d22e.webp",
+    "imageWidth": 1610,
+    "imageHeight": 2400,
+    "portraitCover": true,
+    "imageCaption": "Illustrative image"
   },
   {
     "slug": "reasons-for-hair-thinning",
     "title": "5 Reasons Your Hair is Thinning",
     "category": "HAIR RESTORATION",
-    "alt": "A clinician parts a man’s hair to examine thinning at the crown.",
+    "alt": "Close view of a man’s front hairline and temples.",
     "blocks": [
       {
         "type": "paragraph",
@@ -2825,13 +2900,17 @@
     ],
     "seoTitle": "5 Reasons Your Hair is Thinning | Curls & Curves",
     "description": "Patient education from Curls & Curves on hair restoration. Read 5 Reasons Your Hair is Thinning.",
-    "image": "/images/hair-transplant-bengaluru-fue-fut-recovery.webp"
+    "image": "/media/procedure-images/male-hairline-hero.webp",
+    "imageWidth": 960,
+    "imageHeight": 1280,
+    "portraitCover": true,
+    "imageCaption": "Illustrative image"
   },
   {
     "slug": "female-hair-transplant",
     "title": "Female Hair Transplant",
     "category": "HAIR RESTORATION",
-    "alt": "A clinician parts a man’s hair to examine thinning at the crown.",
+    "alt": "Close view of a woman’s central hair part.",
     "blocks": [
       {
         "type": "paragraph",
@@ -3046,13 +3125,17 @@
     ],
     "seoTitle": "Female Hair Transplant | Curls & Curves",
     "description": "Patient education from Curls & Curves on hair restoration. Read Female Hair Transplant.",
-    "image": "/images/hair-transplant-bengaluru-fue-fut-recovery.webp"
+    "image": "/media/procedure-images/female-part-hero.webp",
+    "imageWidth": 960,
+    "imageHeight": 1280,
+    "portraitCover": true,
+    "imageCaption": "Illustrative image"
   },
   {
     "slug": "cosmetic-surgery-misconceptions",
     "title": "Top 5 Misconceptions about Cosmetic Surgeries",
     "category": "PATIENT EDUCATION",
-    "alt": "A woman takes notes while reading on her laptop.",
+    "alt": "Seating and a reception desk in the clinic lounge.",
     "blocks": [
       {
         "type": "paragraph",
@@ -3166,13 +3249,16 @@
     ],
     "seoTitle": "Top 5 Misconceptions about Cosmetic Surgeries | Curls & Curves",
     "description": "Patient education from Curls & Curves on patient education. Read Top 5 Misconceptions about Cosmetic Surgeries.",
-    "image": "/images/dr-girish-ac-cosmetic-surgery-awareness-online.webp"
+    "image": "/media/reception-lounge-new.webp",
+    "imageWidth": 1428,
+    "imageHeight": 1071,
+    "imageCaption": "Clinic photograph"
   },
   {
     "slug": "cosmetic-procedures-after-pregnancy",
     "title": "Body after Baby- 5 Cosmetic Procedures",
     "category": "BODY CONTOURING",
-    "alt": "A sculpted torso and measuring tape on a table.",
+    "alt": "Illustration of the abdomen with body-contouring planning marks.",
     "blocks": [
       {
         "type": "paragraph",
@@ -3319,13 +3405,17 @@
     ],
     "seoTitle": "Body after Baby- 5 Cosmetic Procedures | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Body after Baby- 5 Cosmetic Procedures.",
-    "image": "/images/liposuction-bengaluru-body-contouring-not-weight-loss.webp"
+    "image": "/reference-site/e83d3698b242aac5f174.webp",
+    "imageWidth": 1610,
+    "imageHeight": 2400,
+    "portraitCover": true,
+    "imageCaption": "Illustrative image"
   },
   {
     "slug": "tummy-tuck-after-delivery",
     "title": "Benefits of Tummy Tuck After Deliveries",
     "category": "BODY CONTOURING",
-    "alt": "A sculpted torso and measuring tape on a table.",
+    "alt": "Chairs in the clinic waiting room.",
     "blocks": [
       {
         "type": "paragraph",
@@ -3466,13 +3556,16 @@
     ],
     "seoTitle": "Benefits of Tummy Tuck After Deliveries | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Benefits of Tummy Tuck After Deliveries.",
-    "image": "/images/liposuction-bengaluru-body-contouring-not-weight-loss.webp"
+    "image": "/media/clinic-07.webp",
+    "imageWidth": 1600,
+    "imageHeight": 1066,
+    "imageCaption": "Clinic photograph"
   },
   {
     "slug": "liposuction-after-pregnancy",
     "title": "Liposuction After Pregnancy. Everything a New Mom Needs to Know",
     "category": "BODY CONTOURING",
-    "alt": "A sculpted torso and measuring tape on a table.",
+    "alt": "Illustration of the waist and upper thigh seen from the side.",
     "blocks": [
       {
         "type": "paragraph",
@@ -3540,6 +3633,10 @@
     ],
     "seoTitle": "Liposuction After Pregnancy. Everything a New Mom Needs to Know | Curls & Curves",
     "description": "Patient education from Curls & Curves on body contouring. Read Liposuction After Pregnancy. Everything a New Mom Needs to Know.",
-    "image": "/images/liposuction-bengaluru-body-contouring-not-weight-loss.webp"
+    "image": "/reference-site/1df7dd977f2704a51590.webp",
+    "imageWidth": 1610,
+    "imageHeight": 2400,
+    "portraitCover": true,
+    "imageCaption": "Illustrative image"
   }
 ]

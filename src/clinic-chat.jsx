@@ -174,7 +174,8 @@ export default function ClinicChat() {
     </button>}
     <button type="button" className="clinic-chat-toggle" ref={toggle} aria-expanded={open}
       aria-label={open ? 'Close chat' : 'Chat with us'} aria-controls={open ? 'clinic-chat-panel' : undefined} onClick={() => open ? close() : setOpen(true)}>
-      {open ? '×' : <img src={logo} alt="" width="36" height="36" />}
+      {open ? '×' : <><span className="clinic-chat-label" aria-hidden="true">Chatbot</span>
+        <img src={logo} alt="" width="36" height="36" /></>}
     </button>
   </aside>;
 }

@@ -144,11 +144,3 @@ export function LocalCaseStage({ name, cases: matches }) {
     </p>
   </div>;
 }
-
-export function AdditionalLocalCases({ name, cases }) {
-  const [expanded, setExpanded] = useState(false);
-  return <details className="local-case-more" onToggle={event => setExpanded(event.currentTarget.open)}>
-    <summary>More comparisons for local clinic review</summary>
-    {expanded && <LocalCaseStage name={name} cases={cases} />}
-  </details>;
-}

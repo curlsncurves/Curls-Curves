@@ -1,13 +1,3 @@
-.local-case-more { margin-top: 16px; }
-.local-case-more summary {
-  width: fit-content;
-  min-height: 44px;
-  padding: 10px 0;
-  color: var(--clinic-accent);
-  cursor: pointer;
-  font-weight: 600;
-}
-.local-case-more[open] summary { margin-bottom: 8px; }
 .local-case-stage { display: grid; place-items: center; text-align: center; gap: 22px; padding: clamp(14px, 4vw, 32px); background: var(--atelier-surface); border: 1px solid var(--atelier-border); border-radius: 18px; box-shadow: 0 8px 24px rgba(26, 40, 66, 0.06); }
 .local-case-stage h3 { font-family: var(--font-display); font-size: clamp(1.25rem, 3vw, 1.85rem); color: var(--atelier-pine); }
 .local-case-frame {
