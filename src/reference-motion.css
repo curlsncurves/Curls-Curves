@@ -138,36 +138,43 @@
     to { opacity: 1; transform: scale(1) translateY(0); }
   }
 
-  /* Header sticky transition */
+  /* Header sticky + headroom transition */
   .reference-surface .site-header {
-    transition: box-shadow 320ms var(--motion-ease), background-color 320ms ease, backdrop-filter 320ms ease;
+    transition: transform 320ms var(--motion-ease), box-shadow 320ms var(--motion-ease), background-color 320ms ease, backdrop-filter 320ms ease;
   }
   .reference-surface .site-header.motion-header-scrolled {
     box-shadow: 0 6px 24px rgba(26, 40, 66, 0.08);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
   }
+  .reference-surface .site-header.motion-header-hidden:not(:has(.mobile-nav.open, .nav-dropdown-hierarchical:hover)) {
+    transform: translateY(-102%);
+  }
 
-  /* Desktop Nav link underlines */
-  .reference-surface .desktop-nav a {
+  /* Nav & Footer link underlines — slides in from the left */
+  .reference-surface :is(.desktop-nav a, .footer-nav a, .legal-links a) {
     position: relative;
     text-decoration: none;
     transition: color var(--motion-fast) ease;
   }
-  .reference-surface .desktop-nav a::after {
+  .reference-surface :is(.desktop-nav a, .footer-nav a, .legal-links a)::after {
     content: '';
     position: absolute;
     bottom: -2px;
-    left: 50%;
-    width: 0;
+    left: 0;
+    width: 100%;
     height: 2px;
     background: var(--atelier-emerald);
-    transition: width 240ms var(--motion-ease), left 240ms var(--motion-ease);
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 260ms var(--motion-ease);
     border-radius: 2px;
   }
-  .reference-surface .desktop-nav a:is(:hover, :focus-visible)::after {
-    width: 100%;
-    left: 0;
+  .reference-surface :is(.desktop-nav a, .footer-nav a, .legal-links a):is(:hover, :focus-visible)::after {
+    transform: scaleX(1);
+  }
+  .reference-surface :is(.footer-nav a, .legal-links a)::after {
+    background: var(--atelier-gold-light) !important;
   }
 
   /* Icons and arrows */
@@ -197,18 +204,16 @@
   }
 
   /* Primary Button Luxury Shimmer Effect */
-  #root :is(.btn-primary, .clinic-page-action, .button:not(.secondary), .case-reveal) {
+  #root :is(.btn-primary, .clinic-page-action, .clinic-hero-appointment, .button:not(.secondary), .case-reveal) {
     position: relative;
     overflow: hidden;
     box-shadow: 0 6px 20px rgba(34, 91, 181, 0.22);
-    transition: transform var(--motion-fast) var(--motion-ease),
-                box-shadow var(--motion-fast) var(--motion-ease),
+    transition: box-shadow var(--motion-fast) var(--motion-ease),
                 background-color var(--motion-fast) ease,
-                border-color var(--motion-fast) ease,
-                scale var(--motion-fast) var(--motion-ease);
+                border-color var(--motion-fast) ease;
   }
 
-  #root :is(.btn-primary, .clinic-page-action, .button:not(.secondary), .case-reveal)::after {
+  #root :is(.btn-primary, .clinic-page-action, .clinic-hero-appointment, .button:not(.secondary), .case-reveal)::after {
     content: '';
     position: absolute;
     top: -50%;
@@ -227,18 +232,17 @@
     transition: transform 0.65s var(--motion-ease), opacity 0.3s ease;
   }
 
-  #root :is(.btn-primary, .clinic-page-action, .button:not(.secondary), .case-reveal):hover::after {
+  #root :is(.btn-primary, .clinic-page-action, .clinic-hero-appointment, .button:not(.secondary), .case-reveal):hover::after {
     opacity: 1;
     transform: rotate(25deg) translate(520%, 0);
   }
 
-  #root :is(.btn-primary, .clinic-page-action, .button:not(.secondary), .case-reveal):hover {
-    transform: translateY(-2.5px);
+  #root :is(.btn-primary, .clinic-page-action, .clinic-hero-appointment, .button:not(.secondary), .case-reveal):hover {
     box-shadow: 0 12px 28px -4px rgba(26, 40, 66, 0.32), 0 4px 10px -2px rgba(34, 91, 181, 0.18);
   }
 
-  #root :is(.btn-primary, .clinic-page-action, .button:not(.secondary), .case-reveal):active {
-    transform: translateY(1px) scale(0.98);
+  #root :is(.btn-primary, .clinic-page-action, .clinic-hero-appointment, .button:not(.secondary), .case-reveal):active {
+    scale: 0.98;
     box-shadow: 0 2px 8px rgba(26, 40, 66, 0.2);
   }
 
@@ -276,22 +280,33 @@
   }
 
   /* Card Lift and Hover Elevation */
-  #root :is(.procedure-card, .feature-item, .journey-step, .why-card, .process-step, .type-card,
+  #root :is(.procedure-card, .feature-item, .journey-step, .why-card, .benefit-card, .process-step, .type-card,
             .blog-card, .latest-card, .more-card, .filter-card, .clinic-card, .related-card,
             .accreditation-card, .directory > a, .clinic-blog-card, .clinic-page-card,
             .education-details article, .timeline-item) {
     transition: transform 340ms var(--motion-ease),
                 box-shadow 340ms var(--motion-ease),
                 border-color 300ms ease;
-    will-change: transform;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    #root :is(.procedure-card, .feature-item, .benefit-card, .s-why-card, .related-card, .blog-card, .video-card, .accred-item, .tab-btn, .faq-question):active {
+      transform: scale(0.985);
+    }
   }
 
   @media (hover: hover) and (pointer: fine) {
-    #root :is(.procedure-card, .feature-item, .journey-step, .why-card, .process-step, .type-card,
+    #root :is(.procedure-card, .feature-item, .journey-step, .why-card, .benefit-card, .process-step, .type-card,
+              .blog-card, .latest-card, .more-card, .filter-card, .clinic-card, .related-card,
+              .accreditation-card, .directory > a, .clinic-blog-card, .clinic-page-card,
+              .education-details article, .timeline-item):not(.motion-tilt-card):hover {
+      transform: translateY(-6px);
+    }
+
+    #root :is(.procedure-card, .feature-item, .journey-step, .why-card, .benefit-card, .process-step, .type-card,
               .blog-card, .latest-card, .more-card, .filter-card, .clinic-card, .related-card,
               .accreditation-card, .directory > a, .clinic-blog-card, .clinic-page-card,
               .education-details article, .timeline-item):hover {
-      transform: translateY(-6px);
       box-shadow: 0 18px 38px rgba(26, 40, 66, 0.12), 0 4px 12px rgba(34, 91, 181, 0.08);
       border-color: var(--atelier-border-strong);
     }
@@ -300,8 +315,58 @@
       transition: transform 600ms var(--motion-ease), filter 400ms ease;
     }
     #root :is(.procedure-card, .blog-card, .related-card, .type-card, .clinic-card, .clinic-blog-card):hover img {
-      transform: scale(1.045);
+      transform: scale(1.06);
       filter: brightness(1.02);
+    }
+
+    /* Dropdown items indent shift */
+    .reference-surface :is(.dropdown-submenu > a, .dropdown-menu-level2 a, .mega-column a, .mobile-sub-content a) {
+      transition: padding-inline-start 200ms var(--motion-ease), transform 200ms var(--motion-ease), background-color 200ms ease, color 200ms ease;
+    }
+    .reference-surface :is(.dropdown-submenu > a, .dropdown-menu-level2 a, .mega-column a):is(:hover, :focus-visible) {
+      padding-inline-start: 22px;
+    }
+    .reference-surface .mobile-sub-content a:is(:hover, :focus-visible) {
+      transform: translateX(6px);
+    }
+
+    /* Video thumbnails zoom + pulsing play-button ring */
+    .reference-surface .video-card .video-img-wrapper {
+      overflow: hidden;
+      border-radius: 12px;
+      position: relative;
+    }
+    .reference-surface .video-card .video-img-wrapper img {
+      transition: transform 520ms var(--motion-ease);
+    }
+    .reference-surface .video-card:hover .video-img-wrapper img {
+      transform: scale(1.07);
+    }
+    .reference-surface .video-card .play-btn {
+      transition: transform 260ms var(--motion-spring), background-color 220ms ease;
+    }
+    .reference-surface .video-card:hover .play-btn {
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    /* Accreditation logos scale and rotate */
+    .reference-surface .accred-item img {
+      transition: rotate 340ms var(--motion-spring), scale 340ms var(--motion-spring);
+    }
+    .reference-surface .accred-item:hover img {
+      rotate: 8deg;
+      scale: 1.12;
+    }
+
+    /* Map zoom & bouncing pin */
+    .reference-surface .map-card .map-bg {
+      transition: transform 560ms var(--motion-ease);
+    }
+    .reference-surface .map-card:hover .map-bg {
+      transform: scale(1.06);
+    }
+    .reference-surface .map-card:hover .map-pin-badge {
+      animation: map-pin-hover-bounce 620ms var(--motion-spring) infinite alternate;
     }
 
     .reference-surface :is(.text-link, .read-link, .case-all-link, .social-link, .clinic-blog-read) {
@@ -311,6 +376,24 @@
       transform: translateX(4px);
       text-underline-offset: 4px;
     }
+  }
+
+  .reference-surface .video-card .play-btn::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 2px solid rgba(34, 91, 181, 0.45);
+    animation: play-ring-pulse 2.2s ease-out infinite;
+    pointer-events: none;
+  }
+  @keyframes play-ring-pulse {
+    0% { transform: scale(0.95); opacity: 0.75; }
+    75%, 100% { transform: scale(1.65); opacity: 0; }
+  }
+  @keyframes map-pin-hover-bounce {
+    from { translate: 0 0; scale: 1; }
+    to { translate: 0 -10px; scale: 1.08; }
   }
 
   /* Form Inputs Focus Transitions */
@@ -331,25 +414,25 @@
 
   /* Dropdown Menus Smooth Transitions */
   @supports (transition-behavior: allow-discrete) {
-    .reference-surface :is(.dropdown-menu-level1, .dropdown-menu-level2, .mobile-drop-content, .mobile-sub-content) {
+    .reference-surface :is(.dropdown-menu-level1, .dropdown-menu-level2, .mega-menu, .mobile-drop-content, .mobile-sub-content) {
       opacity: 0;
-      translate: 0 -6px;
-      transition: opacity 200ms ease, translate 240ms var(--motion-ease), display 240ms allow-discrete;
+      translate: 0 -10px;
+      transition: opacity 220ms ease, translate 260ms var(--motion-ease), display 260ms allow-discrete;
     }
-    .reference-surface :is(.nav-dropdown-hierarchical:hover > .dropdown-menu-level1, .dropdown-submenu:hover > .dropdown-menu-level2,
+    .reference-surface :is(.nav-dropdown-hierarchical:hover > .dropdown-menu-level1, .nav-dropdown-hierarchical:hover > .mega-menu, .dropdown-submenu:hover > .dropdown-menu-level2,
       .mobile-dropdown.active > .mobile-drop-content, .mobile-sub-dropdown.active > .mobile-sub-content) {
       opacity: 1;
       translate: none;
     }
     @starting-style {
-      .reference-surface :is(.nav-dropdown-hierarchical:hover > .dropdown-menu-level1, .dropdown-submenu:hover > .dropdown-menu-level2,
+      .reference-surface :is(.nav-dropdown-hierarchical:hover > .dropdown-menu-level1, .nav-dropdown-hierarchical:hover > .mega-menu, .dropdown-submenu:hover > .dropdown-menu-level2,
         .mobile-dropdown.active > .mobile-drop-content, .mobile-sub-dropdown.active > .mobile-sub-content) {
         opacity: 0;
-        translate: 0 -6px;
+        translate: 0 -10px;
       }
     }
-    .reference-surface :is(.dropdown-menu-level1, .dropdown-menu-level2) { pointer-events: none; }
-    .reference-surface :is(.nav-dropdown-hierarchical:hover > .dropdown-menu-level1, .dropdown-submenu:hover > .dropdown-menu-level2) { pointer-events: auto; }
+    .reference-surface :is(.dropdown-menu-level1, .dropdown-menu-level2, .mega-menu) { pointer-events: none; }
+    .reference-surface :is(.nav-dropdown-hierarchical:hover > .dropdown-menu-level1, .nav-dropdown-hierarchical:hover > .mega-menu, .dropdown-submenu:hover > .dropdown-menu-level2) { pointer-events: auto; }
   }
 
   /* View Transitions */
@@ -383,10 +466,14 @@
   #root *, #root *::before, #root *::after {
     animation-duration: .01ms !important;
     animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
+  .site-preloader,
+  .page-transition-curtain,
+  .hero-scroll-cue,
   body::before {
     display: none !important;
   }

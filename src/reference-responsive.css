@@ -2,10 +2,15 @@
 .reference-surface .s-why-card { overflow-wrap: anywhere; }
 .reference-surface .mobile-nav {
   box-sizing: border-box;
+  right: 0;
   width: min(320px, 88vw);
   height: 100dvh;
-  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  padding-top: max(68px, calc(env(safe-area-inset-top) + 20px));
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+  overflow-y: auto;
   overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  transition: none;
 }
 .reference-surface .mobile-nav:not(.open) { display: none; }
 .reference-surface .mobile-nav :is(a, button) { min-height: 44px; }
@@ -47,3 +52,60 @@
 }
 .reference-surface #featured-transformations { scroll-margin-top: 85px; }
 .reference-surface #featured-transformations .transformation-tabs { flex-wrap: wrap; overflow: visible; }
+
+/* Touch-first ergonomics & responsive tuning across mobile & tablet */
+#root :is(a, button, .faq-question, .tab-btn, .carousel-dots .dot, .hero-scroll-cue) {
+  touch-action: manipulation;
+}
+.reference-surface .review-card {
+  touch-action: pan-y;
+}
+.reference-surface .testimonials-section .carousel-dots {
+  gap: 14px;
+}
+.reference-surface .testimonials-section .carousel-dots .dot {
+  position: relative;
+}
+.reference-surface .testimonials-section .carousel-dots .dot::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+}
+
+@media (max-width: 767px) {
+  .reference-surface .hero-container,
+  .reference-surface .hero-image,
+  .reference-surface .surgeon-card,
+  .reference-surface .clinic-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .reference-surface .nav-arrow,
+  .reference-surface .trans-arrow,
+  .reference-surface .faq-question {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .reference-surface .cta-dual-buttons {
+    flex-wrap: wrap;
+  }
+  .reference-surface .cta-dual-buttons .btn-primary {
+    min-height: 46px;
+  }
+}
+
+@media (max-width: 390px) {
+  #root .reference-surface .logo-title {
+    font-size: clamp(20px, 5.8vw, 24px) !important;
+  }
+  #root .reference-surface .logo-subtitle {
+    font-size: clamp(11.5px, 3.3vw, 13.5px) !important;
+  }
+  .reference-surface .fixed-bottom-bar {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+  .reference-surface .fixed-bottom-bar .bottom-btn {
+    font-size: 14px;
+  }
+}

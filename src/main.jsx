@@ -10,7 +10,8 @@ import './redesign-theme.css';
 import ReferenceSite, { referencePage } from './reference-site.jsx';
 import { updatePageHead } from './blog-seo.js';
 import { prepareReferencePage } from './reference-loading.js';
-import { SmoothScrolling, useSiteMotion } from './site-motion.js';
+import { SmoothScrolling, resetScrollTop, useSiteMotion } from './site-motion.js';
+import { PageCurtain, SitePreloader, animateCurtainIn, animateCurtainOut, isCurtainRoute } from './site-transitions.jsx';
 import { procedurePath } from './procedure-routes.js';
 import { normalizeSeoPath } from './seo-routes.js';
 
@@ -184,7 +185,7 @@ function App({ preserveScroll }) {
       document.title = (item?.title || titles[path] || 'Cosmetic Surgery Centre, Bengaluru') + ' | Curls & Curves';
     }
     if (!preserveScroll) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      resetScrollTop();
       if (key !== 'default' && !window.location.hash) document.getElementById('main')?.focus({ preventScroll: true });
     }
     if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -217,32 +218,69 @@ export function RoutedSite({ initialPage, preserveScroll = false }) {
 function PreparedRoutes({ initialPage, preserveScroll }) {
   const location = useLocation();
   const [displayed, setDisplayed] = useState({ location, page: initialPage, preserveScroll });
+  const displayedPath = useRef(location.pathname);
+  const navId = useRef(0);
   useEffect(() => {
     const source = referencePage(location.pathname);
-    if (location.pathname === displayed.location.pathname) {
-      if (location !== displayed.location) setDisplayed({ location, page: displayed.page });
+    if (location.pathname === displayedPath.current) {
+      setDisplayed(prev => prev.location === location ? prev : { location, page: prev.page });
       return;
     }
-    let live = true;
+    const currentNav = ++navId.current;
+    const prevPath = displayedPath.current || displayed.location.pathname;
     const prepared = source ? prepareReferencePage(source) : Promise.resolve(null);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const useCurtain = !reduced && (isCurtainRoute(location.pathname) || isCurtainRoute(prevPath));
+
+    if (useCurtain) {
+      Promise.all([prepared, animateCurtainIn()]).then(([page]) => {
+        if (navId.current !== currentNav) return;
+        if (!location.hash) resetScrollTop();
+        displayedPath.current = location.pathname;
+        flushSync(() => setDisplayed({ location, page }));
+        requestAnimationFrame(() => {
+          if (navId.current === currentNav) animateCurtainOut();
+        });
+      }).catch(() => {
+        if (navId.current !== currentNav) return;
+        if (!location.hash) resetScrollTop();
+        displayedPath.current = location.pathname;
+        setDisplayed({ location, page: null });
+        animateCurtainOut();
+      });
+      return;
+    }
+
     prepared.then(page => {
-      if (!live) return;
+      if (navId.current !== currentNav) return;
       const prefersSimpleNavigation = window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches;
       if (!document.startViewTransition || prefersSimpleNavigation) {
+        if (!location.hash) resetScrollTop();
+        displayedPath.current = location.pathname;
         setDisplayed({ location, page });
         return;
       }
       const transition = document.startViewTransition(() => {
-        if (live) flushSync(() => setDisplayed({ location, page }));
+        if (navId.current === currentNav) {
+          if (!location.hash) resetScrollTop();
+          displayedPath.current = location.pathname;
+          flushSync(() => setDisplayed({ location, page }));
+        }
       });
       transition.finished.catch(() => {
-        if (live) setDisplayed({ location, page });
+        if (navId.current === currentNav) {
+          displayedPath.current = location.pathname;
+          setDisplayed({ location, page });
+        }
       });
     }).catch(() => {
-      if (live) setDisplayed({ location, page: null });
+      if (navId.current === currentNav) {
+        if (!location.hash) resetScrollTop();
+        displayedPath.current = location.pathname;
+        setDisplayed({ location, page: null });
+      }
     });
-    return () => { live = false; };
-  }, [location, displayed]);
+  }, [location]);
 
   return <Routes location={displayed.location}>
     <Route path="*" element={<RoutedSite initialPage={displayed.page} preserveScroll={displayed.preserveScroll} />} />
@@ -253,7 +291,7 @@ function scrollStorageKey() {
   return 'clinic-scroll:' + window.location.pathname + window.location.search + window.location.hash;
 }
 
-function ClientControls({ refreshPosition }) {
+function ClientControls({ refreshPosition, preserveScroll }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setMounted(true); }, []);
   useEffect(() => {
@@ -289,7 +327,7 @@ function ClientControls({ refreshPosition }) {
       for (const event of input) window.removeEventListener(event, cancel);
     };
   }, [refreshPosition]);
-  return mounted ? <><ClinicChat /><SmoothScrolling /></> : null;
+  return mounted ? <><ClinicChat /><SmoothScrolling /><SitePreloader preserveScroll={preserveScroll} /><PageCurtain /></> : null;
 }
 
 async function mount() {
@@ -307,7 +345,7 @@ async function mount() {
   if (prerendered && source && !initialPage) return;
 
   const app = <BrowserRouter><PreparedRoutes initialPage={initialPage} preserveScroll={preserveScroll} />
-    <ClientControls refreshPosition={refreshPosition} /></BrowserRouter>;
+    <ClientControls refreshPosition={refreshPosition} preserveScroll={preserveScroll} /></BrowserRouter>;
   const hasProcedureQuery = normalizeSeoPath(window.location.pathname) === '/contact'
     && new URLSearchParams(window.location.search).has('procedure');
   if (prerendered && !hasProcedureQuery) hydrateRoot(root, app);

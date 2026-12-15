@@ -4,7 +4,17 @@ import { domToReact, htmlToDOM } from 'html-react-parser';
 import routes from './reference-routes.json';
 import './reference-motion.css';
 import './reference-responsive.css';
-import { useSiteMotion } from './site-motion.js';
+import {
+  animateFaqToggle,
+  animateMobileMenu,
+  animateReviewTransition,
+  animateTabReveal,
+  refreshSmoothScroll,
+  resetScrollTop,
+  scrollToTarget,
+  useSiteMotion,
+} from './site-motion.js';
+import { hasActiveCurtain, hasPendingPreloader, isHomePath } from './transition-routes.js';
 import { prepareReferencePage } from './reference-loading.js';
 import missingImages from './missing-reference-images.json';
 import ClinicPage, { brandedPage } from './clinic-pages.jsx';
@@ -75,7 +85,11 @@ function publishedComparisons(node, name) {
 }
 
 function selectTransformation(section, id) {
-  section?.querySelectorAll('.trans-content').forEach(panel => { panel.style.display = panel.id === id ? 'block' : 'none'; });
+  section?.querySelectorAll('.trans-content').forEach(panel => {
+    const active = panel.id === id;
+    panel.style.display = active ? 'block' : 'none';
+    if (active) animateTabReveal(panel);
+  });
   section?.querySelectorAll('.tab-btn').forEach(button => {
     const active = button.dataset.originalAction === `showTransTab('${id}', this)`;
     button.classList.toggle('active', active);
@@ -93,13 +107,24 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
   const pageTitle = localPage?.seoTitle || branded?.article?.seoTitle || (branded ? branded.title + ' | Curls & Curves' : null);
   const surface = useRef(null);
   const trigger = useRef(null);
+  const swipeStart = useRef(null);
   const [content, setContent] = useState(initialPage || null);
   const [failed, setFailed] = useState(false);
   const [activeTransformation, setActiveTransformation] = useState('rhino');
   const gallery = useLocalCaseGroups(canonicalPath(location.pathname) === '/before-after.php');
 
-  const home = ['/', '/index.php', '/index'].includes(location.pathname);
-  useSiteMotion(surface, Boolean(content), home, !home && !preserveScroll);
+  const home = isHomePath(location.pathname);
+  const waitForPreloader = home && hasPendingPreloader(preserveScroll, location.pathname);
+  const switchedTab = useRef(false);
+  useSiteMotion(surface, Boolean(content), home, !preserveScroll && !location.hash, waitForPreloader);
+  useEffect(() => {
+    if (!switchedTab.current) {
+      switchedTab.current = true;
+      return;
+    }
+    const panel = surface.current?.querySelector(`.trans-content#${CSS.escape(activeTransformation)}`);
+    if (panel) animateTabReveal(panel);
+  }, [activeTransformation]);
   useEffect(() => {
     const bar = surface.current?.querySelector('.fixed-bottom-bar');
     const root = bar?.closest('#root');
@@ -142,11 +167,25 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
       if (tab && featured) {
         setActiveTransformation(tab);
       }
-      const target = document.getElementById(id) ??
+      const findTarget = () => document.getElementById(id) ??
         (tab || ['procedure-galleries', 'case-comparisons', 'results'].includes(id) ? featured : null);
-      if (!preserveScroll || !document.getElementById(id) && window.scrollY === 0) target?.scrollIntoView();
+      const scrollHash = () => {
+        refreshSmoothScroll();
+        const target = findTarget();
+        if (target && (!preserveScroll || !document.getElementById(id) && window.scrollY === 0)) {
+          scrollToTarget(target, preserveScroll);
+        }
+      };
+      if (hasActiveCurtain()) {
+        const onCurtain = () => requestAnimationFrame(scrollHash);
+        document.addEventListener('clinic:curtain-reveal', onCurtain, { once: true });
+        return () => document.removeEventListener('clinic:curtain-reveal', onCurtain);
+      }
+      const frame = requestAnimationFrame(scrollHash);
+      return () => cancelAnimationFrame(frame);
+    } else if (!preserveScroll) {
+      resetScrollTop();
     }
-    else if (!preserveScroll) window.scrollTo({ top: 0, behavior: 'instant' });
   }, [content, location.pathname, location.hash, location.key, preserveScroll]);
 
   function close() {
@@ -156,8 +195,9 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
       modal.style.display = 'none';
       trigger.current?.focus();
     }
-    root.querySelector('.mobile-nav')?.classList.remove('open');
-    root.querySelector('.mobile-nav-overlay')?.classList.remove('open');
+    const mobileNav = root.querySelector('.mobile-nav');
+    const overlay = root.querySelector('.mobile-nav-overlay');
+    if (mobileNav?.classList.contains('open')) animateMobileMenu(mobileNav, overlay, false);
     root.querySelector('.menu-toggle')?.setAttribute('aria-expanded', 'false');
   }
 
@@ -171,11 +211,18 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
 
   function click(event) {
     const root = surface.current;
-    const target = event.target.closest('a, button, [data-original-action], .mobile-nav-overlay');
+    const target = event.target.closest('a, button, [data-original-action], .mobile-nav-overlay, .carousel-dots .dot, .hero-scroll-cue');
     if (!target) return;
+    if (target.matches('.hero-scroll-cue')) {
+      const next = root.querySelector('#procedures, .features, .welcome-section');
+      if (next) scrollToTarget(next);
+      return;
+    }
     if (target.matches('.menu-toggle')) {
-      const open = root.querySelector('.mobile-nav')?.classList.toggle('open');
-      root.querySelector('.mobile-nav-overlay')?.classList.toggle('open', open);
+      const mobileNav = root.querySelector('.mobile-nav');
+      const overlay = root.querySelector('.mobile-nav-overlay');
+      const open = !mobileNav?.classList.contains('open');
+      animateMobileMenu(mobileNav, overlay, open);
       target.setAttribute('aria-expanded', String(open));
       if (open) root.querySelector('.close-menu')?.focus();
       return;
@@ -192,10 +239,9 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
       return;
     }
     if (target.matches('.faq-question')) {
-      const open = target.parentElement.classList.toggle('active');
-      target.setAttribute('aria-expanded', String(open));
-      const icon = target.querySelector('.faq-icon');
-      if (icon) icon.textContent = open ? '−' : '+';
+      const item = target.parentElement;
+      const open = !item.classList.contains('active');
+      animateFaqToggle(item, open);
       return;
     }
     const action = target.dataset.originalAction || '';
@@ -209,7 +255,18 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
     } else if (arrows) {
       moveSlide(root.querySelector('#' + arrows[1] + '-slider'), '.t-slide-wrapper', Number(arrows[2]), true);
     } else if (review) {
-      moveSlide(root, '.review-slide', Number(review[1]));
+      const section = root.querySelector('.testimonials-section') || root;
+      const slides = [...section.querySelectorAll('.review-slide')];
+      const current = Math.max(0, slides.findIndex(slide => slide.classList.contains('active')));
+      const direction = Number(review[1]);
+      animateReviewTransition(section, current + direction, direction);
+    } else if (target.matches('.carousel-dots .dot')) {
+      const section = root.querySelector('.testimonials-section') || root;
+      const dots = [...section.querySelectorAll('.carousel-dots .dot')];
+      const slides = [...section.querySelectorAll('.review-slide')];
+      const current = Math.max(0, slides.findIndex(slide => slide.classList.contains('active')));
+      const nextIndex = dots.indexOf(target);
+      if (nextIndex !== -1) animateReviewTransition(section, nextIndex, nextIndex >= current ? 1 : -1);
     } else if (service) {
       moveSlide(target.closest('.service-transformations-section') || root, '.service-slide, .t-slide-wrapper, .t-slide', Number(service[2]), true, service[1] === 'goTo');
     } else if (action === "document.getElementById('bookingModal').style.display='flex'") {
@@ -223,9 +280,32 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
       close();
     }
     if (target.matches('.mobile-nav a')) close();
-    if (target.getAttribute('href') === '#' && !target.matches('.mobile-dropbtn, .mobile-sub-dropbtn')) event.preventDefault();
+    const rawHref = target.getAttribute('href');
+    if (rawHref === '#' && !target.matches('.mobile-dropbtn, .mobile-sub-dropbtn')) event.preventDefault();
+    if (rawHref?.startsWith('#') && rawHref.length > 1) {
+      const sectionTarget = document.getElementById(rawHref.slice(1));
+      if (sectionTarget) {
+        event.preventDefault();
+        scrollToTarget(sectionTarget);
+        return;
+      }
+    }
     if (target.dataset.route && !event.defaultPrevented && event.button === 0 &&
         !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      const parsed = new URL(target.dataset.route, window.location.href);
+      if (isHomePath(window.location.pathname) && isHomePath(parsed.pathname) && !parsed.hash) {
+        event.preventDefault();
+        scrollToTarget(0);
+        return;
+      }
+      if (parsed.pathname === window.location.pathname && parsed.hash) {
+        const hashTarget = document.getElementById(parsed.hash.slice(1));
+        if (hashTarget) {
+          event.preventDefault();
+          scrollToTarget(hashTarget);
+          return;
+        }
+      }
       event.preventDefault();
       navigate(target.dataset.route);
     }
@@ -245,6 +325,26 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
   return <>
     <link rel="stylesheet" href={layout?.style || content.style} />
     <div className="reference-surface" style={{ display: 'contents' }} ref={surface} onClick={click} onFocus={warmRoute} onPointerDown={warmRoute}
+      onTouchStart={event => {
+        const slide = event.target.closest('.review-slide');
+        const touch = event.changedTouches?.[0];
+        swipeStart.current = slide && touch ? { x: touch.clientX, y: touch.clientY } : null;
+      }}
+      onTouchEnd={event => {
+        const origin = swipeStart.current;
+        swipeStart.current = null;
+        const touch = event.changedTouches?.[0];
+        if (!origin || !touch) return;
+        const dx = touch.clientX - origin.x;
+        const dy = touch.clientY - origin.y;
+        if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        const section = surface.current?.querySelector('.testimonials-section');
+        const slides = [...(section?.querySelectorAll('.review-slide') || [])];
+        if (slides.length < 2) return;
+        const current = Math.max(0, slides.findIndex(slide => slide.classList.contains('active')));
+        const direction = dx < 0 ? 1 : -1;
+        animateReviewTransition(section, current + direction, direction);
+      }}
       onKeyDown={event => {
         if (event.key === 'Escape') close();
         if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('.close-modal')) {
@@ -434,10 +534,40 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
               ? <LocalCaseStage key={comparisons[0].imageBase} name={name} cases={comparisons} />
               : <p className="local-case-stage">No published comparisons are available for this procedure.</p>));
         }
+        if (home && classes.includes('hero-image')) {
+          return React.cloneElement(element, undefined,
+            <div key="hero-glow" className="hero-glow" aria-hidden="true" />,
+            <div key="hero-dots" className="hero-dots" aria-hidden="true" />,
+            element.props.children);
+        }
+        if (home && classes.includes('map-card')) {
+          return React.cloneElement(element, undefined,
+            element.props.children,
+            <div key="map-pin" className="map-pin-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+              </svg>
+            </div>);
+        }
         if (!layout && branded && node.name === 'footer' && node.attribs?.class?.split(' ').includes('site-footer')) {
           return <React.Fragment key={index}><ClinicPage page={branded} />{element}</React.Fragment>;
         }
         if (node.name !== 'section' || !node.attribs) return element;
+        if (home && classes.includes('hero')) {
+          return React.cloneElement(element, undefined,
+            element.props.children,
+            <button key="hero-scroll-cue" type="button" className="hero-scroll-cue"
+              aria-label="Scroll down to explore procedures">
+              <span className="mouse-shell" aria-hidden="true"><span className="mouse-wheel" /></span>
+              <span className="scroll-cue-label">Scroll</span>
+            </button>);
+        }
+        if (home && classes.includes('final-cta')) {
+          return React.cloneElement(element, undefined,
+            <div key="cta-orb-1" className="cta-orb cta-orb-1" aria-hidden="true" />,
+            <div key="cta-orb-2" className="cta-orb cta-orb-2" aria-hidden="true" />,
+            element.props.children);
+        }
         if (fillNoseFaq && node.attribs.id === 'faqs') {
           return React.cloneElement(element, undefined, element.props.children,
             <p key="faq-source" className="education-faq-source"><a href={rhinoplastySource[1]}>{rhinoplastySource[0]}</a></p>);

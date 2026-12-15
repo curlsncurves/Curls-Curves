@@ -29,22 +29,9 @@ function prepareStyle(url) {
   const href = new URL(url, document.baseURI).href;
   if (Array.from(document.styleSheets).some(sheet => sheet.href === href)) return Promise.resolve();
   if (styles.has(url)) return styles.get(url);
-  const link = document.createElement('link');
-  link.rel = 'preload';
-  link.as = 'style';
-  link.href = url;
-  const loaded = new Promise(resolve => {
-    const timeout = window.setTimeout(finish, 1500);
-    function finish() {
-      window.clearTimeout(timeout);
-      link.removeEventListener('load', finish);
-      link.removeEventListener('error', finish);
-      resolve();
-    }
-    link.addEventListener('load', finish);
-    link.addEventListener('error', finish);
-    document.head.append(link);
-  });
+  const loaded = fetch(url, { signal: AbortSignal.timeout(1500) })
+    .then(response => { if (response.ok) return response.text(); })
+    .catch(() => {});
   styles.set(url, loaded);
   return loaded;
 }
