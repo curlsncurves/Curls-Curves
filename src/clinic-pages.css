@@ -267,3 +267,10 @@
 .clinic-gallery-close { display: block; margin: 0 0 10px auto; }
 .clinic-gallery-preview { display: block; margin: 0 auto 12px; width: auto; height: auto; max-width: 100%; max-height: 62dvh; }
 .clinic-gallery-controls { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; }
+
+.clinic-footer-links { display: grid; gap: 8px; }
+.clinic-footer-links > div { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.clinic-policy { overflow-wrap: anywhere; }
+.clinic-policy h2 { margin-top: 24px; scroll-margin-top: 110px; }
+.clinic-cookie-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 16px; }
+.clinic-photo-notice { max-width: 76ch; margin: 0; color: var(--text-gray); font-size: .88rem; }

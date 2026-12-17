@@ -1,3 +1,4 @@
+import { FooterLinks, MedicalNotice } from './clinic-policy.jsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import ClinicChat from './clinic-chat.jsx';
@@ -75,9 +76,9 @@ function Header() {
 function Footer() {
   return <footer><div className="wrap footer-grid">
     <div><Brand /><p>{address}</p></div>
-    <div><h2>Explore</h2>{navigation.slice(1).map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}</div>
+    <div><FooterLinks /><FooterLinks legal /></div>
     <div><h2>Get in touch</h2><a href={'tel:' + phone}>{displayPhone}</a><a href={whatsapp}>WhatsApp</a><a href={maps}>Get directions</a></div>
-  </div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} Curls & Curves</span><span>Information on this site is for patient education.</span></div></footer>;
+  </div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} Curls & Curves</span><MedicalNotice /></div></footer>;
 }
 function PageLead({ label, title, text }) {
   return <section className="page-lead"><div className="wrap"><Kicker>{label}</Kicker><h1>{title}</h1>{text && <p className="lede">{text}</p>}</div></section>;

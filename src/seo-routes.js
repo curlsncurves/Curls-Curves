@@ -20,7 +20,7 @@ const aliases = {
   '/procedure/lipoma-surgery-bangalore': '/lipoma-surgery-in-bangalore',
   '/procedure/vagina-tightening-surgery-bangalore': '/vagina-tightening-surgery-in-bangalore',
 };
-const core = ['/', '/procedures', '/guides', '/clinic', '/gallery', '/contact', '/blog.php', '/before-after.php', '/about-doctor.php'];
+const core = ['/', '/procedures', '/guides', '/clinic', '/gallery', '/contact', '/blog.php', '/before-after.php', '/about-doctor.php', '/privacy-policy', '/terms-of-service', '/medical-disclaimer', '/cookie-preferences'];
 const catalogPaths = catalog.procedures.map(item => procedurePath(item.slug));
 const referenceCanonicals = new Map();
 

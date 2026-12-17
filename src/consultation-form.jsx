@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import copy from './clinic-policy-copy.json';
 import React from 'react';
 import { procedureDirectory as procedures } from './procedure-services.js';
 import { consultationEndpoint } from './consultation-endpoint.js';
@@ -36,7 +38,7 @@ export default function ConsultationForm({ procedure, fromChat = false }) {
       {procedures.map(item => <option key={item.slug} value={item.slug}>{item.title}</option>)}
     </select></label>
     <label className="clinic-consultation-consent"><input type="checkbox" name="consent" required />
-      <span>I agree to share these details with the clinic so it can contact me about my request.</span>
+      <span>{copy.consent.slice(0, -'Privacy Policy.'.length)}<Link to="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</Link>.</span>
     </label>
     <input type="hidden" name="website" value="" />
     <button type="submit" className="clinic-page-action">

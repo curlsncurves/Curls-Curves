@@ -1,3 +1,4 @@
+import { FooterLinks, MedicalNotice } from './clinic-policy.jsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { domToReact, htmlToDOM } from 'html-react-parser';
@@ -430,6 +431,12 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
         }
       }, transform(element, node, index) {
         const classes = node.attribs?.class?.split(/\s+/) ?? [];
+        if (classes.includes('footer-tagline')) return React.cloneElement(element, undefined, 'Expert care. Natural results. A more confident you.');
+        if (classes.includes('footer-nav')) return React.cloneElement(element, undefined, <FooterLinks />);
+        if (classes.includes('legal-links')) return React.cloneElement(element, undefined, <FooterLinks legal />);
+        if (classes.includes('footer-disclaimer')) return React.cloneElement(element, undefined, <MedicalNotice />);
+        if (classes.includes('copyright')) return React.cloneElement(element, undefined,
+          '© 2026 Curls & Curves Cosmetic Surgery Centre. All rights reserved.');
         if (classes.includes('header-right') || classes.includes('mobile-nav')) {
           const video = <a key="video-consultation" className="clinic-video-consultation" aria-label="Video consultation"
             href="https://wa.me/919480281652?text=Hello%2C%20I%20would%20like%20to%20request%20a%20video%20consultation.">
@@ -440,7 +447,13 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
             </svg>
             <span>Video consultation</span>
           </a>;
-          if (classes.includes('header-right')) return React.cloneElement(element, undefined, element.props.children, video);
+          if (classes.includes('footer-tagline')) return React.cloneElement(element, undefined, 'Expert care. Natural results. A more confident you.');
+        if (classes.includes('footer-nav')) return React.cloneElement(element, undefined, <FooterLinks />);
+        if (classes.includes('legal-links')) return React.cloneElement(element, undefined, <FooterLinks legal />);
+        if (classes.includes('footer-disclaimer')) return React.cloneElement(element, undefined, <MedicalNotice />);
+        if (classes.includes('copyright')) return React.cloneElement(element, undefined,
+          '© 2026 Curls & Curves Cosmetic Surgery Centre. All rights reserved.');
+        if (classes.includes('header-right')) return React.cloneElement(element, undefined, element.props.children, video);
           return React.cloneElement(element, undefined, video, element.props.children,
             classes.includes('mobile-nav') && <a key="clinic-gallery" href="/gallery" data-route="/gallery"
               aria-current={branded?.kind === 'gallery' ? 'page' : undefined}>Gallery</a>);

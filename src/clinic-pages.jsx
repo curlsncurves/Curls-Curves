@@ -6,10 +6,12 @@ import ConsultationForm from './consultation-form.jsx';
 import ClinicGallery from './clinic-gallery.jsx';
 import { catalogProcedure, procedurePath } from './procedure-routes.js';
 import { procedureDirectory } from './procedure-services.js';
+import { ClinicPolicyPage, policyPages } from './clinic-policy.jsx';
 import './clinic-pages.css';
 
 export function brandedPage(pathname) {
   const path = pathname.replace(/\/$/, '');
+  if (Object.hasOwn(policyPages, path)) return { ...policyPages[path], kind: 'policy' };
   if (['/procedures', '/procedures.html', '/services.php'].includes(path)) return { title: 'Cosmetic procedures', kind: 'procedures' };
   if (['/contact', '/contact.html'].includes(path)) return { title: 'Request a consultation', kind: 'contact' };
   if (['/blog', '/blog.php'].includes(path)) return { title: 'Blogs', kind: 'blog' };
@@ -91,6 +93,7 @@ export default function ClinicPage({ page }) {
   const { search } = useLocation();
   const topic = new URLSearchParams(search).get('procedure');
   if (page.kind === 'procedures') return <ProcedureDirectory title={page.title} />;
+  if (page.kind === 'policy') return <ClinicPolicyPage page={page} />;
   if (page.kind === 'gallery') return <ClinicGallery />;
   if (page.kind === 'procedure') return null;
   if (page.kind === 'contact') return <main id="main" className="clinic-new-page">
