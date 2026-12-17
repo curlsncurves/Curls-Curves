@@ -1,4 +1,5 @@
-import catalog from './catalog.json' with { type: 'json' };
+import { procedureDirectory, procedureGuideKey } from './procedure-services.js';
+import { consultationFee, listedProcedurePrice, additionalPrices } from './procedure-price-data.js';
 import routes from './reference-routes.json' with { type: 'json' };
 import { educationFor } from './procedure-education.js';
 
@@ -14,19 +15,27 @@ const booking = { label: 'Request a consultation', href: '/contact' };
 const directory = { label: 'Browse procedures', href: '/procedures' };
 const maps = { label: 'Open directions', href: 'https://www.google.com/maps/search/?api=1&query=Curls+and+Curves+Vijayanagar+Bengaluru' };
 
-export const chatPrompts = ['Book a consultation', 'Explore procedures', 'Clinic address', 'Talk to the clinic', 'WhatsApp'];
+export const chatPrompts = ['Book a consultation', 'Explore procedures', 'Procedure prices', 'Clinic address', 'Talk to the clinic', 'WhatsApp'];
 
-const names = new Map(catalog.procedures.map(item => [item.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), item]));
+const names = new Map(procedureDirectory.map(item => [item.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), item]));
 const aliases = {
   'nose job': 'rhinoplasty', 'nose reshaping': 'rhinoplasty', 'hair transplant': 'hair-transplantation',
   'hair restoration': 'hair-transplantation', 'fue': 'fue-hair-transplant', 'boob job': 'breast-augmentation',
   'eyelid surgery': 'blepharoplasty', 'bbl': 'buttock-fat-grafting', 'thigh lift': 'thighplasty',
   'nose surgery': 'rhinoplasty', 'double eyelid': 'blepharoplasty',
+  gynaecomastia: 'gynecomastia', brachioplasty: 'arm-lift', 'face lift': 'full-facelift',
+  'chin implant': 'chin-augmentation', 'augmentation mastopexy': 'breast-lift-with-implants',
 };
 for (const [name, slug] of Object.entries(aliases)) {
-  const item = catalog.procedures.find(entry => entry.slug === slug);
+  const item = procedureDirectory.find(entry => entry.slug === slug);
   if (item && !names.has(name)) names.set(name, item);
 }
+const extraPriceNames = {
+  prp: 'prp-gfc', gfc: 'prp-gfc', 'prp gfc': 'prp-gfc',
+  'buttock lift': 'buttock-lift', 'chest plasty': 'chest-plasty', chestplasty: 'chest-plasty', braplasty: 'chest-plasty',
+  'cosmetic female genital surgery': 'cosmetic-female-genital-surgery', dressings: 'dressings',
+  'other unlisted surgeries': 'other-surgeries',
+};
 const phrases = [...names].sort(([left], [right]) => right.length - left.length);
 
 const preferredRoutes = {
@@ -49,8 +58,9 @@ export function answerClinicChat(message, previousProcedure) {
     const query = message.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const padded = ' ' + query + ' ';
     const matched = phrases.find(([name]) => padded.includes(' ' + name + ' '))?.[1];
-    const followUp = /^(?:(?:and|what about|how about)\s+)?(?:how much|cost|price|recovery|downtime|risks?|side effects|book|appointment)\b/.test(query);
-    const found = matched || (followUp ? catalog.procedures.find(item => item.slug === previousProcedure) : undefined);
+    const followUp = /^(?:(?:and|what about|how about)\s+)?(?:how much|costs?|prices?|recovery|downtime|risks?|side effects|book|appointment)\b/.test(query);
+    const priceList = /\b(?:price list|rate card|all (?:procedure )?prices|procedure prices)\b/.test(query);
+    const found = matched || (followUp && !priceList ? procedureDirectory.find(item => item.slug === previousProcedure) : undefined);
     topic = found;
     const procedureLink = found && { label: found.title, href: procedurePage(found.slug) };
     const consultation = found ? { ...booking, href: '/contact?procedure=' + found.slug } : booking;
@@ -77,11 +87,31 @@ export function answerClinicChat(message, previousProcedure) {
     if (/\b(?:address|location|directions|parking|map)\b/.test(query) || /\bwhere (?:are you|is the clinic|is curls|are you located)\b/.test(query)) {
       return { text: 'Curls & Curves is at #15, 8th Cross Road, MC Layout, Vijayanagar, Bengaluru 560040.', links: [maps, phone] };
     }
+    if (/\b(?:how much|prices?|pricing|costs?|charges?|fees?|packages?|insurance|rate card)\b/.test(query)) {
+      const extraKey = Object.keys(extraPriceNames).find(name => padded.includes(' ' + name + ' '));
+      const extra = extraKey && additionalPrices[extraPriceNames[extraKey]];
+      const priced = item => listedProcedurePrice(procedureGuideKey(item.slug));
+      const formatPrice = ({ amount, basis, variable, confirmTax }) => amount +
+        (basis ? ' ' + basis : '') + (variable ? '' : confirmTax ? ' (confirm GST)' : ' before applicable GST');
+      const pricingLinks = [consultation, clinicWhatsApp];
+      if (extra) return { text: extra.title + '. ' + formatPrice(extra) + '. Ask the clinic to confirm your estimate.', links: pricingLinks };
+      if (!matched && /\bconsultations?\b/.test(query)) return { text: 'A consultation costs ' + consultationFee + '.', links: [booking, clinicWhatsApp] };
+      if (found) {
+        const price = priced(found);
+        return { text: price ? found.title + '. Listed price ' + formatPrice(price) + '. Ask the clinic to confirm your estimate.'
+          : 'There is no listed price for ' + found.title + '. Ask the clinic for an individual estimate.', links: pricingLinks };
+      }
+      return {
+        text: 'A consultation costs ' + consultationFee + '. Here are the clinic’s listed procedure prices. For other procedures, ask the clinic for an individual quote.',
+        items: procedureDirectory.flatMap(item => {
+          const price = priced(item);
+          return price ? [item.title + ' — ' + formatPrice(price)] : [];
+        }).concat(Object.values(additionalPrices).map(extra => extra.title + ' — ' + formatPrice(extra))),
+        links: [directory, ...pricingLinks],
+      };
+    }
     if (/\b(?:open|closed|hours|timing|timings|weekends|sunday|availability|available|today|tomorrow)\b/.test(query)) {
       return { text: 'Please confirm opening hours or appointment availability with the clinic directly.', links: [phone, clinicWhatsApp] };
-    }
-    if (/\b(?:how much|price|pricing|cost|costs|charge|charges|fee|fees|package|insurance)\b/.test(query)) {
-      return { text: found ? 'Please ask the clinic for an estimate for ' + found.title + ' after discussing your needs.' : 'Please ask the clinic for the current consultation fee or a procedure estimate.', links: [consultation, clinicWhatsApp] };
     }
     if (/\bcall\s*back\b/.test(query)) {
       return { text: 'Call the clinic or message us on WhatsApp to request a callback.', links: [phone, whatsappCallback] };

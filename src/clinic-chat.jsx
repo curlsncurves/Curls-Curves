@@ -55,7 +55,14 @@ export default function ClinicChat() {
     };
   }, [open]);
   useEffect(() => {
-    if (open && turns.length && transcript.current) transcript.current.scrollTop = transcript.current.scrollHeight;
+    const scroller = transcript.current;
+    if (!open || !turns.length || !scroller) return;
+    const latest = scroller.lastElementChild;
+    if (turns.at(-1).reply?.items?.length > 8 && latest) {
+      scroller.scrollTop += latest.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 12;
+    } else {
+      scroller.scrollTop = scroller.scrollHeight;
+    }
   }, [open, turns]);
   useEffect(() => {
     if (!booking || !bookingCard.current) return;
@@ -143,6 +150,7 @@ export default function ClinicChat() {
         <div className="clinic-chat-quick" role="group" aria-label="Quick chat actions">
           <p>How may we assist you today?</p>
           <button type="button" onClick={() => { menu.current.open = true; menu.current.querySelector('summary').focus(); }}>Our services</button>
+          <button type="button" onClick={() => ask('Procedure prices')}>Procedure prices</button>
           <button type="button" onClick={() => book('/contact')}>Book an appointment</button>
           <button type="button" onClick={() => { setBooking(null); ask('Request a callback'); }}>Request a callback</button>
           <button type="button" onClick={() => ask('Awards and affiliations')}>Awards and affiliations</button>

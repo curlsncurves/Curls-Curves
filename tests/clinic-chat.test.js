@@ -39,3 +39,17 @@ test('personal, unknown and urgent questions route to appropriate help', () => {
   assert.match(urgent.text, /emergency services/);
   assert.equal(urgent.links, undefined);
 });
+
+test('chat prices match published procedure amounts and retain their units', () => {
+  assert.match(answerClinicChat('Rhinoplasty cost').text, /₹80,000 – ₹1,50,000 before applicable GST/);
+  assert.match(answerClinicChat('How much?', 'dimple-creation').text, /₹25,000 per side/);
+  assert.match(answerClinicChat('Liposuction price').text, /₹70,000 – ₹1,50,000 per area/);
+  assert.match(answerClinicChat('female hair transplant price').text, /₹40 per graft/);
+  assert.match(answerClinicChat('septoplasty prices').text, /confirm GST/);
+  assert.match(answerClinicChat('consultation fee').text, /₹800 including GST/);
+  assert.match(answerClinicChat('PRP charges').text, /₹10,000/);
+  assert.match(answerClinicChat('revision rhinoplasty cost').text, /no listed price for Revision Rhinoplasty/i);
+  const list = answerClinicChat('all procedure prices').items;
+  assert.equal(list.length, 37);
+  assert.ok(list.some(line => line.includes('Individual quote')));
+});
