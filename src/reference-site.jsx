@@ -433,8 +433,10 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
         if (classes.includes('header-right') || classes.includes('mobile-nav')) {
           const video = <a key="video-consultation" className="clinic-video-consultation" aria-label="Video consultation"
             href="https://wa.me/919480281652?text=Hello%2C%20I%20would%20like%20to%20request%20a%20video%20consultation.">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              <rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="2" y="5" width="14" height="14" rx="3"/>
+              <path d="M17.5 9.5 21 7a.7.7 0 0 1 1 .6v8.8a.7.7 0 0 1-1 .6l-3.5-2.5z"/>
+              <circle cx="9" cy="12" r="2.25" fill="#225bb2"/>
             </svg>
             <span>Video consultation</span>
           </a>;
