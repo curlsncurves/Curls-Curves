@@ -1,4 +1,3 @@
-import copy from './clinic-policy-copy.json';
 import React, { useEffect, useRef, useState } from 'react';
 import './local-case-gallery.css';
 
@@ -127,7 +126,6 @@ export function LocalCaseStage({ name, cases: matches }) {
         </figure>)}
       </div>
     </div>
-    <p className="clinic-photo-notice">{copy.photos}</p>
     <div className="local-case-controls">
       <button type="button" aria-label="Previous comparison" onClick={() => move(-1)} disabled={matches.length < 2}>‹</button>
       <p role="status">{loading ? 'Loading comparison…' : `Comparison ${index + 1} of ${matches.length}`}</p>

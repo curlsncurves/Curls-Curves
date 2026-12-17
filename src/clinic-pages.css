@@ -273,4 +273,3 @@
 .clinic-policy { overflow-wrap: anywhere; }
 .clinic-policy h2 { margin-top: 24px; scroll-margin-top: 110px; }
 .clinic-cookie-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 16px; }
-.clinic-photo-notice { max-width: 76ch; margin: 0; color: var(--text-gray); font-size: .88rem; }

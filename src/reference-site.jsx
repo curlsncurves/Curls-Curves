@@ -1,4 +1,5 @@
 import { FooterLinks, MedicalNotice } from './clinic-policy.jsx';
+import policyCopy from './clinic-policy-copy.json';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { domToReact, htmlToDOM } from 'html-react-parser';
@@ -431,6 +432,10 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
         }
       }, transform(element, node, index) {
         const classes = node.attribs?.class?.split(/\s+/) ?? [];
+        if (classes.includes('disclaimer-box') &&
+            ['results', 'featured-transformations'].includes(node.parent?.parent?.attribs?.id)) {
+          return React.cloneElement(element, undefined, <p><strong>Disclaimer</strong> {policyCopy.photos}</p>);
+        }
         if (classes.includes('footer-tagline')) return React.cloneElement(element, undefined, 'Expert care. Natural results. A more confident you.');
         if (classes.includes('footer-nav')) return React.cloneElement(element, undefined, <FooterLinks />);
         if (classes.includes('legal-links')) return React.cloneElement(element, undefined, <FooterLinks legal />);
