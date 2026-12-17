@@ -121,18 +121,18 @@
   #root .reference-surface .site-header .header-center { display: none; }
   #root .reference-surface .site-header .logo { gap: 6px; }
   #root .reference-surface .site-header .logo img {
-    height: clamp(29px, 8.5vw, 40px);
+    height: clamp(29px, calc(13vw - 13px), 44px);
     flex: none;
   }
 
   #root .reference-surface .site-header .logo-title,
   #root .reference-surface .site-header .logo-title span {
-    font-size: clamp(15px, 4.5vw, 23px) !important;
+    font-size: clamp(15px, calc(7.5vw - 9px), 25px) !important;
     white-space: nowrap;
   }
 
   #root .reference-surface .site-header .logo-subtitle {
-    font-size: clamp(8px, 2.4vw, 12px) !important;
+    font-size: clamp(8px, calc(4vw - 5px), 13px) !important;
     letter-spacing: 0 !important;
     margin-left: 0 !important;
     white-space: nowrap;
