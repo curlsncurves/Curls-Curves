@@ -27,6 +27,7 @@ import { ProcedureSection, ProcedureFaq, ProcedureImageCredit } from './procedur
 import { educationFor, rhinoplastySource } from './procedure-education.js';
 import { faqAnswer } from './procedure-faq.js';
 import { procedureGuideKey, procedureListingFor, procedureServiceFor } from './procedure-services.js';
+import { ProcedurePricing } from './procedure-pricing.jsx';
 import { buildProcedureLayout } from './procedure-layout.js';
 
 const unavailableImages = new Set(missingImages);
@@ -356,6 +357,7 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
         if (!node.attribs) return;
         if (layout && node.name === 'procedure-slot') {
           const section = node.attribs.name;
+          if (section === 'procedure-price-section') return <ProcedurePricing key={index} guideKey={listing && procedureGuideKey(listing.slug)} />;
           if (section === 'faq') return <ProcedureFaq key={index} entry={entry} title={title} />;
           return <ProcedureSection key={index} section={section} entry={entry} title={title} slug={listing?.slug}
             guideKey={listing && procedureGuideKey(listing.slug)}
@@ -428,7 +430,20 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
         }
       }, transform(element, node, index) {
         const classes = node.attribs?.class?.split(/\s+/) ?? [];
-        if (classes.some(name => ['desktop-nav', 'mobile-nav', 'footer-nav'].includes(name))) {
+        if (classes.includes('header-right') || classes.includes('mobile-nav')) {
+          const video = <a key="video-consultation" className="clinic-video-consultation" aria-label="Video consultation"
+            href="https://wa.me/919480281652?text=Hello%2C%20I%20would%20like%20to%20request%20a%20video%20consultation.">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>
+            </svg>
+            <span>Video consultation</span>
+          </a>;
+          if (classes.includes('header-right')) return React.cloneElement(element, undefined, element.props.children, video);
+          return React.cloneElement(element, undefined, video, element.props.children,
+            classes.includes('mobile-nav') && <a key="clinic-gallery" href="/gallery" data-route="/gallery"
+              aria-current={branded?.kind === 'gallery' ? 'page' : undefined}>Gallery</a>);
+        }
+        if (classes.some(name => ['desktop-nav', 'footer-nav'].includes(name))) {
           return React.cloneElement(element, undefined, element.props.children,
             <a key="clinic-gallery" href="/gallery" data-route="/gallery"
               aria-current={branded?.kind === 'gallery' ? 'page' : undefined}>Gallery</a>);
@@ -539,15 +554,6 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
             <div key="hero-glow" className="hero-glow" aria-hidden="true" />,
             <div key="hero-dots" className="hero-dots" aria-hidden="true" />,
             element.props.children);
-        }
-        if (home && classes.includes('map-card')) {
-          return React.cloneElement(element, undefined,
-            element.props.children,
-            <div key="map-pin" className="map-pin-badge" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
-              </svg>
-            </div>);
         }
         if (!layout && branded && node.name === 'footer' && node.attribs?.class?.split(' ').includes('site-footer')) {
           return <React.Fragment key={index}><ClinicPage page={branded} />{element}</React.Fragment>;

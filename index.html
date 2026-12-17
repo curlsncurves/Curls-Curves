@@ -1,6 +1,20 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>
+  if (['curlsncurves.com', 'www.curlsncurves.com'].includes(location.hostname)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('set', { allow_google_signals: false, allow_ad_personalization_signals: false });
+    window.gtag('js', new Date());
+    for (const id of ['GTM-M7BCBJ78', 'G-L432GJ67R6']) {
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+      document.head.append(tag);
+    }
+  }
+</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#FAF7F2" />

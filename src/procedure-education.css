@@ -92,3 +92,54 @@
     gap: 25px;
   }
 }
+
+#root .reference-surface .clinic-video-consultation {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #225bb2;
+  color: white;
+  font-size: .83rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#root .reference-surface .header-right .clinic-video-consultation { margin-inline-start: 8px; }
+#root .reference-surface .mobile-nav .clinic-video-consultation { margin: 8px 0 16px; }
+#root .reference-surface #results .transformation-tabs { display: flex; align-items: center; flex-wrap: wrap; }
+#root .reference-surface #results .transformation-tabs .explore-link { margin-inline-start: auto; }
+
+.procedure-price-section {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) minmax(0, 2fr);
+  gap: 18px;
+  align-items: start;
+  margin-block: 0 20px;
+  padding: 18px;
+  border: 1px solid #e6d6ed;
+  border-radius: 18px;
+  background: #fcf7fc;
+}
+.procedure-price-amount h2 { font-size: 1.2rem; margin: 0 0 4px; }
+.procedure-price-amount p { margin: 0; }
+.procedure-price-value { color: #a51c70; font-size: clamp(1.2rem, 3vw, 1.55rem); font-weight: 700; }
+.procedure-price-value small { font-size: .85rem; }
+.procedure-price-section details { background: #f3eafa; border-radius: 12px; padding: 12px 14px; }
+.procedure-price-section summary { cursor: pointer; font-weight: 700; }
+.procedure-price-section details h3 { font-size: 1.1rem; margin: 12px 0 3px; }
+.procedure-price-section details p { margin: 0; }
+@media (max-width: 767px) {
+  .procedure-price-section { grid-template-columns: 1fr; }
+  #root .reference-surface #results .transformation-tabs .explore-link { margin: 6px 0 0; }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  #root .reference-surface .header-right .clinic-video-consultation { font-size: .73rem; padding-inline: 8px; }
+}
+@media (max-width: 1000px) {
+  #root .reference-surface .header-right .clinic-video-consultation { padding: 8px; margin-inline-start: 0; min-width: 36px; }
+  #root .reference-surface .header-right .clinic-video-consultation span { display: none; }
+  #root .reference-surface .header-right { gap: 6px; }
+}

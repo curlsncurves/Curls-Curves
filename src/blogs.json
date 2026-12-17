@@ -252,7 +252,7 @@
     "title": "Liposuction in Bengaluru: Body Contouring, Not a Weight-Loss Shortcut",
     "category": "BODY CONTOURING",
     "intro": "Liposuction is a surgical body-contouring procedure used to remove selected deposits of fat from beneath the skin. It may change the shape of a particular area, but it is not designed to treat obesity or replace medically indicated weight-management care. Understanding this distinction is one of the most important parts of an informed consultation.",
-    "alt": "A sculpted torso and measuring tape on a table.",
+    "alt": "A patient and clinician reviewing an anatomy worksheet during a body-contouring consultation.",
     "sections": [
       {
         "heading": "What does liposuction actually do?",
@@ -294,7 +294,10 @@
     "previousSlug": "liposuction-body-contouring",
     "seoTitle": "Liposuction in Bengaluru: Benefits, Risks and Limits",
     "description": "Learn what liposuction can and cannot do, who may be suitable, how recovery works and why it is not a substitute for weight-loss treatment.",
-    "image": "/images/liposuction-bengaluru-body-contouring-not-weight-loss.webp"
+    "image": "/media/blog/liposuction-bengaluru-consultation.webp",
+    "imageWidth": 1100,
+    "imageHeight": 733,
+    "imageCaption": "AI-generated illustration"
   },
   {
     "slug": "rhinoplasty-vs-septoplasty-bengaluru",
