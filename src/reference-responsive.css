@@ -109,3 +109,43 @@
     font-size: 14px;
   }
 }
+
+@media (max-width: 767px) {
+  #root .reference-surface .site-header .header-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding-inline: clamp(10px, 3vw, 20px);
+  }
+
+  #root .reference-surface .site-header .header-center { display: none; }
+  #root .reference-surface .site-header .logo { gap: 6px; }
+  #root .reference-surface .site-header .logo img {
+    height: clamp(29px, 8.5vw, 40px);
+    flex: none;
+  }
+
+  #root .reference-surface .site-header .logo-title,
+  #root .reference-surface .site-header .logo-title span {
+    font-size: clamp(15px, 4.5vw, 23px) !important;
+    white-space: nowrap;
+  }
+
+  #root .reference-surface .site-header .logo-subtitle {
+    font-size: clamp(8px, 2.4vw, 12px) !important;
+    letter-spacing: 0 !important;
+    margin-left: 0 !important;
+    white-space: nowrap;
+  }
+
+  #root .reference-surface .site-header .header-right { gap: 2px; }
+  #root .reference-surface .site-header .header-right > :is(.phone-icon, .menu-toggle, .clinic-video-consultation) {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0;
+    padding: 0;
+  }
+}

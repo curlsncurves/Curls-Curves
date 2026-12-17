@@ -164,3 +164,4 @@
   #root .reference-surface .header-right .clinic-video-consultation span { display: none; }
   #root .reference-surface .header-right { gap: 6px; }
 }
+#root .reference-surface a.clinic-video-consultation { text-decoration: none; }
