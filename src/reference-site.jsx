@@ -298,7 +298,7 @@ export default function ReferenceSite({ source, initialPage, preserveScroll }) {
       const parsed = new URL(target.dataset.route, window.location.href);
       if (isHomePath(window.location.pathname) && isHomePath(parsed.pathname) && !parsed.hash) {
         event.preventDefault();
-        scrollToTarget(0);
+        scrollToTarget(0, window.matchMedia('(pointer: coarse), (max-width: 767px)').matches);
         return;
       }
       if (parsed.pathname === window.location.pathname && parsed.hash) {
